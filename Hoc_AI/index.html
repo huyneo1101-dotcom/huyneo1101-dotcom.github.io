@@ -6478,6 +6478,18 @@ trong code, một chuyên tổng hợp lịch sử commit) — rồi gộp cả 
 
       <div class="term" id="tu-rollback" data-cat="git" data-k="rollback lui ban revert"><b>rollback</b> <span class="say">lùi bản</span>
         <p>Quay ngược về bản trước khi sửa, dùng khi bản mới hỏng. Có sổ lịch sử thì việc này mất vài giây.</p></div>
+
+      <div class="term" id="tu-gitignore" data-cat="git" data-k="gitignore danh sach tep khong luu bo qua day len kho ma"><b>gitignore</b> <span class="say">danh sách tệp không lưu</span>
+        <p>Tờ ghi những thứ sổ lưu lịch sử mã phải lờ đi, ví dụ mật khẩu hay sổ tiền của cửa hàng. Quên ghi một
+          dòng là thứ riêng tư bị gửi lên kho trên mạng cùng với mã.</p></div>
+
+      <div class="term" id="tu-remote" data-cat="git" data-k="remote ban kho dat o xa tu origin"><b>remote</b> <span class="say">bản kho đặt ở xa</span>
+        <p>Bản sao của kho mã nằm trên máy chủ, để máy khác lấy về và để phòng máy mình hỏng. Lưu trong máy mà chưa
+          gửi sang đó thì ở xa vẫn là bản cũ.</p></div>
+
+      <div class="term" id="tu-reset" data-cat="git" data-k="reset keo ve moc da chon dat lai quay huy thay doi"><b>reset</b> <span class="say">kéo về mốc đã chọn</span>
+        <p>Trong sổ lưu mã, lệnh này đưa sổ lùi về một lần lưu trước đó; kiểu mạnh tay còn xoá luôn phần đang sửa
+          dở. Giống xé mấy trang sổ nợ vừa ghi: chưa chép ra đâu thì khó lấy lại.</p></div>
     </div>
   </section>
 
@@ -6560,6 +6572,39 @@ trong code, một chuyên tổng hợp lịch sử commit) — rồi gộp cả 
         <p>Đưa bản mới lên một địa chỉ phụ, ví dụ thu-de-hieu.bia-den.pages.dev, để mình và người dùng bấm thử
           trước. Địa chỉ chính vẫn chạy bản cũ cho tới khi gật đầu thay. Bản thử dùng chung dữ liệu với bản
           chính và còn mở được tới khi bị xoá.</p></div>
+
+      <div class="term" id="tu-header" data-cat="mang" data-k="header phan thong tin ghi kem dau trang tieu de goi"><b>header</b> <span class="say">phần thông tin ghi kèm</span>
+        <p>Giống chữ ghi ngoài phong bì: ai gửi, gửi loại gì, có được phép không. Bên nhận đọc phần này trước khi
+          mở ruột, ghi thiếu hay sai là bị trả về dù nội dung đúng.</p></div>
+
+      <div class="term" id="tu-gzip" data-cat="mang" data-k="gzip ep nho truoc khi gui nen tep compress"><b>gzip</b> <span class="say">ép nhỏ trước khi gửi</span>
+        <p>Như hút chân không chăn bông trước khi gửi xe khách: tới nơi mở ra vẫn nguyên, đường đi thì nhẹ. Trang
+          nhiều chữ được ép kiểu này tải nhanh hơn rõ khi mạng điện thoại yếu.</p></div>
+
+      <div class="term" id="tu-cors" data-cat="mang" data-k="cors luat xin du lieu cheo trang chan goc khac trinh duyet"><b>CORS</b> <span class="say">luật xin dữ liệu chéo trang</span>
+        <p>Trình duyệt không cho trang ở địa chỉ này đọc dữ liệu từ địa chỉ khác, trừ khi bên giữ dữ liệu ghi rõ là
+          cho phép. Vì vậy có lúc mở thẳng đường dẫn thì xem được, còn để trang tự lấy lại bị chặn.</p></div>
+
+      <div class="term" id="tu-redirect" data-cat="mang" data-k="redirect tu chuyen sang dia chi khac huong 301 302"><b>redirect</b> <span class="say">tự chuyển sang địa chỉ khác</span>
+        <p>Vào địa chỉ cũ thì được đưa ngay sang địa chỉ mới, giống cửa hàng dời đi có treo biển chỉ chỗ. Hai biển
+          chỉ qua chỉ lại nhau thì trình duyệt quay vòng rồi báo lỗi.</p></div>
+
+      <div class="term" id="tu-curl" data-cat="mang" data-k="curl lenh goi dia chi mang tai trang bang dong thu"><b>curl</b> <span class="say">lệnh gọi địa chỉ mạng</span>
+        <p>Gõ một dòng là máy tự ghé địa chỉ rồi đem câu trả lời về dạng chữ thô, không vẽ ra trang như trình
+          duyệt. Người sửa máy dùng để thử xem bên kia còn trả lời không, giống bấm chuông xem nhà có ai.</p></div>
+
+      <div class="term" id="tu-user-agent" data-cat="mang" data-k="user agent loi tu xung cua may goi ten trinh duyet khai danh bot"><b>User-Agent</b> <span class="say">lời tự xưng của máy gọi</span>
+        <p>Mỗi lần ghé một trang, phần mềm tự khai mình là trình duyệt hay công cụ gì, trên loại máy nào. Có nơi
+          thấy tên lạ thì đóng cửa, cho nên cùng một địa chỉ mà người vào được còn chương trình tự động thì
+          không.</p></div>
+
+      <div class="term" id="tu-do-tre" data-cat="mang" data-k="do tre thoi gian cho phan hoi latency ping cham lag"><b>độ trễ</b> <span class="say">thời gian chờ phản hồi</span>
+        <p>Khoảng từ lúc bấm tới lúc thấy có đáp lại, như gọi món rồi đợi phục vụ gật đầu. Đường truyền rộng mà độ
+          trễ cao thì tải tệp lớn vẫn khoẻ, còn từng cú bấm vẫn ì.</p></div>
+
+      <div class="term" id="tu-ip" data-cat="mang" data-k="ip so nha cua may tren mang dia chi"><b>IP</b> <span class="say">số nhà của máy trên mạng</span>
+        <p>Mỗi máy nối mạng mang một dãy số để thư biết đường tới. Trang nào thấy một dãy số gõ cửa quá dày có thể
+          chặn cả nhà, vì mọi máy dùng chung một đường mạng thường ra ngoài bằng cùng số.</p></div>
     </div>
   </section>
 
@@ -6658,6 +6703,38 @@ trong code, một chuyên tổng hợp lịch sử commit) — rồi gộp cả 
 
       <div class="term" id="tu-tac-tu-agent" data-cat="auto" data-k="tac tu agent chuong trinh ai lam mot chuoi buoc thay nguoi dung"><b>tác tử (agent)</b> <span class="say">Chương trình AI tự làm một chuỗi bước thay người dùng</span>
         <p>Giống một nhân viên tập sự: giao việc nhiều bước, nó tự làm từng bước rồi báo kết quả để mình kiểm lại.</p></div>
+
+      <div class="term" id="tu-script" data-cat="auto" data-k="script tep lenh tu chay kich ban tap"><b>script</b> <span class="say">tệp lệnh tự chạy</span>
+        <p>Tờ việc viết sẵn cho máy, gọi một lần là máy làm lần lượt từng bước, giống tờ dặn dán trong bếp cho
+          người phụ. Việc ngày nào cũng lặp thì viết một lần, khỏi bấm tay và khỏi quên bước.</p></div>
+
+      <div class="term" id="tu-lock" data-cat="auto" data-k="lock khoa giu cho tam file lockfile"><b>lock</b> <span class="say">khoá giữ chỗ tạm</span>
+        <p>Giống treo biển đang dùng trước cửa nhà vệ sinh: ai tới sau phải đợi, tránh hai việc cùng ghi một chỗ.
+          Việc chết giữa chừng mà quên gỡ biển thì mọi lượt sau đứng chờ mãi.</p></div>
+
+      <div class="term" id="tu-shell" data-cat="auto" data-k="shell bo phan doc lenh go vo bash zsh"><b>shell</b> <span class="say">bộ phận đọc lệnh gõ</span>
+        <p>Người đứng quầy giữa mình và máy: nhận dòng chữ gõ vào rồi sai máy làm. Mỗi loại hiểu dấu cách và dấu
+          ngoặc hơi khác nhau, nên cùng một dòng có khi chạy được ở máy này mà hỏng ở máy kia.</p></div>
+
+      <div class="term" id="tu-pipeline" data-cat="auto" data-k="pipeline day chuyen nhieu buoc noi duong ong chuoi quy trinh tu dong"><b>pipeline</b> <span class="say">dây chuyền nhiều bước nối</span>
+        <p>Đầu ra của bước trước là đầu vào của bước sau, như bếp chia người sơ chế, người nấu, người bày đĩa. Một
+          khâu hỏng mà không ai kêu thì các khâu sau vẫn làm tiếp trên đồ sai.</p></div>
+
+      <div class="term" id="tu-uptime" data-cat="auto" data-k="uptime thoi gian chay khong dut do san sang may lien tuc"><b>uptime</b> <span class="say">thời gian chạy không đứt</span>
+        <p>Cho biết máy hay trang đã sống liên tục bao lâu, hoặc chiếm bao nhiêu phần trăm thời gian. Con số tụt về
+          vài phút nghĩa là máy vừa khởi động lại, việc đang chạy lúc đó có thể đã mất.</p></div>
+
+      <div class="term" id="tu-trigger" data-cat="auto" data-k="trigger cai co bam viec chay ngoi no kich hoat lich hen"><b>trigger</b> <span class="say">cái cò bấm việc chạy</span>
+        <p>Điều kiện làm một việc tự khởi động: tới giờ, có tin mới, hay có người bấm nút. Đèn cảm ứng ở cầu thang
+          là ví dụ gần nhất, có bước chân thì đèn mới sáng.</p></div>
+
+      <div class="term" id="tu-heartbeat" data-cat="auto" data-k="heartbeat tin hieu bao con song nhip tim chay"><b>heartbeat</b> <span class="say">tín hiệu báo còn sống</span>
+        <p>Việc chạy ngầm cứ đều đặn ghi một dấu để bên canh biết nó chưa chết, như người trực đêm vài tiếng nhắn
+          một tin. Quá giờ mà không thấy dấu thì phải đi kiểm, vì máy hỏng thường im lặng.</p></div>
+
+      <div class="term" id="tu-applescript" data-cat="auto" data-k="applescript loi sai khien ung dung mac tu dong hoa macos osascript"><b>AppleScript</b> <span class="say">lời sai khiến ứng dụng Mac</span>
+        <p>Cách viết mấy câu để máy Mac tự mở phần mềm, bấm, gõ thay người, ví dụ tự tạo một lời nhắc. Lần đầu máy
+          thường hỏi có cho phép điều khiển không, không ai bấm đồng ý thì việc chạy đêm kẹt lại đó.</p></div>
     </div>
   </section>
 
@@ -6735,6 +6812,26 @@ trong code, một chuyên tổng hợp lịch sử commit) — rồi gộp cả 
 
       <div class="term" id="tu-webgl" data-cat="web" data-k="webgl ve hinh 3d ngay trong trinh duyet do hoa webgl2"><b>WebGL</b> <span class="say">vẽ hình 3D ngay trong trình duyệt</span>
         <p>Cách để trang web nhờ chip đồ hoạ của máy vẽ hình 3D, nên chơi được trò 3D mà không phải cài app.</p></div>
+
+      <div class="term" id="tu-cookie" data-cat="web" data-k="cookie mau ghi nho cua trang banh quy dang nhap"><b>cookie</b> <span class="say">mẩu ghi nhớ của trang</span>
+        <p>Trang mạng gửi một mẩu chữ cho trình duyệt giữ, lần sau ghé thì nhận ra khách quen nên khỏi đăng nhập
+          lại. Xoá đi là phải đăng nhập từ đầu, còn để lộ thì người khác có thể vào bằng tên mình.</p></div>
+
+      <div class="term" id="tu-modal" data-cat="web" data-k="modal hop noi de len trang popup thoai cua so bat"><b>modal</b> <span class="say">hộp nổi đè lên trang</span>
+        <p>Khung bật lên giữa màn hình, phần phía sau mờ đi và không bấm được cho tới khi đóng khung. Hợp để hỏi
+          lại trước khi xoá đơn, dùng nhiều quá thì người bấm phát bực.</p></div>
+
+      <div class="term" id="tu-markdown" data-cat="web" data-k="markdown cach viet chu co dinh dang md dau thang sao van ban"><b>Markdown</b> <span class="say">cách viết chữ có định dạng</span>
+        <p>Gõ vài dấu đơn giản, ví dụ dấu thăng đầu dòng thành đề mục, hai dấu sao kẹp chữ thành chữ đậm. Mở bằng
+          phần mềm không hiểu kiểu này thì các dấu ấy hiện trơ ra.</p></div>
+
+      <div class="term" id="tu-svg" data-cat="web" data-k="svg hinh ve bang net toan anh vector bieu tuong khong vo"><b>SVG</b> <span class="say">hình vẽ bằng nét toán</span>
+        <p>Hình được ghi bằng công thức đường nét, khác với ảnh ghép từ hàng triệu chấm màu, nên phóng to cỡ biển
+          hiệu vẫn sắc. Hợp với biểu tượng và chữ hiệu, không hợp cho ảnh chụp món hàng.</p></div>
+
+      <div class="term" id="tu-npm" data-cat="web" data-k="npm kho tai do viet san cai goi thu vien node"><b>npm</b> <span class="say">kho tải đồ viết sẵn</span>
+        <p>Chợ đầu mối cho người làm phần mềm: cần món gì có người viết sẵn thì gõ một lệnh là lấy về. Lấy đồ của
+          người lạ thì cũng rước luôn lỗi và mã độc nếu có, nên chọn món nhiều người dùng.</p></div>
     </div>
   </section>
 
@@ -6827,6 +6924,42 @@ trong code, một chuyên tổng hợp lịch sử commit) — rồi gộp cả 
       <div class="term" id="tu-openstreetmap" data-cat="data" data-k="openstreetmap ban do the gioi cong dong ve osm overpass"><b>OpenStreetMap</b> <span class="say">bản đồ thế giới do cộng đồng vẽ</span>
         <p>Bản đồ miễn phí do người khắp nơi cùng vẽ, có từng ngôi nhà, con phố, hồ nước. Dùng được cho app riêng,
           chỉ cần ghi tên người đóng góp ở góc màn.</p></div>
+
+      <div class="term" id="tu-dong-bo-sync" data-cat="data" data-k="dong bo sync lam hai noi giong nhau"><b>đồng bộ (sync)</b> <span class="say">làm hai nơi giống nhau</span>
+        <p>Ghi một đơn trên điện thoại, lát sau máy tính ở quầy cũng thấy đơn đó. Khi việc này đứt, mỗi máy giữ một
+          con số riêng và dễ bán nhầm món đã hết.</p></div>
+
+      <div class="term" id="tu-index" data-cat="data" data-k="index muc luc de tim nhanh chi trang chinh"><b>index</b> <span class="say">mục lục để tìm nhanh</span>
+        <p>Như sổ ghi món nào nằm ở kệ nào, hỏi là chỉ ngay, khỏi lục cả kho. Tệp tên index.html thì mang nghĩa
+          khác: đó là trang mở ra đầu tiên khi vào một địa chỉ.</p></div>
+
+      <div class="term" id="tu-uuid" data-cat="data" data-k="uuid ma dinh danh khong trung id ngau nhien"><b>UUID</b> <span class="say">mã định danh không trùng</span>
+        <p>Chuỗi dài gồm chữ và số do máy tự bốc, gần như không bao giờ trùng nhau, dùng đặt cho từng đơn hàng hay
+          từng người. Hai máy bán ở hai nơi tự đặt mã mà không cần hỏi nhau.</p></div>
+
+      <div class="term" id="tu-base64" data-cat="data" data-k="base64 doi du lieu thanh chu ma chuyen anh"><b>base64</b> <span class="say">đổi dữ liệu thành chữ</span>
+        <p>Cách viết ảnh hay tệp thành một chuỗi chữ cái để gửi qua chỗ chỉ nhận chữ, đổi lại dài thêm chừng một
+          phần ba. Ai cũng dịch ngược được nên nó không giấu được gì.</p></div>
+
+      <div class="term" id="tu-payload" data-cat="data" data-k="payload phan ruot duoc gui di noi dung goi tin du lieu kem"><b>payload</b> <span class="say">phần ruột được gửi đi</span>
+        <p>Trong một lần máy này gửi sang máy kia, đây là món hàng thật, tách khỏi phần địa chỉ và nhãn dán ngoài.
+          Máy bên kia báo lỗi phần này thì nên soi nội dung đã bỏ vào, thiếu ô nào hay sai kiểu ở đâu.</p></div>
+
+      <div class="term" id="tu-null" data-cat="data" data-k="null o chua co gi rong trong khong gia tri"><b>null</b> <span class="say">ô chưa có gì</span>
+        <p>Khác với số 0: tồn kho bằng 0 là đã đếm và hết hàng, còn null là chưa ai đếm. Lẫn hai thứ này thì báo
+          cáo có thể kêu hết hàng trong khi kệ vẫn đầy.</p></div>
+
+      <div class="term" id="tu-bucket" data-cat="data" data-k="bucket ngan chua tep tren mang thung luu tru anh storage"><b>bucket</b> <span class="say">ngăn chứa tệp trên mạng</span>
+        <p>Một cái kho đặt tên riêng để cất ảnh, tệp sao lưu và đồ nặng ở máy chủ thuê. Để ngăn ở chế độ công khai
+          thì ai có đường dẫn cũng lấy được đồ bên trong.</p></div>
+
+      <div class="term" id="tu-snapshot" data-cat="data" data-k="snapshot anh chup tai mot luc ban hien trang luu moc"><b>snapshot</b> <span class="say">ảnh chụp tại một lúc</span>
+        <p>Chép nguyên trạng dữ liệu ở đúng một thời điểm, như chụp tấm ảnh kệ hàng lúc đóng cửa. Sau đó hàng còn
+          bán tiếp thì ảnh không đổi, nên đọc số phải xem chụp lúc nào.</p></div>
+
+      <div class="term" id="tu-backup" data-cat="data" data-k="backup ban sao de phong mat luu du khoi phuc"><b>backup</b> <span class="say">bản sao để phòng mất</span>
+        <p>Cất thêm một bản ở chỗ khác, giống chép sổ nợ sang quyển thứ hai để ở nhà. Bản sao chưa từng mở thử thì
+          chưa chắc dùng được lúc cần.</p></div>
     </div>
   </section>
 
@@ -7012,6 +7145,14 @@ trong code, một chuyên tổng hợp lịch sử commit) — rồi gộp cả 
 
       <div class="term" id="tu-max-tokens" data-cat="ai" data-k="max tokens gioi han do dai toi da cua mot cau tra loi"><b>max tokens</b> <span class="say">giới hạn độ dài tối đa của một câu trả lời</span>
         <p>Giống tờ giấy chỉ có chừng đó dòng: viết hết giấy thì câu trả lời bị cắt giữa chừng.</p></div>
+
+      <div class="term" id="tu-ocr" data-cat="ai" data-k="ocr doc chu trong anh nhan dang quet hoa don"><b>OCR</b> <span class="say">đọc chữ trong ảnh</span>
+        <p>Chụp tờ hoá đơn, máy chép lại thành chữ và số để dùng, đỡ gõ tay. Ảnh mờ hay chữ viết tay dễ làm số 1
+          thành số 7, nên tiền nong vẫn phải dò lại.</p></div>
+
+      <div class="term" id="tu-bot" data-cat="ai" data-k="bot tai khoan may tu tra loi chatbot robot nhan tin zalo telegram"><b>bot</b> <span class="say">tài khoản máy tự trả lời</span>
+        <p>Một người trực quầy bằng máy trong ứng dụng nhắn tin: nhận tin, làm theo luật đã cài hoặc hỏi trí tuệ
+          nhân tạo rồi đáp. Làm cả đêm không mệt, nhưng gặp câu ngoài dự tính thì dễ trả lời lạc.</p></div>
     </div>
   </section>
 
@@ -7095,6 +7236,14 @@ trong code, một chuyên tổng hợp lịch sử commit) — rồi gộp cả 
       <div class="term" id="tu-passkey" data-cat="antoan" data-k="passkey khoa dang nhap sinh trac luu tren thiet bi"><b>passkey</b> <span class="say">khóa đăng nhập sinh trắc lưu trên thiết bị</span>
         <p>Giống chìa khóa nhà chỉ vừa đúng ổ khóa của bạn: không phải nhớ mật khẩu, quét vân tay hoặc khuôn mặt là
           vào.</p></div>
+
+      <div class="term" id="tu-khoa-quan-tri" data-cat="antoan" data-k="khoa quan tri admin key chia khoa chu cua kho supabase toan quyen"><b>khoá quản trị (admin key)</b> <span class="say">chìa khoá chủ của kho</span>
+        <p>Chìa này mở mọi ngăn của kho dữ liệu trên mạng và đi xuyên qua các luật chặn người đọc. Chỉ được nằm
+          trên máy của chủ; lọt vào trang công khai là coi như mất cả sổ.</p></div>
+
+      <div class="term" id="tu-ssh" data-cat="antoan" data-k="ssh duong dieu khien may tu xa dang nhap chu khoa rieng terminal"><b>SSH</b> <span class="say">đường điều khiển máy từ xa</span>
+        <p>Cho phép ngồi máy này gõ lệnh sang máy khác, mọi thứ đi đường đều được mã hoá. Máy thường được cài để
+          vào bằng một tệp chìa khoá thay cho mật khẩu, nên ai chép được tệp đó thì vào được như chủ.</p></div>
     </div>
   </section>
 
@@ -7135,6 +7284,18 @@ trong code, một chuyên tổng hợp lịch sử commit) — rồi gộp cả 
           đoạn chữ dùng để tìm đúng dòng đó. Ai sửa mã làm dòng ấy đổi đi thì neo không còn khớp chỗ nào, bản
           lỗi mẫu không dựng được. Giống đánh dấu trang bằng một câu trích: sách in lại đổi câu thì không tìm ra
           trang nữa. Máy giờ soát mọi neo ngay đầu lượt, lệch là báo sau 01 giây thay vì chờ 03-09 phút.</p></div>
+
+      <div class="term" id="tu-symlink" data-cat="loi" data-k="symlink loi tat toi tep that lien ket tuong trung"><b>symlink</b> <span class="say">lối tắt tới tệp thật</span>
+        <p>Một cái tên chỉ sang tệp hay thư mục nằm chỗ khác, như tờ giấy ghi “hàng để ở kho sau”. Sửa qua lối tắt
+          là sửa vào bản thật, còn dời bản thật đi thì lối tắt chỉ vào chỗ trống.</p></div>
+
+      <div class="term" id="tu-path" data-cat="loi" data-k="path danh sach cho tim lenh duong dan command not found"><b>PATH</b> <span class="say">danh sách chỗ tìm lệnh</span>
+        <p>Gõ tên một lệnh, máy chỉ lục trong những thư mục có trong danh sách này. Phần mềm đã cài mà máy vẫn báo
+          không tìm thấy thì thường là do thư mục của nó chưa được ghi vào.</p></div>
+
+      <div class="term" id="tu-tien-trinh-process" data-cat="loi" data-k="tien trinh process mot chuong dang chay treo pid ngam"><b>tiến trình (process)</b> <span class="say">một chương trình đang chạy</span>
+        <p>Phần mềm nằm trong máy là công thức, còn mỗi lần mở lên chạy là một nồi đang đun trên bếp, chiếm chỗ và
+          tốn điện. Máy ì hay nóng thường do có nồi bị bỏ quên, phải tắt đúng nồi đó.</p></div>
     </div>
   </section>
 
