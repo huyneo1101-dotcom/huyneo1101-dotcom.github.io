@@ -1,0 +1,170 @@
+{
+ "_ghi_chu": "Tin AI do routine Chủ Nhật 10:10 ghi vào (task `tin-ai-tuan`). Trang nạp file này rồi chèn các mục lên ĐẦU danh sách tin trong tab 'Tin mới'; các mục viết tay trong index.html giữ nguyên bên dưới. File hỏng hoặc thiếu thì trang hiện y như cũ, không vỡ. Nhãn `cat` phải nằm trong bảng của bộ lọc: model · gia · agent · antoan · luat · hatang · sangtao · vn. Trần 12 mục, cũ nhất rơi ra trước.",
+ "cap_nhat": "2026-12-23",
+ "muc": [
+  {
+   "ngay": "21/12/2026",
+   "cat": "model",
+   "tieu_de": "Claude ra hai bản mới Sonnet 5.6 và Opus 5.6, giá không đổi, người trả phí được gấp đôi hạn mức dịp lễ",
+   "noi_dung": "Anthropic phát hành Claude Sonnet 5.6 và Claude Opus 5.6 với giá bằng bản trước, và theo TechCrunch thì khả năng làm hình 3D (hình khối ba chiều) được cải thiện. Theo blog của Simon Willison, người đăng ký trả phí còn được gấp đôi hạn mức sử dụng (lượng dùng tối đa) và một lần đặt lại hạn mức miễn phí để dùng trong kỳ nghỉ lễ.",
+   "voi_ban": "Nếu đang trả phí cho Claude, đây là lúc thử bản mới và làm những việc dài hơn bình thường; nên xem trong tài khoản để biết ưu đãi kéo dài tới khi nào.",
+   "nguon": [
+    {
+     "ten": "Simon Willison (blog cá nhân)",
+     "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+    },
+    {
+     "ten": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/"
+    }
+   ]
+  },
+  {
+   "ngay": "21/12/2026",
+   "cat": "sangtao",
+   "tieu_de": "Google gom 70 mẹo và câu lệnh mẫu hữu ích nhất năm 2026 cho Gemini và các công cụ liên quan",
+   "noi_dung": "Google đăng bài tổng hợp 70 mẹo và câu lệnh mẫu (lời yêu cầu gõ cho AI) được hãng chọn là hữu ích nhất năm 2026. Bài áp dụng cho Gemini, Gemini Notebook, Chế độ AI trong Google Tìm kiếm, Google Photos và một số công cụ khác.",
+   "voi_ban": "Nếu hay dùng Gemini mà chưa biết hỏi sao cho ra ý, có thể mở bài này, chọn vài câu mẫu gần việc của mình rồi thử.",
+   "nguon": [
+    {
+     "ten": "Google (blog chính thức)",
+     "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/"
+    }
+   ]
+  },
+  {
+   "ngay": "21/12/2026",
+   "cat": "model",
+   "tieu_de": "Anthropic dùng Claude đưa ra hơn 250 giả thuyết sinh học và mời nhà khoa học kiểm chứng",
+   "noi_dung": "Theo MIT Technology Review, Anthropic công bố hơn 250 giả thuyết khoa học (điều phỏng đoán chưa được chứng minh) do Claude tạo ra khi xem dữ liệu về gen, từ gen cá mập tới bệnh tự miễn. Theo Ars Technica, một chương trình mới dành tới 100 triệu đô la để theo đuổi các giả thuyết sinh học do Claude đưa ra.",
+   "voi_ban": "Người dùng bình thường chưa cần làm gì. Điều đáng nhớ là các ý này vẫn chưa được chứng minh, nên câu trả lời của AI về sức khỏe cũng cần kiểm lại trước khi tin.",
+   "nguon": [
+    {
+     "ten": "MIT Technology Review",
+     "url": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/"
+    },
+    {
+     "ten": "Ars Technica",
+     "url": "https://arstechnica.com/science/2026/12/anthropic-wants-to-solve-biology-it-needs-scientists-help/"
+    }
+   ]
+  },
+  {
+   "ngay": "09/09/2026",
+   "cat": "antoan",
+   "tieu_de": "Anthropic cảnh báo: có hacker đang lấy trộm token tài khoản Claude của người dùng",
+   "noi_dung": "Theo TechCrunch, một người dùng Claude phát hiện tài khoản của mình tiêu tốn token dù không hề đang sử dụng. Anthropic sau đó đã cảnh báo người dùng về tình trạng hacker chiếm quyền truy cập rồi rút token từ các tài khoản bị đánh cắp. Bài chưa nêu rõ số người bị ảnh hưởng hay cách hacker lấy được quyền truy cập.",
+   "voi_ban": "Nên bật xác thực hai lớp cho tài khoản Claude, và nếu thấy token bị tiêu hao bất thường trong khi mình không dùng thì đổi mật khẩu ngay.",
+   "nguon": [
+    {
+     "ten": "TechCrunch",
+     "url": "https://techcrunch.com/2026/09/08/hackers-are-stealing-claude-tokens-from-subscribers/"
+    }
+   ]
+  },
+  {
+   "ngay": "09/09/2026",
+   "cat": "hatang",
+   "tieu_de": "ChatGPT, Claude và Grok cùng sập mạng, nhiều người nghi do sự cố ở Cloudflare",
+   "noi_dung": "Theo odaily.news, ba trợ lý AI phổ biến là ChatGPT, Claude và Grok đồng loạt gặp sự cố truy cập cùng một lúc. Nhiều người dùng nghi ngờ nguyên nhân đến từ sự cố ở Cloudflare, một dịch vụ hạ tầng mạng mà rất nhiều trang web và ứng dụng lớn đang dùng chung. Bài chưa xác nhận chính thức nguyên nhân sự cố.",
+   "voi_ban": "Nếu một ngày cả ChatGPT lẫn Claude cùng lúc không vào được, nhiều khả năng do sự cố hạ tầng dùng chung chứ không phải do máy hay mạng của bạn — cứ đợi ít phút rồi thử lại.",
+   "nguon": [
+    {
+     "ten": "odaily.news (qua Google News)",
+     "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE96cWhBSDdqa2lpLTNBVWd4d2NWTTd6cXVuUDlWbV9mYzhXNXZyUjdyeHo5cFNpdmQxUVB2YWw3V0ZOaHoxYzVVU2RfVlNURWlL?oc=5"
+    }
+   ]
+  },
+  {
+   "ngay": "09/09/2026",
+   "cat": "sangtao",
+   "tieu_de": "ChatGPT thêm tính năng Sketch: vẽ nguệch ngoạc rồi để AI vẽ lại thành ảnh chi tiết",
+   "noi_dung": "Theo The Verge, OpenAI vừa công bố ChatGPT Images 2.5 kèm một tính năng mới tên Sketch. Với Sketch, người dùng vẽ một hình phác thảo đơn giản ngay trong ChatGPT rồi mô tả bằng lời muốn bức ảnh trông ra sao, ChatGPT sẽ vẽ lại thành một bức ảnh chi tiết dựa theo nét vẽ đó.",
+   "voi_ban": "Không cần biết vẽ đẹp — chỉ cần phác thảo bố cục rồi mô tả bằng lời là đã có thể ra ảnh ưng ý hơn so với việc chỉ gõ chữ mô tả ngay từ đầu.",
+   "nguon": [
+    {
+     "ten": "The Verge",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/991727/openai-chatgpt-images-2-5-sketch"
+    }
+   ]
+  },
+  {
+   "ngay": "09/09/2026",
+   "cat": "model",
+   "tieu_de": "Một mô hình AI chưa công bố của OpenAI được dùng để giải một bài toán treo giải hơn 20 năm",
+   "noi_dung": "Theo blog cá nhân của Simon Willison, OpenAI đã dùng một mô hình AI chưa phát hành để đưa ra lời giải cho bài toán Navier–Stokes, một trong bảy bài toán toán học thuộc giải thưởng Thiên niên kỷ (Millennium Prize) đã treo giải 1 triệu đô la từ năm 2000. Đây được xem là một kết quả gây ấn tượng, cho thấy khả năng suy luận toán học ở cấp độ nghiên cứu của các mô hình AI mới nhất.",
+   "voi_ban": "Đây là dấu hiệu AI đang tiến gần hơn tới việc hỗ trợ nghiên cứu khoa học chuyên sâu; chưa phải công cụ ai cũng cần dùng ngay, nhưng đáng chú ý nếu bạn làm trong ngành kỹ thuật hoặc nghiên cứu.",
+   "nguon": [
+    {
+     "ten": "Simon Willison (blog cá nhân)",
+     "url": "https://simonwillison.net/2026/Sep/8/on-navier-stokes/"
+    }
+   ]
+  },
+  {
+   "ngay": "07/09/2026",
+   "cat": "luat",
+   "tieu_de": "Anthropic công khai không đồng thuận với OpenAI và Google về một dự luật an toàn AI được cho là khắt khe nhất ở Mỹ",
+   "noi_dung": "Theo WION, Anthropic vừa đứng khác phía với OpenAI và Google, khi hai hãng này phản đối một dự luật được mô tả là quy định an toàn AI khắt khe nhất từng được đề xuất ở Mỹ, còn Anthropic thì ủng hộ. Bài chưa nêu tên cụ thể của dự luật hay nội dung chi tiết bên trong.",
+   "voi_ban": "Đây là chuyện các hãng AI vận động chính sách với nhau ở Mỹ, chưa làm thay đổi gì tới cách bạn đang dùng Claude hay ChatGPT hằng ngày — chưa cần làm gì, chỉ nên biết các hãng lớn không cùng quan điểm về mức độ kiểm soát AI.",
+   "nguon": [
+    {
+     "ten": "WION (qua Google News)",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPSlhscmdvYVBBaTRtTjk1VkltRDlfUDU1U0FrZncxNnBtclQ5bk1BelBXcWltMHV3OHR5a3dmTWNFeW5uZURzMkxmTXN0dUg1ZlZkQTVBM1pPQ0Jhb3QtTGw0eWdHN0dzV0JlcFdEUlc0REhIN1hvckRtbS1RdDA3S0lzYkhoUk5pMFNhU1cwVHpxZ21sbzRIal9ZYURQakxxM0N1dEtidzlRNUt6MGZoZldXOVM4VTZycVoyNjl0RUFYS3dES2Z4QXJqY9IB0AFBVV95cUxOcEIyNGVTT1lQSEFQRUN3NUFhUGNQclFpb2ZnMkR2RklXSno2UE5wak11X2RaWkVscFZJUWhWNXo0R25qLVdMWnRfUWZrUUhDSE4xLVNRaHRSUExWdWY0cmxqX0dSNEtBcjJKX1RoaHg4di0xU1JpTUR2dEFBeUxpd1NieHh0bWpPMi1oTHN3clBLdnpxajMwSWRBejF3a0htbTlFTEJQMEdhallUSFpGYlRNUHdRTU1XR1F1eU9zTGVYQmFzNFNkYkpaUG5vQjY0?oc=5"
+    }
+   ]
+  },
+  {
+   "ngay": "07/09/2026",
+   "cat": "gia",
+   "tieu_de": "Một trang tin công nghệ đưa tin giá Grok 4.5 của xAI thấp hơn GPT-5 và Claude",
+   "noi_dung": "Theo shattered.io, mẫu Grok 4.5 của xAI được đưa tin với mức giá 2 đô la và 6 đô la, thấp hơn giá của GPT-5 và Claude. Bài không nêu rõ đây là giá tính trên đơn vị nào (ví dụ mỗi triệu chữ đọc vào hay trả ra), nên chưa đủ dữ kiện để so sánh chính xác từng cặp.",
+   "voi_ban": "Nếu đang cân nhắc đổi công cụ chỉ vì giá, nên đợi thêm nguồn xác nhận rõ đơn vị tính giá rồi hãy so sánh, vì tin này còn thiếu chi tiết.",
+   "nguon": [
+    {
+     "ten": "shattered.io (qua Google News)",
+     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1hT091aVZEN2xLOVBOOVRRbmc4WHNfQnNjeTNjMGQ2NndmR2Q5RHRmaElNckp1Vi1vRFh1cjFhWkhXWE5pMDM4c0FNNW1SWGxXclBxOTV0c3AtX3R4LVdYNTVnbmpQOU0?oc=5"
+    }
+   ]
+  },
+  {
+   "ngay": "07/09/2026",
+   "cat": "sangtao",
+   "tieu_de": "Một lập trình viên nhờ Claude Fable 5.1 tự viết công cụ nén video ngay trên trình duyệt",
+   "noi_dung": "Theo blog cá nhân của Simon Willison, tác giả đã nhờ Claude Fable 5.1 chạy trong Claude Code cho web viết một công cụ nén video dùng bản WebAssembly của FFMPEG, để đăng một đoạn video demo quay bằng điện thoại lên blog cá nhân cho gọn dung lượng.",
+   "voi_ban": "Ví dụ cho thấy có thể nhờ AI tự viết một công cụ nhỏ đúng theo nhu cầu cụ thể của mình, thay vì đi tìm phần mềm có sẵn — không cần biết lập trình vẫn mô tả được việc cần làm rồi để AI dựng công cụ đó.",
+   "nguon": [
+    {
+     "ten": "Simon Willison (blog cá nhân)",
+     "url": "https://simonwillison.net/2026/Sep/7/video-compressor/"
+    }
+   ]
+  },
+  {
+   "ngay": "07/09/2026",
+   "cat": "gia",
+   "tieu_de": "OpenAI giữ nguyên giá GPT-6 Astra, đối đầu giá trực tiếp với Anthropic trước khi lên sàn",
+   "noi_dung": "Theo finance.biggo.com, OpenAI vừa xác nhận giữ nguyên mức giá cho mẫu GPT-6 Astra ở khoảng 10 đô la mỗi triệu token đầu vào và 50 đô la mỗi triệu token đầu ra, ngay trong lúc công ty chuẩn bị các bước tiến tới niêm yết công khai (IPO). Mức giá này đặt OpenAI vào thế cạnh tranh giá trực tiếp với Anthropic.",
+   "voi_ban": "Nếu bạn đang dùng API để tự động hoá công việc, giá giữ nguyên nghĩa là chi phí hiện tại không đổi — chưa có lý do phải vội chuyển sang hãng khác vì giá.",
+   "nguon": [
+    {
+     "ten": "finance.biggo.com (qua Google News)",
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBUVGNYLW1ORTBqcVZZZjdiampKaGk3M2wtMW9TRXdRTGgxWUNRaEE2MDNISm1iZFNfYjFnVERZb1gwUUJSbTg0YUVpejdoWTV2WFpUR0tDUlcyUFBMb3AtM29QV1MyMFpjOWRSam9YOThPOVlyUnc?oc=5"
+    }
+   ]
+  },
+  {
+   "ngay": "07/09/2026",
+   "cat": "model",
+   "tieu_de": "Chỉ trong một tuần, Anthropic, OpenAI, Meta và Google đều tung mẫu AI mới",
+   "noi_dung": "Theo Startup Fortune, trong cùng một tuần đầu tháng 9/2026, cả bốn hãng lớn — Anthropic, OpenAI, Meta và Google — đều phát hành mẫu AI mới, cho thấy tốc độ cạnh tranh giữa các hãng lớn hiện đang rất nhanh.",
+   "voi_ban": "Không cần chạy theo từng bản cập nhật của các hãng — mẫu AI bạn đang dùng hằng ngày vẫn dùng tốt, việc các hãng đua ra mắt liên tục là chuyện cạnh tranh của họ, không bắt buộc bạn phải đổi công cụ liên tục.",
+   "nguon": [
+    {
+     "ten": "Startup Fortune (qua Google News)",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNS2ZxWVRGaTFpd3Flclo5MlZGVVlZcEw2dzJ4eFZIc3BPR3l4WlhOU1A1N3luMnQxSU9taER4Q2Uxcmp6MElYNW1qaE5XUEpwOEQzQ2xzNWtiQ3ZiSFItQ0REMjBXcFBidnlDZFhEYkpBNDNKTzVXMEFEVHlHaEQ2M0ZKRUp5bHdyQVZYQ1lrb1YwMm13SjNMVmZ4WjZhWFU?oc=5"
+    }
+   ]
+  }
+ ]
+}
