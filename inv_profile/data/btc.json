@@ -1,17 +1,13 @@
 {
-  "generatedAt": "2026-12-25T06:36:54Z",
+  "generatedAt": "2026-12-26T06:20:56Z",
   "note": "Auto by Action. App uu tien LIVE CoinGecko; day la du phong.",
   "currency": "usd",
-  "price": 49757.47,
-  "ema50": 55694.58,
-  "ema200": 67969.85,
-  "rsi14": 48.9,
+  "price": 48930.97,
+  "ema50": 55433.24,
+  "ema200": 67779.63,
+  "rsi14": 46.8,
   "trend": "below_both",
   "history": [
-    {
-      "date": "2026-09-28",
-      "price": 84448.75
-    },
     {
       "date": "2026-09-29",
       "price": 83479.25
@@ -365,8 +361,12 @@
       "price": 49201.96
     },
     {
-      "date": "2026-12-25",
-      "price": 49757.47
+      "date": "2026-12-26",
+      "price": 49860.88
+    },
+    {
+      "date": "2026-12-26",
+      "price": 48930.97
     }
   ]
 }
