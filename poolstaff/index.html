@@ -632,12 +632,18 @@ const Cloud = {
       const k = this.clubKey();
       if (!k) return false;
       this.sb = window.supabase.createClient(SB_URL, SB_KEY, {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: false,
+          storageKey: 'ps-quan'
+        },
         global: {
           headers: {
             'x-club-key': k
           }
         }
-      });
+      }); 
       this.enabled = true;
       return true;
     } catch (e) {
@@ -673,7 +679,14 @@ const Cloud = {
   guest() {
     if (this._g) return this._g;
     try {
-      this._g = window.supabase.createClient(SB_URL, SB_KEY);
+      this._g = window.supabase.createClient(SB_URL, SB_KEY, {
+        auth: {
+          persistSession: false,
+          autoRefreshToken: false,
+          detectSessionInUrl: false,
+          storageKey: 'ps-khach'
+        }
+      });
     } catch (e) {
       this._g = null;
     }
