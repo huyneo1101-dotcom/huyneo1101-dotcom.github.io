@@ -1,7 +1,59 @@
 {
  "_ghi_chu": "Tin AI do routine Chủ Nhật 10:10 ghi vào (task `tin-ai-tuan`). Trang nạp file này rồi chèn các mục lên ĐẦU danh sách tin trong tab 'Tin mới'; các mục viết tay trong index.html giữ nguyên bên dưới. File hỏng hoặc thiếu thì trang hiện y như cũ, không vỡ. Nhãn `cat` phải nằm trong bảng của bộ lọc: model · gia · agent · antoan · luat · hatang · sangtao · vn. Trần 12 mục, cũ nhất rơi ra trước.",
- "cap_nhat": "2026-12-23",
+ "cap_nhat": "2026-12-27",
  "muc": [
+  {
+   "ngay": "24/12/2026",
+   "cat": "agent",
+   "tieu_de": "Ứng dụng ghi việc cần làm Things nay dùng được với ChatGPT và Claude",
+   "noi_dung": "Theo TechCrunch, người dùng Things có thể nhờ trợ lý AI mình ưa dùng (ChatGPT hoặc Claude) tạo việc cần làm, sắp xếp dự án và quản lý lịch ngay trong ứng dụng này.",
+   "voi_ban": "Nếu đang dùng Things, có thể thử nhờ AI ghi việc bằng lời thay vì gõ từng mục; không dùng Things thì chưa cần làm gì.",
+   "nguon": [
+    {
+     "ten": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/"
+    }
+   ]
+  },
+  {
+   "ngay": "23/12/2026",
+   "cat": "antoan",
+   "tieu_de": "Claude bản mới từ chối khá nhiều yêu cầu về toán do hãng siết rào an toàn",
+   "noi_dung": "Theo The Verge, Anthropic đã chặn Claude giúp việc huấn luyện sơ bộ (bước dạy nền ban đầu) các mô hình AI mới và đặt thêm các rào an toàn mà hãng gọi là thận trọng. Tiêu đề bài báo nói Claude hiện từ chối rất nhiều bài toán.",
+   "voi_ban": "Nếu Claude từ chối một bài toán bình thường, hãy nói rõ mục đích của việc đang làm; vẫn không được thì tạm dùng công cụ khác.",
+   "nguon": [
+    {
+     "ten": "The Verge",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now"
+    }
+   ]
+  },
+  {
+   "ngay": "22/12/2026",
+   "cat": "model",
+   "tieu_de": "ChatGPT cho ngành tài chính được nâng cấp bằng mô hình GPT-6.3 Astra",
+   "noi_dung": "OpenAI cho biết bản ChatGPT dành cho dịch vụ tài chính nay dùng GPT-6.3 Astra, lập luận về tài chính và tìm kiếm thông tin tài chính tốt hơn. Bản này cũng có công cụ sàng lọc công ty và thêm dữ liệu tài chính.",
+   "voi_ban": "Đây là bản dành cho người làm ngành tài chính; người dùng ChatGPT thông thường chưa cần làm gì.",
+   "nguon": [
+    {
+     "ten": "OpenAI (trang chính thức)",
+     "url": "https://openai.com/index/chatgpt-financial-services-updates"
+    }
+   ]
+  },
+  {
+   "ngay": "21/12/2026",
+   "cat": "model",
+   "tieu_de": "Một đơn vị chấm điểm độc lập xếp Claude Opus 5.6 đứng đầu về độ thông minh",
+   "noi_dung": "Theo Artificial Analysis (đơn vị chuyên đo và so sánh các mô hình AI), được Simon Willison trích lại, Claude Opus 5.6 đứng số 1 trên bảng chỉ số thông minh của họ. Chi phí cho mỗi việc của bản này chưa bằng một nửa so với Claude Fable 5.2.",
+   "voi_ban": "Ai dùng Claude cho việc khó có thể thử Opus 5.6; điểm trên bảng xếp hạng không bảo đảm hợp với việc của từng người, nên tự thử trên việc thật.",
+   "nguon": [
+    {
+     "ten": "Simon Willison (blog cá nhân)",
+     "url": "https://simonwillison.net/2026/Dec/21/artificial-analysis/"
+    }
+   ]
+  },
   {
    "ngay": "21/12/2026",
    "cat": "model",
@@ -111,58 +163,6 @@
     {
      "ten": "WION (qua Google News)",
      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPSlhscmdvYVBBaTRtTjk1VkltRDlfUDU1U0FrZncxNnBtclQ5bk1BelBXcWltMHV3OHR5a3dmTWNFeW5uZURzMkxmTXN0dUg1ZlZkQTVBM1pPQ0Jhb3QtTGw0eWdHN0dzV0JlcFdEUlc0REhIN1hvckRtbS1RdDA3S0lzYkhoUk5pMFNhU1cwVHpxZ21sbzRIal9ZYURQakxxM0N1dEtidzlRNUt6MGZoZldXOVM4VTZycVoyNjl0RUFYS3dES2Z4QXJqY9IB0AFBVV95cUxOcEIyNGVTT1lQSEFQRUN3NUFhUGNQclFpb2ZnMkR2RklXSno2UE5wak11X2RaWkVscFZJUWhWNXo0R25qLVdMWnRfUWZrUUhDSE4xLVNRaHRSUExWdWY0cmxqX0dSNEtBcjJKX1RoaHg4di0xU1JpTUR2dEFBeUxpd1NieHh0bWpPMi1oTHN3clBLdnpxajMwSWRBejF3a0htbTlFTEJQMEdhallUSFpGYlRNUHdRTU1XR1F1eU9zTGVYQmFzNFNkYkpaUG5vQjY0?oc=5"
-    }
-   ]
-  },
-  {
-   "ngay": "07/09/2026",
-   "cat": "gia",
-   "tieu_de": "Một trang tin công nghệ đưa tin giá Grok 4.5 của xAI thấp hơn GPT-5 và Claude",
-   "noi_dung": "Theo shattered.io, mẫu Grok 4.5 của xAI được đưa tin với mức giá 2 đô la và 6 đô la, thấp hơn giá của GPT-5 và Claude. Bài không nêu rõ đây là giá tính trên đơn vị nào (ví dụ mỗi triệu chữ đọc vào hay trả ra), nên chưa đủ dữ kiện để so sánh chính xác từng cặp.",
-   "voi_ban": "Nếu đang cân nhắc đổi công cụ chỉ vì giá, nên đợi thêm nguồn xác nhận rõ đơn vị tính giá rồi hãy so sánh, vì tin này còn thiếu chi tiết.",
-   "nguon": [
-    {
-     "ten": "shattered.io (qua Google News)",
-     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1hT091aVZEN2xLOVBOOVRRbmc4WHNfQnNjeTNjMGQ2NndmR2Q5RHRmaElNckp1Vi1vRFh1cjFhWkhXWE5pMDM4c0FNNW1SWGxXclBxOTV0c3AtX3R4LVdYNTVnbmpQOU0?oc=5"
-    }
-   ]
-  },
-  {
-   "ngay": "07/09/2026",
-   "cat": "sangtao",
-   "tieu_de": "Một lập trình viên nhờ Claude Fable 5.1 tự viết công cụ nén video ngay trên trình duyệt",
-   "noi_dung": "Theo blog cá nhân của Simon Willison, tác giả đã nhờ Claude Fable 5.1 chạy trong Claude Code cho web viết một công cụ nén video dùng bản WebAssembly của FFMPEG, để đăng một đoạn video demo quay bằng điện thoại lên blog cá nhân cho gọn dung lượng.",
-   "voi_ban": "Ví dụ cho thấy có thể nhờ AI tự viết một công cụ nhỏ đúng theo nhu cầu cụ thể của mình, thay vì đi tìm phần mềm có sẵn — không cần biết lập trình vẫn mô tả được việc cần làm rồi để AI dựng công cụ đó.",
-   "nguon": [
-    {
-     "ten": "Simon Willison (blog cá nhân)",
-     "url": "https://simonwillison.net/2026/Sep/7/video-compressor/"
-    }
-   ]
-  },
-  {
-   "ngay": "07/09/2026",
-   "cat": "gia",
-   "tieu_de": "OpenAI giữ nguyên giá GPT-6 Astra, đối đầu giá trực tiếp với Anthropic trước khi lên sàn",
-   "noi_dung": "Theo finance.biggo.com, OpenAI vừa xác nhận giữ nguyên mức giá cho mẫu GPT-6 Astra ở khoảng 10 đô la mỗi triệu token đầu vào và 50 đô la mỗi triệu token đầu ra, ngay trong lúc công ty chuẩn bị các bước tiến tới niêm yết công khai (IPO). Mức giá này đặt OpenAI vào thế cạnh tranh giá trực tiếp với Anthropic.",
-   "voi_ban": "Nếu bạn đang dùng API để tự động hoá công việc, giá giữ nguyên nghĩa là chi phí hiện tại không đổi — chưa có lý do phải vội chuyển sang hãng khác vì giá.",
-   "nguon": [
-    {
-     "ten": "finance.biggo.com (qua Google News)",
-     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBUVGNYLW1ORTBqcVZZZjdiampKaGk3M2wtMW9TRXdRTGgxWUNRaEE2MDNISm1iZFNfYjFnVERZb1gwUUJSbTg0YUVpejdoWTV2WFpUR0tDUlcyUFBMb3AtM29QV1MyMFpjOWRSam9YOThPOVlyUnc?oc=5"
-    }
-   ]
-  },
-  {
-   "ngay": "07/09/2026",
-   "cat": "model",
-   "tieu_de": "Chỉ trong một tuần, Anthropic, OpenAI, Meta và Google đều tung mẫu AI mới",
-   "noi_dung": "Theo Startup Fortune, trong cùng một tuần đầu tháng 9/2026, cả bốn hãng lớn — Anthropic, OpenAI, Meta và Google — đều phát hành mẫu AI mới, cho thấy tốc độ cạnh tranh giữa các hãng lớn hiện đang rất nhanh.",
-   "voi_ban": "Không cần chạy theo từng bản cập nhật của các hãng — mẫu AI bạn đang dùng hằng ngày vẫn dùng tốt, việc các hãng đua ra mắt liên tục là chuyện cạnh tranh của họ, không bắt buộc bạn phải đổi công cụ liên tục.",
-   "nguon": [
-    {
-     "ten": "Startup Fortune (qua Google News)",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNS2ZxWVRGaTFpd3Flclo5MlZGVVlZcEw2dzJ4eFZIc3BPR3l4WlhOU1A1N3luMnQxSU9taER4Q2Uxcmp6MElYNW1qaE5XUEpwOEQzQ2xzNWtiQ3ZiSFItQ0REMjBXcFBidnlDZFhEYkpBNDNKTzVXMEFEVHlHaEQ2M0ZKRUp5bHdyQVZYQ1lrb1YwMm13SjNMVmZ4WjZhWFU?oc=5"
     }
    ]
   }
