@@ -692,7 +692,67 @@ const Cloud = {
     }
     return this._g;
   },
+  
+
+  async khachGui(table, obj) {
+    const sb = this.guest();
+    if (!sb) throw {
+      message: 'network'
+    };
+    let loi = null;
+    for (let i = 0; i < 2; i++) {
+      if (i) await new Promise(r => setTimeout(r, 800));
+      const ct = new AbortController(),
+        hen = setTimeout(() => ct.abort(), 12000);
+      try {
+        const {
+          error
+        } = await sb.from(table).insert({
+          id: obj.id,
+          data: obj
+        }).abortSignal(ct.signal);
+        if (!error || error.code === '23505') return;
+        loi = error;
+      } catch (e) {
+        loi = {
+          message: String(e && e.message || e)
+        };
+      } finally {
+        clearTimeout(hen);
+      }
+      if (!ct.signal.aborted && /^([0-9A-Z]{5}|PGRST\d+)$/.test(String(loi.code || ''))) throw {
+        ...loi,
+        tuChoi: true
+      };
+    }
+    throw loi;
+  },
+  
+  async khachTai() {
+    const sb = this.guest();
+    if (!sb) throw new Error('network');
+    const doc = async q => {
+      const {
+        data,
+        error
+      } = await q;
+      if (error) throw error;
+      return data || [];
+    };
+    const [kv, tours, bc] = await Promise.all([doc(sb.from('ps_kv').select('k,v')), doc(sb.from('ps_tours').select('data')), doc(sb.from('ps_broadcasts').select('data'))]);
+    const out = {
+      kv: {},
+      tours: tours.map(r => r.data).filter(Boolean),
+      broadcasts: bc.map(r => r.data).filter(Boolean)
+    };
+    kv.forEach(r => {
+      out.kv[r.k] = r.v;
+    });
+    return out;
+  },
   async custLogin(phone, name) {
+    
+    if (this.sb) await this.signIn();
     const sb = this.sb || this.guest();
     if (!sb) return null;
     const {
@@ -814,6 +874,28 @@ const Cloud = {
 };
 
 
+
+
+const chuDon = v => v === null || v === undefined || typeof v === 'object' ? '' : v;
+const normDon = o => ({
+  ...o,
+  table: chuDon(o && o.table),
+  note: chuDon(o && o.note),
+  byName: chuDon(o && o.byName),
+  items: (o && Array.isArray(o.items) ? o.items : []).filter(i => i && typeof i === 'object').map(i => ({
+    ...i,
+    name: chuDon(i.name),
+    qty: Number(i.qty) || 0
+  }))
+});
+
+function loiGuiKhach(e) {
+  const m = String(e && e.code || '');
+  if (m === '54000') return 'Quán đang nhận quá nhiều yêu cầu, gọi nhân viên giúp nhé.';
+  if (m === 'PGRST205' || m === '42P01') return 'Quán chưa mở mục này, nhờ nhân viên ghi lại giúp nhé.';
+  if (e && e.tuChoi) return 'Quán chưa nhận được yêu cầu này, gọi nhân viên giúp nhé.';
+  return 'Mạng lỗi, chưa chắc quán đã nhận. Bấm gửi lại nhé, quán không bị nhận trùng.';
+}
 function applyRealtime(rawSet, payload, norm) {
   if (payload.eventType === 'DELETE') {
     const id = payload.old && payload.old.id;
@@ -2530,7 +2612,7 @@ function App() {
         const d = await Cloud.bootstrap();
         if (!alive) return;
         const L = latest.current;
-        setOrders(d.orders || []);
+        setOrders((d.orders || []).map(normDon));
         setFeedback(d.feedback || []);
         setBroadcasts(d.broadcasts || []);
         setAlerts(d.alerts || []);
@@ -2560,7 +2642,7 @@ function App() {
         if (d.kv.promos) setPromos(d.kv.promos);else Cloud.setKv('promos', L.promos);
         if (d.kv.tiers) setTiers(d.kv.tiers);else Cloud.setKv('tiers', L.tiers);
         Cloud.setStatus('synced');
-        subs.push(Cloud.subscribe('ps_orders', p => applyRealtime(setOrders, p)));
+        subs.push(Cloud.subscribe('ps_orders', p => applyRealtime(setOrders, p, normDon)));
         subs.push(Cloud.subscribe('ps_feedback', p => applyRealtime(setFeedback, p)));
         subs.push(Cloud.subscribe('ps_customers', p => applyRealtime(setCustomers, p, normCust)));
         subs.push(Cloud.subscribe('ps_broadcasts', p => applyRealtime(setBroadcasts, p)));
@@ -2598,7 +2680,7 @@ function App() {
               Cloud.matKetNoi = false;
               Cloud.setStatus(Cloud.writeError ? 'error' : 'synced');
             }
-            if (n.orders) setOrders(n.orders);
+            if (n.orders) setOrders(n.orders.map(normDon));
             if (n.feedback) setFeedback(n.feedback);
             if (n.broadcasts) setBroadcasts(n.broadcasts);
             if (n.alerts) setAlerts(n.alerts);
@@ -2642,13 +2724,64 @@ function App() {
       });
     };
   }, []);
-  const flash = m => {
+  const henTat = useRef(null);
+  const flash = (m, ms) => {
     setToast(m);
-    setTimeout(() => setToast(null), 2200);
+    clearTimeout(henTat.current);
+    henTat.current = setTimeout(() => setToast(null), ms || 2200);
   };
   const isCust = meId && typeof meId === 'string' && meId.indexOf('c:') === 0;
   const custMe = useMemo(() => isCust ? customers.find(c => c.id === meId.slice(2)) : null, [isCust, customers, meId]);
   const me = useMemo(() => staff.find(s => s.id === meId), [staff, meId]);
+  
+
+  const khachRieng = !!isCust && !Cloud.hasKey();
+  const [taiKhach, setTaiKhach] = useState('syncing');
+  useEffect(() => {
+    if (!khachRieng) return;
+    let song = true;
+    const tai = async () => {
+      try {
+        const d = await Cloud.khachTai();
+        if (!song) return;
+        if (d.kv.menu) setMenu(normMenu(d.kv.menu));
+        if (d.kv.tables) setTables(d.kv.tables);
+        if (d.kv.promos) setPromos(d.kv.promos);
+        if (d.kv.tiers) setTiers(d.kv.tiers);
+        setTours(d.tours);
+        setBroadcasts(d.broadcasts);
+        setTaiKhach('synced');
+      } catch (e) {
+        if (song) setTaiKhach(c => c === 'synced' ? c : 'error');
+      }
+    };
+    tai();
+    const t = setInterval(() => {
+      if (!document.hidden) tai();
+    }, 60000);
+    window.addEventListener('online', tai);
+    return () => {
+      song = false;
+      clearInterval(t);
+      window.removeEventListener('online', tai);
+    };
+  }, [khachRieng]);
+  
+  const guiLen = async (mang, obj) => {
+    await Cloud.khachGui(CLOUD_ARRAYS[mang], obj);
+    const dat = {
+      orders: setOrders,
+      alerts: setAlerts,
+      bookings: setBookings,
+      signups: setSignups,
+      feedback: setFeedback,
+      highlights: setHighlights
+    }[mang];
+    dat(v => v.some(x => x.id === obj.id) ? v : [{
+      ...obj,
+      guiTs: Date.now()
+    }, ...v]);
+  };
   const isManager = me && me.role === 'manager';
   const isCounter = me && me.role === 'counter';
   const pendingCount = orders.filter(o => o.status === 'pending').length;
@@ -2727,7 +2860,11 @@ function App() {
       dark: dark,
       setDark: setDark,
       onLogout: () => setMeId(null),
-      flash: flash
+      flash: flash,
+      toast: toast,
+      rieng: khachRieng,
+      taiKhach: taiKhach,
+      guiLen: guiLen
     });
   }
   if (!me) return  React.createElement(Login, {
@@ -3049,10 +3186,15 @@ function Login({
     }
     const same = x => (x || '').replace(/\s/g, '') === ph.replace(/\s/g, '');
     setBusy(true);
+    let loi = null;
     try {
       
-      const rec = await Cloud.custLogin(ph, name.trim());
-      if (rec && rec.id) {
+      const kq = await Cloud.custLogin(ph, name.trim());
+      const rec = kq && kq.id ? normCust(kq) : null;
+      if (!rec) loi = {
+        message: 'network'
+      };
+      if (rec) {
         setCustomers(v => v.some(c => c.id === rec.id) ? v.map(c => c.id === rec.id ? {
           ...c,
           ...rec
@@ -3060,12 +3202,20 @@ function Login({
         onCust('c:' + rec.id);
         return;
       }
-    } catch (e) { } finally {
+    } catch (e) {
+      loi = e || {};
+    } finally {
       setBusy(false);
     }
     const found = customers.find(c => same(c.phone));
     if (found) {
       onCust('c:' + found.id);
+      return;
+    }
+    
+    if (loi && !Cloud.hasKey()) {
+      const m = String(loi.message || '');
+      alert(/so dien thoai/.test(m) ? 'Số điện thoại chưa đúng, xem lại giúp nhé' : /qua nhieu/.test(m) ? 'Quán đang có quá nhiều lượt vào, đợi ít phút hoặc gọi nhân viên giúp' : 'Chưa nối được với quán. Kiểm tra mạng rồi bấm lại nhé');
       return;
     }
     const nm = name.trim() || 'Khách ' + ph.slice(-3);
@@ -3140,6 +3290,7 @@ function Login({
   },  React.createElement("span", null, "Số điện thoại *"),  React.createElement("input", {
     className: "inp",
     autoFocus: true,
+    maxLength: 20,
     value: phone,
     onChange: e => setPhone(e.target.value),
     placeholder: "09xx xxx xxx",
@@ -3149,6 +3300,7 @@ function Login({
     className: "fld"
   },  React.createElement("span", null, "Tên (nếu là khách mới)"),  React.createElement("input", {
     className: "inp",
+    maxLength: 80,
     value: name,
     onChange: e => setName(e.target.value),
     placeholder: "Tên của bạn"
@@ -4298,6 +4450,7 @@ function OrderCard({
   onCancel,
   done
 }) {
+  o = normDon(o);  
   const ago = Math.max(0, Math.round((Date.now() - o.ts) / 60000));
   return  React.createElement("div", {
     className: 'ocard' + (done ? ' done' : '')
@@ -11741,9 +11894,48 @@ function CustomerApp({
   dark,
   setDark,
   onLogout,
-  flash
+  flash,
+  toast,
+  rieng,
+  taiKhach,
+  guiLen
 }) {
   const [view, setView] = useState('order');
+  const [dang, setDang] = useState(false); 
+  const khoaGui = useRef(false),
+    lo = useRef(null);
+  
+  const gui = async (mang, obj, cauXong) => {
+    if (khoaGui.current) return false;
+    khoaGui.current = true;
+    setDang(true);
+    const {
+        id,
+        ts,
+        ...ruot
+      } = obj,
+      dau = mang + JSON.stringify(ruot);
+    if (lo.current && lo.current.dau === dau) obj = {
+      ...obj,
+      id: lo.current.id
+    };
+    try {
+      await guiLen(mang, obj);
+      lo.current = null;
+      flash(cauXong, 3000);
+      return true;
+    } catch (e) {
+      lo.current = e && e.tuChoi ? null : {
+        dau,
+        id: obj.id
+      };
+      flash(loiGuiKhach(e), 6000);
+      return false;
+    } finally {
+      khoaGui.current = false;
+      setDang(false);
+    }
+  };
   const [readBc, setReadBc] = usePersist('ps.readBc', []);
   const myOrders = orders.filter(o => o.by === 'c:' + cust.id).slice(0, 20);
   const unread = (broadcasts || []).filter(b => !readBc.includes(b.id)).length;
@@ -11802,7 +11994,7 @@ function CustomerApp({
     className: "sub"
   }, "Xin chào, ", cust.name, " · ", t[1])),  React.createElement("div", {
     className: "spacer"
-  }),  React.createElement(CloudDot, {
+  }), !rieng &&  React.createElement(CloudDot, {
     status: cloud
   }),  React.createElement("button", {
     className: "iconbtn",
@@ -11829,7 +12021,12 @@ function CustomerApp({
     title: "Đăng xuất"
   },  React.createElement("i", {
     className: "ti ti-logout"
-  }))),  React.createElement("div", {
+  }))), rieng && taiKhach !== 'synced' &&  React.createElement("div", {
+    className: 'dongbo' + (taiKhach === 'error' ? ' loi' : ''),
+    role: "status"
+  },  React.createElement("i", {
+    className: 'ti ' + (taiKhach === 'error' ? 'ti-cloud-x' : 'ti-loader-2 quay')
+  }),  React.createElement("span", null, taiKhach === 'error' ? 'Chưa tải được thực đơn của quán, món và giá bên dưới có thể đã cũ. Kiểm tra mạng nhé.' : 'Đang tải thực đơn của quán…')),  React.createElement("div", {
     className: "content"
   }, view === 'order' &&  React.createElement(CustOrder, {
     cust: cust,
@@ -11837,28 +12034,38 @@ function CustomerApp({
     menu: menu,
     promos: promos,
     orders: myOrders,
-    setOrders: setOrders,
     alerts: alerts,
-    setAlerts: setAlerts,
-    flash: flash
+    flash: flash,
+    gui: gui,
+    dang: dang,
+    rieng: rieng
   }), view === 'book' &&  React.createElement(CustBooking, {
     cust: cust,
     tables: tables,
     bookings: myBook,
     setBookings: setBookings,
-    flash: flash
+    flash: flash,
+    gui: gui,
+    dang: dang,
+    rieng: rieng
   }), view === 'hl' &&  React.createElement(CustHighlight, {
     cust: cust,
     tables: tables,
     mine: myHl,
     setHighlights: setHighlights,
-    flash: flash
+    flash: flash,
+    gui: gui,
+    dang: dang,
+    rieng: rieng
   }), view === 'tour' &&  React.createElement(CustTours, {
     cust: cust,
     tours: tours,
     signups: signups,
     setSignups: setSignups,
-    flash: flash
+    flash: flash,
+    gui: gui,
+    dang: dang,
+    rieng: rieng
   }), view === 'points' &&  React.createElement(CustPoints, {
     cust: cust,
     promos: promos,
@@ -11868,13 +12075,16 @@ function CustomerApp({
     broadcasts: broadcasts
   }), view === 'fb' &&  React.createElement(CustFeedback, {
     cust: cust,
-    setFeedback: setFeedback,
-    flash: flash
+    flash: flash,
+    gui: gui,
+    dang: dang
   }))),  React.createElement(ThanhDay, {
     muc: NAV,
     cur: view,
     onPick: setView,
     luon: true
+  }),  React.createElement(Toast, {
+    msg: toast
   }));
 }
 function CustNoti({
@@ -11936,12 +12146,24 @@ function CustNoti({
     }, k.label)));
   })));
 }
+
+
+const chipRieng = x => x.guiTs ? {
+  chip: 'gr',
+  label: 'Quán đã nhận'
+} : {
+  chip: 'r',
+  label: 'Chưa tới quán'
+};
 function CustBooking({
   cust,
   tables,
   bookings,
   setBookings,
-  flash
+  flash,
+  gui,
+  dang,
+  rieng
 }) {
   const types = [...new Set(tables.map(t => t.type).filter(Boolean))];
   const [f, setF] = useState(() => ({
@@ -11957,7 +12179,7 @@ function CustBooking({
     return t ? t.price : 0;
   };
   const est = (Number(f.hours) || 0) * priceOf(f.tableType);
-  const send = () => {
+  const send = async () => {
     if (!f.date || !f.time) {
       flash('Chọn ngày & giờ');
       return;
@@ -11966,7 +12188,7 @@ function CustBooking({
       flash('Không đặt được ngày đã qua');
       return;
     }
-    setBookings(v => [{
+    const xong = await gui('bookings', {
       id: uid(),
       custId: cust.id,
       custName: cust.name,
@@ -11979,12 +12201,11 @@ function CustBooking({
       note: f.note.trim(),
       status: 'pending',
       ts: Date.now()
-    }, ...v]);
-    setF({
-      ...f,
+    }, 'Đã gửi yêu cầu đặt bàn, quán nhận được rồi');
+    if (xong) setF(v => ({
+      ...v,
       note: ''
-    });
-    flash('Đã gửi yêu cầu đặt bàn — quán sẽ xác nhận sớm ⏳');
+    }));
   };
   const cancel = id => {
     if (confirm('Huỷ yêu cầu đặt bàn này?')) setBookings(v => v.filter(b => b.id !== id));
@@ -12085,6 +12306,7 @@ function CustBooking({
     className: "fld"
   },  React.createElement("span", null, "Ghi chú"),  React.createElement("input", {
     className: "inp",
+    maxLength: 300,
     value: f.note,
     onChange: e => setF({
       ...f,
@@ -12098,15 +12320,16 @@ function CustBooking({
     }
   }, "Tạm tính tiền bàn: ", fmtVnd(est)),  React.createElement("button", {
     className: "btn block wide",
-    onClick: send
+    onClick: send,
+    disabled: dang
   },  React.createElement("i", {
-    className: "ti ti-send"
-  }), "Gửi yêu cầu đặt bàn"),  React.createElement("p", {
+    className: 'ti ' + (dang ? 'ti-loader-2 quay' : 'ti-send')
+  }), dang ? 'Đang gửi…' : 'Gửi yêu cầu đặt bàn'),  React.createElement("p", {
     className: "hint",
     style: {
       marginTop: 8
     }
-  }, "Quán sẽ xác nhận hoặc báo lại nếu kín bàn. Kết quả hiện ngay bên dưới."))),  React.createElement("div", {
+  }, rieng ? 'Quán xác nhận qua điện thoại hoặc tại quầy. Muốn đổi giờ hay huỷ thì báo nhân viên.' : 'Quán sẽ xác nhận hoặc báo lại nếu kín bàn. Kết quả hiện ngay bên dưới.'))),  React.createElement("div", {
     className: "panel"
   },  React.createElement("div", {
     className: "panel-h"
@@ -12121,7 +12344,7 @@ function CustBooking({
     icon: "ti-calendar-off",
     text: "Bạn chưa đặt bàn lần nào"
   }), mine.map(b => {
-    const st = BK_ST[b.status] || BK_ST.pending;
+    const st = rieng ? chipRieng(b) : BK_ST[b.status] || BK_ST.pending;
     return  React.createElement("div", {
       className: "row",
       key: b.id
@@ -12140,7 +12363,7 @@ function CustBooking({
       className: "hint"
     }, b.tableType, " · ", b.people, " người", b.reason ? ' · ' + b.reason : '')),  React.createElement("span", {
       className: 'chip ' + st.chip
-    }, st.label), b.status === 'pending' &&  React.createElement("button", {
+    }, st.label), b.status === 'pending' && !(rieng && b.guiTs) &&  React.createElement("button", {
       className: "nutnho",
       "aria-label": "Xoá",
       onClick: () => cancel(b.id)
@@ -12154,19 +12377,22 @@ function CustTours({
   tours,
   signups,
   setSignups,
-  flash
+  flash,
+  gui,
+  dang,
+  rieng
 }) {
   const up = [...tours].filter(t => !t.date || t.date >= today()).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
   const past = [...tours].filter(t => t.date && t.date < today()).sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 5);
   const regOf = t => signups.filter(s => s.tourId === t.id);
-  const mine = t => signups.find(s => s.tourId === t.id && s.custId === cust.id);
-  const join = t => {
+  const mine = t => signups.find(s => s.tourId === t.id && s.custId === cust.id && (!rieng || s.guiTs));
+  const join = async t => {
     const regs = regOf(t);
-    if (regs.length >= (Number(t.players) || 0)) {
+    if (!rieng && regs.length >= (Number(t.players) || 0)) {
       flash('Giải đã đủ người rồi 😢');
       return;
     }
-    setSignups(v => [{
+    await gui('signups', {
       id: uid(),
       tourId: t.id,
       custId: cust.id,
@@ -12175,8 +12401,7 @@ function CustTours({
       checkedIn: false,
       paid: false,
       ts: Date.now()
-    }, ...v]);
-    flash('Đăng ký thành công! Tới quán đóng lệ phí nhé 🏆');
+    }, 'Đã gửi đăng ký, quán nhận được rồi. Tới quán đóng lệ phí nhé');
   };
   const leave = t => {
     const m = mine(t);
@@ -12190,7 +12415,7 @@ function CustTours({
     const regs = regOf(t);
     const slots = Number(t.players) || 0;
     const me = mine(t);
-    const full = regs.length >= slots;
+    const full = !rieng && regs.length >= slots;
     return  React.createElement("div", {
       className: "card",
       key: t.id,
@@ -12230,7 +12455,7 @@ function CustTours({
       }
     },  React.createElement("i", {
       className: "ti ti-users"
-    }), " ", regs.length, "/", slots, " người", full && !me ? ' · ĐÃ ĐỦ' : ''),  React.createElement("div", {
+    }), " ", rieng ? 'tối đa ' + slots : regs.length + '/' + slots, " người", full && !me ? ' · ĐÃ ĐỦ' : ''),  React.createElement("div", {
       className: "grid-stat",
       style: {
         margin: isPast ? 0 : '0 0 12px',
@@ -12251,14 +12476,16 @@ function CustTours({
       }
     }, fmtVnd(v)),  React.createElement("div", {
       className: "l"
-    }, l)))), !isPast && (me ?  React.createElement("button", {
+    }, l)))), !isPast && (me && rieng ?  React.createElement("p", {
+      className: "hint"
+    }, "Muốn huỷ đăng ký thì báo nhân viên quán.") : me ?  React.createElement("button", {
       className: "btn ghost block",
       onClick: () => leave(t)
     },  React.createElement("i", {
       className: "ti ti-x"
     }), "Huỷ đăng ký") :  React.createElement("button", {
       className: "btn block wide",
-      disabled: full,
+      disabled: full || dang,
       onClick: () => join(t)
     },  React.createElement("i", {
       className: "ti ti-user-plus"
@@ -12294,10 +12521,11 @@ function CustOrder({
   menu,
   promos,
   orders,
-  setOrders,
   alerts,
-  setAlerts,
-  flash
+  flash,
+  gui,
+  dang,
+  rieng
 }) {
   const qrNo = qrTableNo();
   const findQr = list => {
@@ -12305,7 +12533,8 @@ function CustOrder({
     const t = (list || []).find(x => String(x.no) === String(qrNo));
     return t ? t.id : null;
   };
-  const [sel, setSel] = useState(() => findQr(tables));
+  const [selId, setSel] = useState(() => findQr(tables));
+  const sel = tables.some(t => t.id === selId) ? selId : null; 
   const [cart, setCart] = useState({});
   const [note, setNote] = useState('');
   const [showPromo, setShowPromo] = useState(false);
@@ -12335,7 +12564,7 @@ function CustOrder({
     if (q <= 0) delete nc[n];else nc[n] = q;
     return nc;
   });
-  const send = () => {
+  const send = async () => {
     if (!sel) {
       flash('Chọn bàn bạn đang ngồi');
       return;
@@ -12350,7 +12579,7 @@ function CustOrder({
       qty,
       price: priceOfItem(menu, name)
     }));
-    setOrders(v => [{
+    const xong = await gui('orders', {
       id: uid(),
       table: tbl.no,
       items,
@@ -12360,22 +12589,23 @@ function CustOrder({
       source: 'customer',
       status: 'pending',
       ts: Date.now()
-    }, ...v]);
-    setCart({});
-    setNote('');
-    flash('Đã gửi order về quầy, nhân viên mang ra ngay 🎱'); 
+    }, 'Đã gửi order, quầy nhận được rồi');
+    if (xong) {
+      setCart({});
+      setNote('');
+    } 
   };
   
   const myOpen = kind => {
     const tbl = tables.find(t => t.id === sel);
-    return tbl && (alerts || []).some(a => a.status === 'open' && !alertExpired(a) && a.kind === kind && a.table === tbl.no && a.by === 'c:' + cust.id);
-  };
+    return tbl && (alerts || []).some(a => a.status === 'open' && !alertExpired(a) && a.kind === kind && a.table === tbl.no && a.by === 'c:' + cust.id && (!rieng || a.guiTs && Date.now() - a.guiTs < 300000));
+  }; 
   const CALL_MSG = {
     end: 'Đã báo nhân viên ra tắt bàn ✓',
     rack: 'Đã báo nhân viên ra xếp bi ✓',
     remind: 'Đã nhắc quầy mang đồ ra ✓'
   };
-  const callStaff = kind => {
+  const callStaff = async kind => {
     if (!sel) {
       flash('Chọn bàn bạn đang ngồi trước nhé');
       return;
@@ -12385,7 +12615,7 @@ function CustOrder({
       return;
     }
     const tbl = tables.find(t => t.id === sel);
-    setAlerts(v => [{
+    await gui('alerts', {
       id: uid(),
       kind,
       table: tbl.no,
@@ -12394,8 +12624,7 @@ function CustOrder({
       source: 'customer',
       status: 'open',
       ts: Date.now()
-    }, ...v]);
-    flash(CALL_MSG[kind] || 'Đã báo nhân viên ✓');
+    }, CALL_MSG[kind] || 'Đã báo nhân viên ✓');
   };
   return  React.createElement("div", null, live.length > 0 &&  React.createElement("div", {
     className: "khoi"
@@ -12485,6 +12714,7 @@ function CustOrder({
   }, [['rack', 'hv hv-xepbi', 'Xếp bi', ''], ['remind', 'ti ti-alarm', 'Đồ chưa mang ra', 'a'], ['end', 'ti ti-flag-check', 'Đã chơi xong', 'r']].map(([k, ic, chu, mau]) =>  React.createElement("button", {
     key: k,
     className: myOpen(k) ? 'roi' : mau,
+    disabled: dang,
     onClick: () => callStaff(k)
   },  React.createElement("i", {
     className: ic
@@ -12566,19 +12796,20 @@ function CustOrder({
     }
   },  React.createElement("span", null, "Ghi chú (ít đá, không đường…)"),  React.createElement("input", {
     className: "inp",
+    maxLength: 300,
     value: note,
     onChange: e => setNote(e.target.value),
     placeholder: "Tuỳ chọn"
   })))),  React.createElement("button", {
     className: "btn wide block",
     onClick: send,
-    disabled: !sel || count === 0,
+    disabled: !sel || count === 0 || dang,
     style: {
       marginBottom: 16
     }
   },  React.createElement("i", {
-    className: "ti ti-send"
-  }), "Gửi order", sel ? ` · Bàn ${tables.find(t => t.id === sel).no}` : '', count > 0 ? ` · ${count} món · ${fmtVnd(cartTotal)}` : ''), orders.length > 0 &&  React.createElement("div", {
+    className: 'ti ' + (dang ? 'ti-loader-2 quay' : 'ti-send')
+  }), dang ? 'Đang gửi' : 'Gửi order', sel ? ` · Bàn ${tables.find(t => t.id === sel).no}` : '', count > 0 ? ` · ${count} món · ${fmtVnd(cartTotal)}` : ''), orders.length > 0 &&  React.createElement("div", {
     className: "panel"
   },  React.createElement("div", {
     className: "panel-h"
@@ -12606,7 +12837,9 @@ function CustOrder({
   }, new Date(o.ts).toLocaleTimeString('vi', {
     hour: '2-digit',
     minute: '2-digit'
-  }), o.note ? ' · ' + o.note : '')),  React.createElement("span", {
+  }), o.note ? ' · ' + o.note : '')), rieng ?  React.createElement("span", {
+    className: 'chip ' + chipRieng(o).chip
+  }, chipRieng(o).label) :  React.createElement("span", {
     className: 'chip ' + (o.status === 'done' ? 'gr' : 'a')
   }, o.status === 'done' ? 'Đã phục vụ' : 'Đang chờ'))))));
 }
@@ -12932,20 +13165,21 @@ function CustPoints({
 }
 function CustFeedback({
   cust,
-  setFeedback,
-  flash
+  flash,
+  gui,
+  dang
 }) {
   const [rating, setRating] = useState('good');
   const [tags, setTags] = useState([]);
   const [comment, setComment] = useState('');
   const [sent, setSent] = useState(false);
   const toggleTag = t => setTags(v => v.includes(t) ? v.filter(x => x !== t) : [...v, t]);
-  const submit = () => {
+  const submit = async () => {
     if (tags.length === 0 && !comment.trim()) {
       flash('Chọn vài mục hoặc viết góp ý nhé');
       return;
     }
-    setFeedback(v => [{
+    const xong = await gui('feedback', {
       id: uid(),
       custId: cust.id,
       custName: cust.name,
@@ -12953,11 +13187,12 @@ function CustFeedback({
       tags,
       comment: comment.trim(),
       ts: Date.now()
-    }, ...v]);
-    setSent(true);
-    setTags([]);
-    setComment('');
-    flash('Cảm ơn bạn đã góp ý! 🙏');
+    }, 'Đã gửi góp ý, cảm ơn bạn nhé');
+    if (xong) {
+      setSent(true);
+      setTags([]);
+      setComment('');
+    }
   };
   if (sent) return  React.createElement("div", {
     className: "card",
@@ -13046,15 +13281,17 @@ function CustFeedback({
     className: "fld"
   },  React.createElement("span", null, "Nhận xét thêm"),  React.createElement("textarea", {
     className: "inp",
+    maxLength: 1000,
     value: comment,
     onChange: e => setComment(e.target.value),
     placeholder: "Chia sẻ thêm cảm nhận của bạn…"
   })),  React.createElement("button", {
     className: "btn block wide",
-    onClick: submit
+    onClick: submit,
+    disabled: dang
   },  React.createElement("i", {
-    className: "ti ti-send"
-  }), "Gửi góp ý"))));
+    className: 'ti ' + (dang ? 'ti-loader-2 quay' : 'ti-send')
+  }), dang ? 'Đang gửi…' : 'Gửi góp ý'))));
 }
 
 
@@ -13137,7 +13374,10 @@ function CustHighlight({
   tables,
   mine,
   setHighlights,
-  flash
+  flash,
+  gui,
+  dang,
+  rieng
 }) {
   const qrNo = qrTableNo();
   const findQr = list => {
@@ -13166,7 +13406,7 @@ function CustHighlight({
   }, [tables]);
   const list = [...(mine || [])].sort((a, b) => b.ts - a.ts);
   const vids = list.filter(h => h.status === 'done' && safeUrl(h.videoUrl));
-  const send = () => {
+  const send = async () => {
     if (!sel) {
       flash('Chọn bàn bạn đang chơi');
       return;
@@ -13184,7 +13424,7 @@ function CustHighlight({
       flash('Bàn không còn tồn tại');
       return;
     }
-    setHighlights(v => [{
+    const xong = await gui('highlights', {
       id: uid(),
       custId: cust.id,
       custName: cust.name,
@@ -13197,12 +13437,11 @@ function CustHighlight({
       note: f.note.trim(),
       status: 'pending',
       ts: Date.now()
-    }, ...v]);
-    setF({
-      ...f,
+    }, 'Đã gửi yêu cầu cắt clip, quán nhận được rồi');
+    if (xong) setF(v => ({
+      ...v,
       note: ''
-    });
-    flash('Đã gửi yêu cầu cắt clip — quán sẽ gửi video sớm 🎬');
+    }));
   };
   const quick = back => setF(x => ({
     ...x,
@@ -13334,6 +13573,7 @@ function CustHighlight({
     className: "fld"
   },  React.createElement("span", null, "Mô tả pha bóng"),  React.createElement("input", {
     className: "inp",
+    maxLength: 300,
     value: f.note,
     onChange: e => setF({
       ...f,
@@ -13349,10 +13589,11 @@ function CustHighlight({
     className: "ti ti-clock"
   }), "Cắt đoạn ", hlRange(f), " · dài ~", hlLen(f), " giây"),  React.createElement("button", {
     className: "btn block wide",
-    onClick: send
+    onClick: send,
+    disabled: dang
   },  React.createElement("i", {
-    className: "ti ti-send"
-  }), "Gửi yêu cầu cắt clip"),  React.createElement("p", {
+    className: 'ti ' + (dang ? 'ti-loader-2 quay' : 'ti-send')
+  }), dang ? 'Đang gửi…' : 'Gửi yêu cầu cắt clip'),  React.createElement("p", {
     className: "hint",
     style: {
       marginTop: 8
@@ -13372,7 +13613,7 @@ function CustHighlight({
     icon: "ti-video-off",
     text: "Bạn chưa xin cắt clip lần nào"
   }), list.map(h => {
-    const st = HL_ST[h.status] || HL_ST.pending;
+    const st = rieng ? chipRieng(h) : HL_ST[h.status] || HL_ST.pending;
     return  React.createElement("div", {
       className: "row",
       key: h.id
@@ -13391,7 +13632,7 @@ function CustHighlight({
       className: "hint"
     }, h.note || '—', h.reason ? ' · ' + h.reason : '')),  React.createElement("span", {
       className: 'chip ' + st.chip
-    }, st.label), h.status === 'pending' &&  React.createElement("button", {
+    }, st.label), h.status === 'pending' && !(rieng && h.guiTs) &&  React.createElement("button", {
       className: "nutnho",
       "aria-label": "Xoá",
       onClick: () => cancel(h.id)
