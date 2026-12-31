@@ -3506,6 +3506,7 @@ Hãy đóng vai người can ngăn: nêu 5 lý do không nên mua, và 3 phươn
       <li><a href="#claude-excel-lam-sach-phan-tich">Claude phân tích file Excel: làm sạch trước, kiểm lại một con số sau</a></li>
       <li><a href="#claude-artifact-thanh-ung-dung-may-tinh">Biến artifact của Claude thành ứng dụng máy tính và dùng kho Explore</a></li>
       <li><a href="#claude-projects-moi-nhieu-luong">Projects mới của Claude: một điều phối viên chia việc lớn cho nhiều luồng làm song song</a></li>
+      <li><a href="#chon-co-so-du-lieu-cho-claude-code">Chọn nơi chứa dữ liệu khi dựng công cụ bằng Claude Code</a></li>
     </ol>
   </nav>
 
@@ -4085,6 +4086,47 @@ claude</code>
       </ol>
     </div>
     <div class="source-note">Theo video: <a href="https://www.youtube.com/watch?v=QRmXjzWfMAo" target="_blank" rel="noopener">The AI Advantage, Latest Updates That Changed How I Use Claude, 12/12/2026</a></div>
+    <h3>Giao việc cho Claude Code: nêu mục tiêu, đưa đủ bối cảnh</h3>
+    <p class="giup-gi"><b>Giúp gì:</b> Người giao việc bớt phải chỉ từng bước và biết việc nào nên giao hẳn cho AI.</p>
+    <p>Theo kênh Under30 kể lại lời Boris Cherny, người tạo ra Claude Code: ra lệnh bằng mục tiêu, cấp đủ bối cảnh, và để một Claude đầu mối chia việc cho các Claude khác thay vì tự canh nhiều cửa sổ.</p>
+    <ul class="checklist">
+      <li><strong>Nêu mục tiêu</strong>, ví dụ giữ kho mã khỏe mạnh, thay vì chỉ sửa một bài kiểm thử.</li>
+      <li><strong>Giao việc lặp</strong>: việc gì lặp nhiều lần trong tuần thì để AI làm.</li>
+      <li><strong>Giữ việc có ý nghĩa riêng</strong> cho mình.</li>
+      <li><strong>Nhiều tác tử không tự tốt hơn</strong>, chỉ có lợi khi việc chia song song được.</li>
+    </ul>
+    <div class="lam-ngay"><b>Làm thử ngay</b>
+      <ol class="steps">
+        <li>Viết mục tiêu cuối cùng bạn muốn đạt trong một câu.</li>
+        <li>Đính kèm tài liệu, thư hoặc lịch liên quan.</li>
+        <li>Với việc lớn, gõ “hãy trình kế hoạch trước khi làm”.</li>
+        <li>Khi xong, gõ “rà lại và chỉ ra chỗ có thể làm tốt hơn”.</li>
+        <li>Dán 3 lời giao việc hay dùng rồi hỏi “tôi còn thiếu gì?”.</li>
+      </ol>
+    </div>
+    <div class="source-note">Theo video: <a href="https://www.youtube.com/watch?v=i1FShaB-jq8" target="_blank" rel="noopener">Under30, Thói quen dùng Claude Code của Boris Cherny, 31/12/2026</a></div>
+  </section>
+
+  <section id="chon-co-so-du-lieu-cho-claude-code">
+    <h2><span class="num">13</span> Chọn nơi chứa dữ liệu khi dựng công cụ bằng Claude Code</h2>
+    <p class="giup-gi"><b>Giúp gì:</b> Bạn biết khi nào một file bảng tính là đủ và khi nào cần cơ sở dữ liệu có phân quyền.</p>
+    <p>Theo kênh AI Master, video do Softr tài trợ và Softr được chấm cao nhất. File bảng tính yếu khi cần liên kết dữ liệu và phân quyền. Supabase truy vấn mạnh nhưng phải tự dựng đăng nhập và quyền.</p>
+    <ul class="checklist">
+      <li><strong>Phân tích một lần</strong> thì dùng file là đủ.</li>
+      <li><strong>Nhiều người dùng chung</strong> cần đăng nhập và phân quyền.</li>
+      <li><strong>Chụp bản sao trước khi sửa hàng loạt</strong> để khôi phục được.</li>
+      <li><strong>Cấp quyền chỉ xem</strong> nếu AI không cần sửa.</li>
+    </ul>
+    <div class="tip">⚠️ Bảng chấm điểm nằm trong video được tài trợ, nên tự thử trước khi chọn.</div>
+    <div class="lam-ngay"><b>Làm thử ngay</b>
+      <ol class="steps">
+        <li>Viết ra ai sẽ dùng và ai được sửa dữ liệu.</li>
+        <li>Chỉ cần phân tích một lần thì đưa file cho Claude.</li>
+        <li>Cần dùng lâu thì chọn cơ sở dữ liệu có phân quyền và kết nối qua cổng MCP.</li>
+        <li>Trước khi sửa hàng loạt, yêu cầu “tạo bản sao lưu trước”.</li>
+      </ol>
+    </div>
+    <div class="source-note">Theo video: <a href="https://www.youtube.com/watch?v=yqcHhbgYRlE" target="_blank" rel="noopener">AI Master, Claude Code với cơ sở dữ liệu, 29/12/2026</a></div>
   </section>
 
   <footer>
@@ -4112,6 +4154,7 @@ claude</code>
       <li><a href="#nd-3d-tac-tu-blender">Từ một ý tưởng tới bộ vật thể 3D cùng phong cách: tác tử dựng chuỗi, Blender ghép cảnh</a></li>
       <li><a href="#magi2-video-ai-gia-thap">Magi 2: làm video AI có tiếng nói với giá thấp, sáu kiểu cảnh và cách viết chỉ dẫn</a></li>
       <li><a href="#klap-cat-video-dai-thanh-video-ngan">Klap: biến một video dài thành nhiều video ngắn dọc, kiểm từng clip trước khi đăng</a></li>
+      <li><a href="#dreamina-noi-codex-lam-video-quang-cao">Nối Dreamina với ChatGPT hoặc Claude để làm video quảng cáo</a></li>
     </ol>
   </nav>
 
@@ -4554,6 +4597,28 @@ claude</code>
       </ol>
     </div>
     <div class="source-note">Theo video: <a href="https://www.youtube.com/watch?v=wb7XRRjLYnw" target="_blank" rel="noopener">AI Master, AI Clipping Tutorial: How to Turn Long Videos Into Shorts with AI, 17/12/2026</a></div>
+  </section>
+
+  <section id="dreamina-noi-codex-lam-video-quang-cao">
+    <h2><span class="num">12</span> Nối Dreamina với ChatGPT hoặc Claude để làm video quảng cáo</h2>
+    <p class="giup-gi"><b>Giúp gì:</b> Bạn đi từ ý tưởng tới video quảng cáo ngay trong một khung chat, không phải chép qua lại giữa nhiều trang.</p>
+    <p>Theo kênh Phan Đông Giang, Dreamina có cổng MCP (chuẩn cắm công cụ) để ChatGPT, Codex hoặc Claude gọi thẳng việc tạo video. Quy trình mẫu trong video phải xin từ tác giả.</p>
+    <ul class="checklist">
+      <li><strong>Công cụ hỏi xác nhận</strong> trước khi tốn điểm tạo video.</li>
+      <li><strong>Tạo bản 720p trước</strong>, phóng nét sau để đỡ tốn điểm.</li>
+      <li><strong>Duyệt bảng phân cảnh</strong> trước khi cho tạo video.</li>
+    </ul>
+    <div class="tip">⚠️ Video kèm đường dẫn mời dùng thử của Dreamina.</div>
+    <div class="lam-ngay"><b>Làm thử ngay</b>
+      <ol class="steps">
+        <li>Trong Dreamina AI, mở mục MCP và sao chép đường dẫn.</li>
+        <li>Trong ChatGPT, Codex hoặc Claude, mở phần thêm công cụ, chọn thêm máy chủ MCP, dán đường dẫn rồi cấp quyền.</li>
+        <li>Gõ “gợi ý 10 ý tưởng quảng cáo cho sản phẩm này” kèm ảnh sản phẩm.</li>
+        <li>Chọn một ý, yêu cầu bảng phân cảnh và ảnh tham chiếu.</li>
+        <li>Đọc số điểm sẽ tốn, xác nhận tạo bản 720p rồi mới phóng nét.</li>
+      </ol>
+    </div>
+    <div class="source-note">Theo video: <a href="https://www.youtube.com/watch?v=6CEcWkCQi7g" target="_blank" rel="noopener">Phan Đông Giang - Học AI, Dreamina MCP x Codex, 31/12/2026</a></div>
   </section>
 
   <footer>
@@ -5149,6 +5214,7 @@ Lan phụ trách thiết kế xong trước thứ Sáu, Nam viết nội dung so
       <li><a href="#ag-bai-hoc-that">Bài học từ người cho agent làm việc thật</a></li>
       <li><a href="#agent-chatbot-zalo-n8n">Chatbot AI trả lời khách trên Zalo, dựng bằng Zalo Bot và n8n</a></li>
       <li><a href="#ra-lenh-giong-noi-dieu-khien-may-tinh">Ra lệnh bằng giọng nói cho ChatGPT tự thao tác trên máy tính</a></li>
+      <li><a href="#chatgpt-dot-tac-tu-chay-nen">ChatGPT dot: tác tử làm việc tiếp khi bạn đã đóng khung chat</a></li>
     </ol>
   </nav>
 
@@ -5617,6 +5683,29 @@ trong code, một chuyên tổng hợp lịch sử commit) — rồi gộp cả 
       </ol>
     </div>
     <div class="source-note">Theo video: <a href="https://www.youtube.com/watch?v=cHblm99n2Go" target="_blank" rel="noopener">Phan Đông Giang - Học AI, ChatGPT điều khiển máy tính, 22/12/2026</a></div>
+  </section>
+
+  <section id="chatgpt-dot-tac-tu-chay-nen">
+    <h2><span class="num">12</span> ChatGPT dot: tác tử làm việc tiếp khi bạn đã đóng khung chat</h2>
+    <p class="giup-gi"><b>Giúp gì:</b> Bạn giao được việc theo dõi giá, gom tin hay lập bảng so sánh mà không phải ngồi chờ.</p>
+    <p>Theo kênh AI Master (video có nhà tài trợ), gói trả phí ChatGPT Plus kèm một dot chạy trên máy đám mây riêng. Thử nghiệm với nhiều việc nặng cho thấy hạn mức cạn nhanh và một số việc dừng dở.</p>
+    <ul class="checklist">
+      <li><strong>Chỉ kết nối ứng dụng cần dùng</strong> cho đúng việc.</li>
+      <li><strong>Dặn rõ giới hạn</strong>, nhưng lời dặn không phải là khóa an toàn.</li>
+      <li><strong>Kiểm lại kết quả</strong>: bản tin thử có tin đã cũ vài ngày.</li>
+      <li><strong>Hạn mức có hạn</strong>, đừng dồn nhiều việc nặng một lúc.</li>
+    </ul>
+    <div class="tip">⚠️ Trước khi kết nối dữ liệu nhạy cảm, kiểm tra cài đặt cho phép dùng dữ liệu để cải thiện mô hình.</div>
+    <div class="lam-ngay"><b>Làm thử ngay</b>
+      <ol class="steps">
+        <li>Vào trang chatgpt.com/dots bằng tài khoản Plus.</li>
+        <li>Chỉ bật những ứng dụng việc đó cần.</li>
+        <li>Gõ mục tiêu kèm dòng “không gửi, không mua khi chưa hỏi tôi”.</li>
+        <li>Bắt đầu bằng một việc nhỏ như bản tin buổi sáng.</li>
+        <li>Mở từng đường dẫn trong kết quả để xem tin còn mới không.</li>
+      </ol>
+    </div>
+    <div class="source-note">Theo video: <a href="https://www.youtube.com/watch?v=oUp6A0NIKYk" target="_blank" rel="noopener">AI Master, Hướng dẫn ChatGPT Dots, 31/12/2026</a></div>
   </section>
 
   <footer>
