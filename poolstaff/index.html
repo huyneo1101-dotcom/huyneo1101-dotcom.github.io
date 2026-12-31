@@ -82,7 +82,8 @@ a{color:inherit;text-decoration:none}
 @media(min-width:900px){.main{padding-bottom:0}.main>*{width:100%;max-width:1040px;margin-inline:auto}.main>.dai-khoa,.main>.dongbo{width:calc(100% - 32px);max-width:1008px;margin-inline:auto}}
 .topbar{position:sticky;top:0;z-index:40;background:var(--bg);padding:max(8px,env(safe-area-inset-top)) 8px 6px 16px;display:flex;flex-wrap:wrap;align-items:center}
 .topbar>div:first-child{display:contents}
-.topbar h1{font-size:21px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+.topbar h1{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:21px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+.topbar .spacer{display:none}
 .topbar .sub{order:9;flex:0 0 100%;font-size:12.5px;color:var(--muted);margin-top:-5px;padding-right:8px}
 .spacer{flex:1}
 .iconbtn{position:relative;flex:0 0 45px;width:45px;height:44px;border-radius:13px;color:var(--muted);display:flex;align-items:center;justify-content:center}
@@ -365,6 +366,16 @@ table.data.khit .chip{padding:3px 6px;letter-spacing:0}
 table.data .gc{white-space:normal;min-width:210px;max-width:260px;text-align:left!important}
 table.data.gon td{white-space:normal}
 table.data.gon td:last-child{white-space:nowrap;text-align:right}
+ 
+@media(max-width:599px){
+table.data.the,table.data.the tbody,table.data.the td{display:block}
+table.data.the thead{display:none}
+table.data.the tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;padding:12px 16px;border-bottom:1px solid var(--border)}
+table.data.the tr:last-child{border-bottom:0}
+table.data.the td{position:static!important;box-shadow:none!important;padding:0!important;border:0;min-width:0;max-width:none;text-align:left!important;white-space:normal}
+table.data.the td:first-child,table.data.the td.gc,table.data.the td[colspan]{grid-column:1/-1}
+table.data.the td[data-nhan]::before{content:attr(data-nhan);display:block;font-size:11.5px;font-weight:600;color:var(--muted)}
+}
 .ketqua{margin-top:10px;text-align:center;border-radius:14px;padding:13px 14px;background:var(--o)}
 .ketqua b{display:block;text-wrap:balance;font-size:20px;line-height:1.3;margin-bottom:3px}
 .ketqua.khop{background:var(--grn-lt)}.ketqua.khop b{color:var(--grn)}
@@ -409,6 +420,7 @@ table.data.gon td:last-child{white-space:nowrap;text-align:right}
 .bnav.khong::before,.bnav.khong::after{opacity:0}
 .bnav button{flex:1 1 0;min-width:0;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 0 5px;color:var(--muted);font-size:11.2px;letter-spacing:-.02em;font-weight:600;position:relative;z-index:1;white-space:nowrap}
 .bnav button svg{width:24px;height:24px}
+@media(max-width:374px){.bnav button{font-size:10.3px;letter-spacing:-.03em}}
 .bnav button.on{color:var(--g-dk);font-weight:700}
 .bnav button .bd{position:absolute;top:4px;left:calc(50% + 5px);background:var(--cham);color:#fff;font-size:11px;font-weight:700;min-width:17px;height:17px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px;box-shadow:0 0 0 2px var(--card)}
 .bnav button .bd.nhat{background:var(--g-lt);color:var(--g-dk)}
@@ -441,7 +453,7 @@ table.data.gon td:last-child{white-space:nowrap;text-align:right}
 .dai-khoa .hang .inp{flex:1 0 100%}.dai-khoa .hang .dac{flex:1}
 .dai-khoa .hang .btn:last-child{flex:1;background:none;color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--amber) 35%,transparent)}
 
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--day) + 14px);z-index:300;background:var(--ink);color:var(--bg);padding:12px 17px;border-radius:14px;font-size:14px;font-weight:600;line-height:1.35;box-shadow:var(--sh2);display:flex;align-items:center;gap:9px;width:max-content;max-width:calc(100vw - 32px)}
+.toast{pointer-events:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--day) + 14px);z-index:300;background:var(--ink);color:var(--bg);padding:12px 17px;border-radius:14px;font-size:14px;font-weight:600;line-height:1.35;box-shadow:var(--sh2);display:flex;align-items:center;gap:9px;width:max-content;max-width:calc(100vw - 32px)}
 .toast i{font-size:19px;flex-shrink:0}
 @media(min-width:900px){.toast{bottom:24px}}
 
@@ -533,6 +545,7 @@ table.data.gon td:last-child{white-space:nowrap;text-align:right}
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
 <script>
  
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 const {
   useState,
   useEffect,
@@ -601,6 +614,46 @@ const CLOUD_OPTIONAL = {
 
 
 const CLUB_KEY_STORE = 'ps_club_key';
+const CHO = 'ps_cho:'; 
+
+const xepO = v => Array.isArray(v) ? v.map(xepO) : v && typeof v === 'object' ? Object.keys(v).sort().reduce((o, k) => {
+  if (v[k] !== undefined) o[k] = xepO(v[k]);
+  return o;
+}, {}) : v;
+const vet = v => JSON.stringify(xepO(v === undefined ? null : v));
+const giong = (a, b) => vet(a) === vet(b);
+
+
+const themSau = (goc, minh) => {
+  const cu = new Set((goc || []).map(vet));
+  return (minh || []).filter(x => !cu.has(vet(x)));
+};
+function gopBa(bang, goc, may, minh) {
+  const g = goc || {},
+    ra = {
+      ...may
+    };
+  Object.keys(minh).forEach(k => {
+    if (giong(minh[k], g[k])) return;
+    if (bang === 'ps_customers' && (k === 'hours' || k === 'points' || k === 'visits')) ra[k] = Math.max(0, Math.round(((Number(may[k]) || 0) + (Number(minh[k]) || 0) - (Number(g[k]) || 0)) * 10) / 10);else if (bang === 'ps_customers' && k === 'history') {
+      const co = new Set((may.history || []).map(vet));
+      ra.history = [...themSau(g.history, minh.history).filter(x => !co.has(vet(x))), ...(may.history || [])];
+    } else if (bang === 'ps_customers' && k === 'rewards') {
+      const moi = themSau(g.rewards, minh.rewards),
+        ma = new Set((may.rewards || []).map(r => r.id));
+      ra.rewards = [...moi.filter(r => !ma.has(r.id)), ...(may.rewards || []).map(r => moi.find(x => x.id === r.id) || r)];
+    } else ra[k] = minh[k];
+  });
+  return ra;
+}
+
+const daNhan = (goc, thu, may) => {
+  const moi = themSau((goc || {}).history, (thu || {}).history);
+  if (!moi.length) return giong(thu, may);
+  const co = new Set(((may || {}).history || []).map(vet));
+  return moi.every(x => co.has(vet(x)));
+};
+const loiMang = e => !navigator.onLine || /fetch|network|load failed|timeout|abort/i.test(String(e && (e.message || e.name) || e || ''));
 const Cloud = {
   sb: null,
   enabled: false,
@@ -621,7 +674,8 @@ const Cloud = {
       localStorage.setItem(CLUB_KEY_STORE, (k || '').trim());
     } catch (e) {}
     this.sb = null;
-    this.enabled = false; 
+    this.enabled = false;
+    this.daVao = false; 
   },
   
   staffEmail: 'quan@poolstaff.local',
@@ -658,7 +712,12 @@ const Cloud = {
       const {
         data
       } = await this.sb.auth.getSession();
-      if (data && data.session) return true;
+      if (data && data.session) {
+        this.daVao = true;
+        this.authError = null;
+        return true;
+      }
+      this.daVao = false;
       const {
         error
       } = await this.sb.auth.signInWithPassword({
@@ -666,15 +725,21 @@ const Cloud = {
         password: this.clubKey()
       });
       if (error) {
-        this.authError = error.message;
+        this.authError = error.message || 'network';
         return false;
       }
+      this.lanVao++;
+      this.daVao = true;
+      this.authError = null;
       return true;
     } catch (e) {
+      this.daVao = false;
       this.authError = String(e && e.message || e);
       return false;
     }
   },
+  daVao: false,
+  lanVao: 0,
   
   guest() {
     if (this._g) return this._g;
@@ -781,23 +846,71 @@ const Cloud = {
     this.status = s;
     if (this.onStatus) this.onStatus(s);
   },
-  async bootstrap() {
-    const out = {
-      kv: {}
-    };
-    for (const key in CLOUD_ARRAYS) {
+  
+  async _hoi(q, ms) {
+    const ct = new AbortController(),
+      h = setTimeout(() => ct.abort(), ms || 12000);
+    try {
       const {
         data,
         error
-      } = await this.sb.from(CLOUD_ARRAYS[key]).select('data');
-      if (error) {
-        if (CLOUD_OPTIONAL[key]) {
+      } = await q.abortSignal(ct.signal);
+      if (error) throw error;
+      return data;
+    } finally {
+      clearTimeout(h);
+    }
+  },
+  
+
+  async taiBang(t) {
+    const ra = [];
+    let cuoi = null,
+      tong = null;
+    for (let i = 0; i < 1000; i++) {
+      let q = this.sb.from(t).select('id,data', i ? undefined : {
+        count: 'exact'
+      }).order('id').limit(1000);
+      if (i) q = q.gt('id', cuoi);
+      const ct = new AbortController(),
+        h = setTimeout(() => ct.abort(), 30000);
+      let kq;
+      try {
+        kq = await q.abortSignal(ct.signal);
+      } finally {
+        clearTimeout(h);
+      }
+      if (kq.error) throw kq.error;
+      const d = kq.data || [];
+      if (!d.length) break;
+      if (!i && typeof kq.count === 'number') tong = kq.count;
+      const c = d[d.length - 1],
+        ma = c.id != null ? c.id : c.data && c.data.id;
+      if (ma == null || ma === cuoi) {
+        if (!i) ra.push(...d);
+        break;
+      }
+      ra.push(...d);
+      cuoi = ma;
+      if (tong != null ? ra.length >= tong : d.length < 1000) break;
+    }
+    return ra.map(r => r.data).filter(Boolean);
+  },
+  async bootstrap() {
+    const out = {
+      kv: {},
+      moc: this.dem
+    };
+    for (const key in CLOUD_ARRAYS) {
+      try {
+        out[key] = await this.taiBang(CLOUD_ARRAYS[key]);
+      } catch (error) {
+        if (CLOUD_OPTIONAL[key] && !loiMang(error)) {
           out[key] = null;
           continue;
         }
         throw error;
       }
-      out[key] = (data || []).map(r => r.data).filter(Boolean);
     }
     const {
       data: kv,
@@ -813,40 +926,387 @@ const Cloud = {
   noteWriteError(e) {
     const m = e && (e.message || e.msg) || '';
     this.writeError = /row-level security|permission|denied|JWT/i.test(m) ? 'Cloud từ chối ghi. Máy này chưa đăng nhập bằng khoá quán, hoặc chưa chạy supabase-auth-rls.sql.' : 'Không lưu được lên cloud: ' + (m || 'lỗi không rõ');
+    const cuoi = this.choTatCa().reduce((a, x) => Math.max(a, x.ban || 0), 0);
+    if (!cuoi || cuoi > this.loiToi) {
+      this.loiToi = cuoi;
+      this.loiSo++;
+    } 
     this.setStatus('error');
   },
-  async upsertRow(table, obj) {
+  loiSo: 0,
+  loiToi: 0,
+  thieuBang: false,
+  hetLoiGhi() {
+    if (!this.writeError || this.thieuBang || this.choTatCa().length) return;
+    this.writeError = null;
+    if (this.status === 'error' && !this.loadError && !this.authError && !this.matKetNoi) this.setStatus('synced');
+  },
+  
+
+  _nho: {},
+  vua: {},
+  dem: 0,
+  _so: 0,
+  voi: null,
+  onNhuong: null,
+  onMoBan: null,
+  soMoi() {
+    this._so = Math.max(this._so + 1, Date.now() * 1000);
+    return this._so;
+  },
+  choDoc(k) {
+    if (k in this._nho) return this._nho[k];
     try {
-      const {
-        error
-      } = await this.sb.from(table).upsert({
-        id: obj.id,
-        data: obj,
-        updated_at: new Date().toISOString()
-      });
-      if (error) this.noteWriteError(error);
+      const x = localStorage.getItem(CHO + k);
+      return x ? JSON.parse(x) : null;
     } catch (e) {
-      this.noteWriteError(e);
+      return null;
     }
   },
-  async deleteRow(table, id) {
+  choGhi(k, e) {
     try {
-      await this.sb.from(table).delete().eq('id', id);
-    } catch (e) {}
+      localStorage.setItem(CHO + k, JSON.stringify(e));
+      delete this._nho[k];
+    } catch (x) {
+      this._nho[k] = e;
+    }
   },
-  async setKv(k, v) {
-    if (!this.enabled) return;
+  choBo(k) {
+    delete this._nho[k];
     try {
-      await this.sb.from('ps_kv').upsert({
-        k,
-        v,
-        updated_at: new Date().toISOString()
-      });
+      localStorage.removeItem(CHO + k);
+    } catch (x) {}
+  },
+  choTatCa() {
+    const ks = new Set(Object.keys(this._nho));
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.indexOf(CHO) === 0) ks.add(k.slice(CHO.length));
+      }
     } catch (e) {}
+    return [...ks].map(k => this.choDoc(k)).filter(Boolean).sort((a, b) => a.so - b.so);
+  },
+  xep(t, id, op, v, goc) {
+    if (!this.hasKey()) return; 
+    const k = t + '|' + id,
+      cu = this.choDoc(k),
+      ban = this.soMoi();
+    if (cu && op === 'xoa' && !cu.goc && !cu.soLan) {
+      this.choBo(k);
+      return;
+    } 
+    const e = cu ? {
+      ...cu,
+      op,
+      v,
+      ban
+    } : {
+      k,
+      t,
+      id,
+      op,
+      v,
+      goc: goc === undefined ? null : goc,
+      so: ban,
+      ban,
+      ts: Date.now(),
+      soLan: 0
+    };
+    if (this.voi && this.voi.t === t && this.voi.id === id) {
+      e.voi = [...(e.voi || []), this.voi.d];
+      this.voi = null;
+    }
+    this.choGhi(k, e);
+    clearTimeout(this._hen);
+    this._hen = setTimeout(() => this.day(), 0);
+  },
+  day() {
+    if (!this._day) this._day = this._dayHet().catch(() => {}).then(() => {
+      this._day = null;
+    });
+    return this._day;
+  },
+  async _dayHet() {
+    if (!this.sb || !this.daVao) return;
+    const lam = async () => {
+      const qua = {};
+      let loi = null;
+      for (;;) {
+        
+        const e = this.choTatCa().find(x => !qua[x.k + x.ban] && !(x.voi || []).some(d => this.choDoc(d.ses)));
+        if (!e) break;
+        qua[e.k + e.ban] = 1;
+        try {
+          const kq = await this._gui(e);
+          if (kq.nhuong) this._nhuong(e, kq.may);else this._nhan(e, kq.v);
+        } catch (x) {
+          const ten = Object.keys(CLOUD_ARRAYS).find(a => CLOUD_ARRAYS[a] === e.t);
+          if (CLOUD_OPTIONAL[ten] && /^(PGRST205|42P01)$/.test(String(x && x.code || ''))) {
+            
+            this.choBo(e.k);
+            this.thieuBang = true;
+            this.noteWriteError(x);
+            continue;
+          }
+          loi = x;
+          if (loiMang(x)) break;
+        }
+      }
+      if (loi) this.noteWriteError(loi);else this.hetLoiGhi();
+    };
+    if (navigator.locks && navigator.locks.request) return navigator.locks.request('ps-day', {
+      ifAvailable: true
+    }, o => o ? lam() : null);
+    return lam();
+  },
+  _nhan(e, v) {
+    this.vua[e.k] = {
+      t: e.t,
+      id: e.id,
+      op: e.op,
+      v,
+      luc: ++this.dem
+    };
+    if (this.dem % 200 === 0) Object.keys(this.vua).forEach(k => {
+      if (this.vua[k].luc < this.dem - 400) delete this.vua[k];
+    });
+    const c = this.choDoc(e.k);
+    if (c && c.ban !== e.ban) this.choGhi(e.k, {
+      ...c,
+      goc: e.op === 'xoa' ? null : e.v,
+      soLan: 0,
+      thu: null,
+      ts: Date.now()
+    }); 
+    else this.choBo(e.k);
+    if (e.t === 'ps_sessions' && e.op === 'ghi' && !e.goc && v && !v.endTs && this.onMoBan) this.onMoBan(v);
+  },
+  
+  _nhuong(e, may) {
+    this.vua[e.k] = {
+      t: e.t,
+      id: e.id,
+      op: may == null ? 'xoa' : 'ghi',
+      v: may,
+      luc: ++this.dem
+    };
+    this.choBo(e.k);
+    if (e.t === 'ps_sessions') this.choTatCa().filter(x => (x.voi || []).some(d => d.ses === e.k)).forEach(x => {
+      const d = x.voi.find(y => y.ses === e.k),
+        c = x.v,
+        am = n => Math.max(0, Math.round(n * 10) / 10);
+      const v = {
+        ...c,
+        hours: am((c.hours || 0) - d.hours),
+        points: am((c.points || 0) - d.points),
+        visits: am((c.visits || 0) - 1),
+        history: (c.history || []).filter(h => d.ts.indexOf(h.ts) < 0),
+        rewards: (c.rewards || []).filter(r => d.qua.indexOf(r.id) < 0)
+      };
+      this.choGhi(x.k, {
+        ...x,
+        v,
+        ban: this.soMoi(),
+        voi: x.voi.filter(y => y !== d)
+      });
+      if (this.onNhuong) this.onNhuong({
+        t: x.t,
+        id: x.id,
+        im: 1
+      }, v);
+    });
+    if (this.onNhuong) this.onNhuong(e, may);
+  },
+  async _gui(e) {
+    const sb = this.sb,
+      tre = e.soLan > 0 || Date.now() - e.ts > 15000,
+      luc = () => new Date().toISOString();
+    const ghiThu = goc => {
+      const c = this.choDoc(e.k);
+      if (c) this.choGhi(e.k, {
+        ...c,
+        soLan: (c.soLan || 0) + 1,
+        thu: e.v === undefined ? null : e.v,
+        ...(goc ? {
+          goc
+        } : {})
+      });
+    };
+    if (e.t === 'ps_kv') {
+      if (tre) {
+        const d = await this._hoi(sb.from('ps_kv').select('k,v').eq('k', e.id));
+        const r = (d || []).find(x => x.k === e.id);
+        if (r) {
+          const may = e.id === 'menu' ? normMenu(r.v) : r.v;
+          if (!giong(may, e.v) && !giong(may, e.goc) && !(e.thu && giong(may, e.thu))) return {
+            nhuong: 1,
+            may
+          };
+        }
+      }
+      ghiThu();
+      await this._hoi(sb.from('ps_kv').upsert({
+        k: e.id,
+        v: e.v,
+        updated_at: luc()
+      }));
+      return {
+        v: e.v
+      };
+    }
+    const doc = async () => {
+      const d = await this._hoi(sb.from(e.t).select('id,data').eq('id', e.id));
+      const x = ((d || []).find(r => r.data && r.data.id === e.id) || {}).data;
+      return x ? CHUAN[e.t] ? CHUAN[e.t](x) : x : null;
+    };
+    if (e.op === 'xoa') {
+      if (tre) {
+        const may = await doc();
+        if (!may) return {};
+        if (e.goc && !giong(may, e.goc) && !(e.thu && giong(may, e.thu))) return {
+          nhuong: 1,
+          may
+        };
+      }
+      ghiThu();
+      await this._hoi(sb.from(e.t).delete().eq('id', e.id));
+      return {};
+    }
+    if (e.t === 'ps_sessions' && e.v.endTs && e.goc && !e.goc.endTs) {
+      ghiThu();
+      return this.dongPhien(e.v);
+    }
+    let v = e.v,
+      goc = e.goc;
+    if (tre || goc && (e.t === 'ps_customers' || e.t === 'ps_orders')) {
+      
+      const may = await doc();
+      if (!may) {
+        if (goc && !(e.t === 'ps_sessions' && v.endTs)) return {
+          nhuong: 1,
+          may: null
+        };
+      } 
+      else {
+        if (!goc) goc = e.thu || may;else if (e.thu && e.t === 'ps_customers' && daNhan(goc, e.thu, may)) goc = e.thu;
+        v = gopBa(e.t, goc, may, e.v);
+        if (giong(v, may)) return {
+          v: may
+        };
+        if (!e.goc) goc = null;
+      }
+    }
+    ghiThu(goc);
+    await this._hoi(sb.from(e.t).upsert({
+      id: e.id,
+      data: v,
+      updated_at: luc()
+    }));
+    return {
+      v
+    };
+  },
+  
+  async dongPhien(v, ms) {
+    const sb = this.sb,
+      luc = new Date().toISOString();
+    const d = await this._hoi(sb.from('ps_sessions').update({
+      data: v,
+      updated_at: luc
+    }).eq('id', v.id).is('data->>endTs', null).select('id'), ms);
+    if (d && d.length) return {
+      v
+    };
+    const r = await this._hoi(sb.from('ps_sessions').select('id,data').eq('id', v.id), ms);
+    const may = ((r || []).find(x => x.data && x.data.id === v.id) || {}).data;
+    if (!may) {
+      await this._hoi(sb.from('ps_sessions').upsert({
+        id: v.id,
+        data: v,
+        updated_at: luc
+      }), ms);
+      return {
+        v
+      };
+    }
+    return may.endTs === v.endTs ? {
+      v
+    } : {
+      nhuong: 1,
+      may
+    };
+  },
+  async phienMo(no) {
+    const d = await this._hoi(this.sb.from('ps_sessions').select('id,data').eq('data->>tableNo', String(no)).is('data->>endTs', null));
+    return (d || []).map(r => r.data).filter(x => x && !x.endTs && String(x.tableNo) === String(no));
+  },
+  
+  async guiXong(t, id, ms) {
+    if (!this.hasKey()) return true;
+    await new Promise(r => setTimeout(r, 30)); 
+    await Promise.race([this.day(), new Promise(r => setTimeout(r, ms || 4000))]);
+    return !this.choDoc(t + '|' + id);
+  },
+  
+  async chotPhien(v) {
+    if (!this.hasKey()) return {
+      v
+    };
+    if (!this.daVao || !navigator.onLine) return {
+      cho: 1
+    };
+    try {
+      if (this.dangCho('ps_sessions', v.id) && !(await this.guiXong('ps_sessions', v.id, 4000))) return {
+        cho: 1
+      }; 
+      return await this.dongPhien(v, 6000);
+    } catch (e) {
+      return {
+        cho: 1
+      };
+    }
+  },
+  dangCho(t, id) {
+    return !!this.choDoc(t + '|' + id);
+  },
+  
+  gop(t, rows, moc, cu) {
+    const m = new Map();
+    (rows || []).forEach(x => {
+      if (x && x.id) m.set(x.id, x);
+    });
+    const ap = (id, op, v) => {
+      op === 'xoa' ? m.delete(id) : m.set(id, v);
+    };
+    Object.values(this.vua).forEach(x => {
+      if (x.t === t && x.luc > moc) ap(x.id, x.op, x.v);
+    });
+    this.choTatCa().forEach(x => {
+      if (x.t === t) ap(x.id, x.op, x.v);
+    });
+    const ra = [];
+    (cu || []).forEach(x => {
+      if (x && m.has(x.id)) {
+        ra.push(m.get(x.id));
+        m.delete(x.id);
+      }
+    });
+    ra.push(...m.values());
+    return cu && cu.length === ra.length && ra.every((x, i) => x === cu[i] || JSON.stringify(x) === JSON.stringify(cu[i])) ? cu : ra;
+  },
+  gopKv(k, v, moc, cu) {
+    const x = this.vua['ps_kv|' + k],
+      c = this.choDoc('ps_kv|' + k),
+      ra = c ? c.v : x && x.luc > moc ? x.v : v;
+    return JSON.stringify(ra) === JSON.stringify(cu) ? cu : ra;
+  },
+  setKv(k, v, cu) {
+    if (v !== cu && !giong(v, cu)) this.xep('ps_kv', k, 'ghi', v, cu);
   },
   
   syncArray(table, prev, next) {
-    if (!this.enabled || prev === next) return;
+    if (prev === next || !this.hasKey()) return;
     const pm = {};
     (prev || []).forEach(x => {
       if (x && x.id) pm[x.id] = x;
@@ -858,10 +1318,10 @@ const Cloud = {
     (next || []).forEach(x => {
       if (!x || !x.id) return;
       const p = pm[x.id];
-      if (!p || JSON.stringify(p) !== JSON.stringify(x)) this.upsertRow(table, x);
+      if (!p || p !== x && JSON.stringify(p) !== JSON.stringify(x)) this.xep(table, x.id, 'ghi', x, p || null);
     });
     (prev || []).forEach(x => {
-      if (x && x.id && !nm[x.id]) this.deleteRow(table, x.id);
+      if (x && x.id && !nm[x.id]) this.xep(table, x.id, 'xoa', null, x);
     });
   },
   subscribe(table, handler) {
@@ -896,14 +1356,18 @@ function loiGuiKhach(e) {
   if (e && e.tuChoi) return 'Quán chưa nhận được yêu cầu này, gọi nhân viên giúp nhé.';
   return 'Mạng lỗi, chưa chắc quán đã nhận. Bấm gửi lại nhé, quán không bị nhận trùng.';
 }
+const CHUAN = {
+  ps_orders: o => normDon(o),
+  ps_customers: c => normCust(c)
+};
 function applyRealtime(rawSet, payload, norm) {
   if (payload.eventType === 'DELETE') {
     const id = payload.old && payload.old.id;
-    if (id) rawSet(v => v.filter(x => x.id !== id));
+    if (id && !Cloud.dangCho(payload.table, id)) rawSet(v => v.filter(x => x.id !== id));
     return;
   }
   let obj = payload.new && payload.new.data;
-  if (!obj || !obj.id) return;
+  if (!obj || !obj.id || Cloud.dangCho(payload.table, obj.id)) return; 
   if (norm) obj = norm(obj);
   rawSet(v => {
     const i = v.findIndex(x => x.id === obj.id);
@@ -966,6 +1430,35 @@ function ngayRaCa(attend, sid, hom_nay) {
   if (a && a.in && !a.out) return hom_qua;
   return hom_nay;
 }
+ 
+const phutNgay = a => phutCa(a) + (a && a.cu || []).reduce((t, x) => t + phutCa(x), 0);
+
+const thieuGioRa = a => !!(a && a.in && !a.out && Date.now() - a.in > TRAN_CA_PHUT * 60000);
+ 
+const giaNgay = (u, d) => {
+  const L = u && u.rates || [];
+  if (!L.length) return Number(u && u.rate) || 0;
+  let g = L[0].gia;
+  L.forEach(x => {
+    if (x.tu <= d) g = x.gia;
+  });
+  return Number(g) || 0;
+};
+const doiGia = (u, gia) => {
+  const n = today(),
+    cu = u.rates && u.rates.length ? u.rates : [{
+      tu: '',
+      gia: Number(u.rate) || 0
+    }];
+  return {
+    ...u,
+    rate: gia,
+    rates: [...cu.filter(x => x.tu !== n), {
+      tu: n,
+      gia
+    }]
+  };
+};
 const AV_COLORS = ['#0f766e', '#3b63b8', '#a8447a', '#96601a', '#6b55b0', '#1c7189', '#2f7d4a', '#b0455a'];
 const avColor = id => AV_COLORS[(id.charCodeAt(0) + id.length) % AV_COLORS.length];
 const initials = n => n.split(' ').slice(-2).map(w => w[0]).join('').toUpperCase();
@@ -1628,9 +2121,15 @@ const CUE_COND = {
   }
 };
 const lockerBusy = l => !!(l && l.custId);
+const laNgay = d => /^\d{4}-\d{2}-\d{2}$/.test(String(d || ''));
 
 const dueChip = d => {
   if (!d) return null;
+  if (!laNgay(d)) return {
+    label: 'thiếu ngày hạn',
+    chip: 'r',
+    late: true
+  }; 
   const n = daysLeft(d);
   if (n < 0) return {
     label: 'quá hạn ' + -n + ' ngày',
@@ -2046,12 +2545,136 @@ function NutThem({
     className: 'ti ' + m.icon
   }), m.label)))));
 }
+ 
+const Lop = {
+  ds: [],
+  sau: 0,
+  bo: 0,
+  hen: null,
+  mo(f) {
+    this.ds.push(f);
+    this.khop();
+    return () => {
+      const i = this.ds.indexOf(f);
+      if (i >= 0) this.ds.splice(i, 1);
+      this.khop();
+    };
+  },
+  khop() {
+    clearTimeout(this.hen);
+    this.hen = setTimeout(() => {
+      const d = this.ds.length - this.sau;
+      if (d > 0) for (let i = 0; i < d; i++) history.pushState({
+        psLop: 1
+      }, '');
+      if (d < 0) {
+        this.bo++;
+        history.go(d);
+      }
+      this.sau = this.ds.length;
+    }, 0);
+  }
+};
+window.addEventListener('popstate', () => {
+  if (Lop.bo > 0) {
+    Lop.bo--;
+    return;
+  }
+  if (Lop.sau > 0) {
+    Lop.sau--;
+    const f = Lop.ds[Lop.ds.length - 1];
+    if (f) f();
+  }
+});
+
+
+function OTien({
+  value,
+  onSave,
+  doc = soTien,
+  ...p
+}) {
+  const [go, setGo] = useState(null),
+    r = useRef({});
+  r.current = {
+    go,
+    luu: onSave,
+    cu: Number(value) || 0
+  };
+  const chot = () => {
+    const x = r.current,
+      chu = x.go;
+    if (chu == null) return;
+    x.go = null;
+    setGo(null);
+    const n = Math.max(0, doc(chu));
+    if (chu.trim() !== '' && n !== x.cu) x.luu(n);
+  };
+  const chotRef = useRef();
+  chotRef.current = chot;
+  useEffect(() => () => chotRef.current(), []); 
+  return  React.createElement("input", _extends({
+    className: "inp so",
+    type: "text",
+    inputMode: "numeric"
+  }, p, {
+    value: go != null ? go : x1000(value),
+    onChange: e => setGo(e.target.value),
+    onBlur: chot,
+    onKeyDown: e => {
+      if (e.key === 'Enter') e.currentTarget.blur();
+    }
+  }));
+}
+
+const soLuong = v => {
+  const s = String(v == null ? '' : v).trim();
+  return Math.max(0, /^[1-9]\d{0,2}([.,]\d{3})+$/.test(s) ? Number(s.replace(/[.,]/g, '')) : Number(s.replace(',', '.')) || 0);
+};
+const x1000 = n => n === '' || n == null ? '' : (Number(n) || 0).toLocaleString('vi-VN');
+
+function OChu({
+  value,
+  onSave,
+  dai,
+  ...p
+}) {
+  const [go, setGo] = useState(null),
+    r = useRef({});
+  r.current = {
+    go,
+    luu: onSave,
+    cu: value || ''
+  };
+  const chot = () => {
+    const x = r.current,
+      g = x.go;
+    if (g == null) return;
+    x.go = null;
+    setGo(null);
+    if (g !== x.cu) x.luu(g);
+  };
+  const chotRef = useRef();
+  chotRef.current = chot;
+  useEffect(() => () => chotRef.current(), []);
+  const T = dai ? 'textarea' : 'input';
+  return  React.createElement(T, _extends({
+    className: "inp"
+  }, p, {
+    value: go != null ? go : value || '',
+    onChange: e => setGo(e.target.value),
+    onBlur: chot
+  }));
+}
 function Modal({
   title,
   onClose,
   children,
   foot
 }) {
+  const dong = useRef();
+  dong.current = onClose;
+  useEffect(() => Lop.mo(() => dong.current()), []);
   return  React.createElement("div", {
     className: "ov",
     onClick: onClose
@@ -2279,7 +2902,7 @@ function CloudDot({
     if (status !== 'error') return;
     const a = Cloud.authError,
       w = Cloud.writeError;
-    alert('Chưa đồng bộ được lên cloud\n\n' + (a ? '• Đăng nhập quán thất bại: ' + a + '\n  → Kiểm tra lại KHOÁ QUÁN, và tài khoản quan@poolstaff.local đã tạo trong Supabase chưa.\n' : '') + (w ? '• Ghi dữ liệu bị từ chối: ' + w + '\n' : '') + (!a && !w ? '• Chưa chạy supabase-schema.sql, hoặc mất mạng.\n' : '') + '\nApp vẫn chạy bình thường bằng dữ liệu trên máy này.');
+    alert('Chưa đồng bộ được lên cloud\n\n' + (a ? '• Đăng nhập quán thất bại: ' + a + '\n  → Kiểm tra lại KHOÁ QUÁN, và tài khoản quan@poolstaff.local đã tạo trong Supabase chưa.\n' : '') + (w ? '• Ghi dữ liệu bị từ chối: ' + w + '\n' : '') + (!a && !w ? '• Chưa chạy supabase-schema.sql, hoặc mất mạng.\n' : '') + '\nApp vẫn chạy bằng dữ liệu trên máy này, việc chưa gửi được giữ lại và tự gửi khi nối lại.');
   };
   return  React.createElement("span", {
     className: "iconbtn",
@@ -2301,30 +2924,34 @@ function CloudDot({
 function loiDongBo() {
   const mang = m => !navigator.onLine || /fetch|network|load failed|timeout/i.test(m || '');
   const a = Cloud.authError,
-    l = Cloud.loadError;
-  const TAM = ' Order nhập lúc này chỉ nằm trong máy này và sẽ mất khi nối lại.';
+    l = Cloud.loadError,
+    cho = Cloud.choTatCa().length;
+  const TAM = ' Việc nhập lúc này được giữ trong máy này, nối lại được thì tự gửi lên.';
+  if (a && /invalid|credentials/i.test(a)) return {
+    chu: l ? 'Khoá quán lưu trong máy này không đúng nên chưa lấy được dữ liệu chung.' : 'Phiên đăng nhập của quán đã hết. Nhập lại khoá quán để nối lại, dữ liệu trên máy vẫn giữ nguyên.',
+    nut: 'khoa'
+  };
   if (Cloud.matKetNoi) return {
     chu: 'Mất kết nối với máy chủ, app đang tự thử lại.' + TAM
-  };
-  if (a && /invalid login|credentials/i.test(a)) return {
-    chu: 'Khoá quán lưu trong máy này không đúng nên chưa lấy được dữ liệu chung.',
-    nut: 'khoa'
   };
   if (l || a) return {
     chu: (mang(l || a) ? 'Chưa tải được dữ liệu của quán, kiểm tra lại mạng.' : 'Máy chủ từ chối trả dữ liệu, báo quản lý quán.') + TAM,
     nut: 'lai'
   };
+  if (!cho) return {
+    chu: 'Mục này chưa mở trên máy chủ nên chỉ lưu trong máy này, máy khác không thấy. Báo quản lý quán.'
+  };
   return {
-    chu: 'Thay đổi vừa rồi chưa lưu được lên máy chủ, máy khác chưa thấy. ' + (mang(Cloud.writeError) ? 'Kiểm tra mạng rồi nhập lại.' : 'Báo quản lý quán.')
+    chu: 'Còn ' + cho + ' thay đổi chưa gửi được lên máy chủ, máy khác chưa thấy. Máy này đang giữ và tự gửi lại. ' + (mang(Cloud.writeError) ? 'Kiểm tra mạng.' : 'Kéo dài thì báo quản lý quán.')
   };
 }
 function ThanhDongBo({
   status
 }) {
-  const [dong, setDong] = useState(false);
+  const [dong, setDong] = useState(null); 
   const [lau, setLau] = useState(false);
   useEffect(() => {
-    setDong(false);
+    setDong(null);
     setLau(false);
     if (status !== 'syncing') return;
     const t = setTimeout(() => setLau(true), 10000);
@@ -2336,7 +2963,7 @@ function ThanhDongBo({
   },  React.createElement("i", {
     className: "ti ti-loader-2 quay"
   }),  React.createElement("span", null, lau ? 'Mạng chậm, vẫn đang tải dữ liệu của quán…' : 'Đang tải dữ liệu của quán…', " Đợi xong rồi hãy nhập order."));
-  if (status !== 'error' || dong) return null;
+  if (status !== 'error' || dong === Cloud.loiSo) return null;
   const e = loiDongBo();
   return  React.createElement("div", {
     className: "dongbo loi",
@@ -2351,7 +2978,7 @@ function ThanhDongBo({
       location.reload();
     }
   }, "Nhập lại"),  React.createElement("button", {
-    onClick: () => setDong(true),
+    onClick: () => setDong(Cloud.loiSo),
     "aria-label": "Đóng thông báo"
   },  React.createElement("i", {
     className: "ti ti-x"
@@ -2408,7 +3035,8 @@ function ClubKeyBar({
   }, "Để sau"))));
 }
 function App() {
-  const [staff, setStaff] = usePersist('ps.staff', SEED_STAFF);
+  const [staffAll, setStaff] = usePersist('ps.staff', SEED_STAFF);
+  const staff = useMemo(() => staffAll.filter(u => !u.nghi), [staffAll]); 
   const [tables, setTables] = usePersist('ps.tables', SEED_TABLES);
   const [menu, setMenu] = usePersist('ps.menu', SEED_MENU);
   const [orders, setOrders] = usePersist('ps.orders', []);
@@ -2458,7 +3086,8 @@ function App() {
   const [view, setView] = useState('order');
   const [toast, setToast] = useState(null);
   const [cloud, setCloud] = useState('off'); 
-
+  const [, setLoiSo] = useState(0); 
+  const baoRef = useRef(() => {});
   useEffect(() => {
     document.body.classList.toggle('dark', dark);
     store.set('ps.dark', dark);
@@ -2553,7 +3182,7 @@ function App() {
   });
   const cloudKv = (rawSet, key) => updater => rawSet(prev => {
     const next = typeof updater === 'function' ? updater(prev) : updater;
-    Cloud.setKv(key, next);
+    Cloud.setKv(key, next, prev);
     return next;
   });
   const setOrdersC = cloudArr(setOrders, 'ps_orders');
@@ -2589,7 +3218,9 @@ function App() {
     maint,
     growth,
     lockers,
-    cues
+    cues,
+    highlights,
+    chotca
   };
 
   
@@ -2599,49 +3230,123 @@ function App() {
       setCloud(Cloud.hasKey() ? 'error' : 'nokey');
       return;
     }
-    Cloud.onStatus = setCloud;
+    Cloud.onStatus = s => {
+      setCloud(s);
+      setLoiSo(Cloud.loiSo);
+    };
+    const DAT = {
+      orders: setOrders,
+      feedback: setFeedback,
+      customers: setCustomers,
+      broadcasts: setBroadcasts,
+      alerts: setAlerts,
+      tours: setTours,
+      signups: setSignups,
+      results: setResults,
+      bookings: setBookings,
+      sessions: setSessions,
+      maint: setMaint,
+      growth: setGrowth,
+      highlights: setHighlights,
+      lockers: setLockers,
+      cues: setCues,
+      chotca: setChotca
+    };
+    const DATKV = {
+      menu: setMenu,
+      tables: setTables,
+      promos: setPromos,
+      tiers: setTiers
+    };
+    const LOAI = {};
+    Object.keys(CLOUD_ARRAYS).forEach(k => {
+      LOAI[CLOUD_ARRAYS[k]] = k;
+    });
     let subs = [],
       alive = true,
-      poll = null;
-    (async () => {
-      Cloud.setStatus('syncing');
+      poll = null,
+      dau = true,
+      dang = false,
+      truot = 0,
+      saiKhoa = 0;
+    
+    Cloud.onNhuong = (e, may) => {
+      if (e.t === 'ps_kv') {
+        if (DATKV[e.id]) DATKV[e.id](may);
+      } else DAT[LOAI[e.t]](v => may ? v.some(x => x.id === e.id) ? v.map(x => x.id === e.id ? may : x) : [may, ...v] : v.filter(x => x.id !== e.id));
+      if (e.im) return;
+      baoRef.current(e.t === 'ps_sessions' ? 'Bàn ' + (may || e.v).tableNo + ' đã được chốt ở máy khác, giữ bill của máy đó' : 'Có thay đổi chưa kịp gửi thì máy khác đã sửa đúng chỗ đó, đang giữ bản của máy kia. Xem lại giúp nhé.', 6000);
+    };
+    
+    Cloud.onMoBan = async minh => {
+      try {
+        const ds = (await Cloud.phienMo(minh.tableNo)).sort((a, b) => a.startTs - b.startTs || (a.id < b.id ? -1 : 1));
+        const truoc = ds[0];
+        if (!alive || !truoc || truoc.id === minh.id || minh.startTs - truoc.startTs > 120000) return;
+        setSessionsC(v => v.filter(x => x.id !== minh.id));
+        setSessions(v => v.some(x => x.id === truoc.id) ? v : [truoc, ...v]);
+        baoRef.current('Bàn ' + minh.tableNo + ' vừa được mở ở máy khác, dùng chung lượt đó', 5000);
+      } catch (e) {}
+    };
+    
+
+    const khoiDau = d => {
+      const L = latest.current,
+        moi = !d.kv.menu,
+        mo = {
+          ...(d.kv.da_mo || {})
+        };
+      let doi = false;
+      const dayLen = key => (L[key] || []).forEach(x => Cloud.xep(CLOUD_ARRAYS[key], x.id, 'ghi', x, null));
+      ['maint', 'growth', 'customers', 'tours'].forEach(key => {
+        if ((d[key] || []).length || !(L[key] || []).length) return;
+        if (moi) dayLen(key);else try {
+          localStorage.setItem('ps_giu:' + key, JSON.stringify(L[key]));
+        } catch (e) {} 
+      });
+      Object.keys(CLOUD_OPTIONAL).forEach(key => {
+        if (!d[key] || mo[key]) return;
+        if (!d[key].length) dayLen(key);
+        mo[key] = 1;
+        doi = true;
+      });
+      if (doi) Cloud.xep('ps_kv', 'da_mo', 'ghi', mo, d.kv.da_mo || null);
+      if (d.kv.menu && menuIsOld(d.kv.menu)) Cloud.xep('ps_kv', 'menu', 'ghi', normMenu(d.kv.menu), d.kv.menu); 
+      ['menu', 'tables', 'promos', 'tiers'].forEach(k => {
+        if (!d.kv[k]) Cloud.xep('ps_kv', k, 'ghi', L[k], null);
+      });
+    };
+    const nhip = async () => {
+      if (dang) return;
+      if (/invalid|credentials/i.test(Cloud.authError || '') && (saiKhoa = (saiKhoa + 1) % 15)) return; 
+      dang = true;
       try {
         
         
         if (!(await Cloud.signIn())) throw new Error(Cloud.authError || 'chưa đăng nhập được');
+        const lan = Cloud.lanVao;
+        await Cloud.day(); 
         const d = await Cloud.bootstrap();
+        
+        if (!(await Cloud.signIn()) || Cloud.lanVao !== lan) throw new Error(Cloud.authError || 'network: phiên vừa nối lại');
         if (!alive) return;
-        const L = latest.current;
-        setOrders((d.orders || []).map(normDon));
-        setFeedback(d.feedback || []);
-        setBroadcasts(d.broadcasts || []);
-        setAlerts(d.alerts || []);
-        setSignups(d.signups || []);
-        setResults(d.results || []);
-        setBookings(d.bookings || []);
-        setSessions(d.sessions || []);
-        if (d.highlights) setHighlights(d.highlights); 
-        if (d.lockers) {
-          if (d.lockers.length) setLockers(d.lockers);else (L.lockers || []).forEach(x => Cloud.upsertRow('ps_lockers', x));
-        }
-        if (d.cues) {
-          if (d.cues.length) setCues(d.cues);else (L.cues || []).forEach(x => Cloud.upsertRow('ps_cues', x));
-        }
-        if (d.chotca) setChotca(d.chotca); 
-        if (d.maint && d.maint.length) setMaint(d.maint);else (L.maint || []).forEach(x => Cloud.upsertRow('ps_maint', x));
-        if (d.growth && d.growth.length) setGrowth(d.growth);else (L.growth || []).forEach(x => Cloud.upsertRow('ps_growth', x));
-        if (d.customers && d.customers.length) setCustomers(d.customers.map(normCust));else (L.customers || []).forEach(c => Cloud.upsertRow('ps_customers', c));
-        if (d.tours && d.tours.length) setTours(d.tours);else (L.tours || []).forEach(t => Cloud.upsertRow('ps_tours', t));
-        if (d.kv.menu) {
-          
-          const fixed = normMenu(d.kv.menu);
-          setMenu(fixed);
-          if (menuIsOld(d.kv.menu)) Cloud.setKv('menu', fixed);
-        } else Cloud.setKv('menu', L.menu);
-        if (d.kv.tables) setTables(d.kv.tables);else Cloud.setKv('tables', L.tables);
-        if (d.kv.promos) setPromos(d.kv.promos);else Cloud.setKv('promos', L.promos);
-        if (d.kv.tiers) setTiers(d.kv.tiers);else Cloud.setKv('tiers', L.tiers);
-        Cloud.setStatus('synced');
+        if (dau) khoiDau(d);
+        Object.keys(DAT).forEach(key => {
+          if (!d[key]) return; 
+          const t = CLOUD_ARRAYS[key],
+            ds = CHUAN[t] ? d[key].map(CHUAN[t]) : d[key];
+          DAT[key](v => Cloud.gop(t, ds, d.moc, v));
+        });
+        Object.keys(DATKV).forEach(k => {
+          if (d.kv[k]) DATKV[k](v => Cloud.gopKv(k, k === 'menu' ? normMenu(d.kv[k]) : d.kv[k], d.moc, v));
+        });
+        truot = 0;
+        Cloud.matKetNoi = false;
+        Cloud.loadError = null;
+        Cloud.hetLoiGhi();
+        Cloud.setStatus(Cloud.writeError ? 'error' : 'synced');
+        if (!dau) return;
+        dau = false;
         subs.push(Cloud.subscribe('ps_orders', p => applyRealtime(setOrders, p, normDon)));
         subs.push(Cloud.subscribe('ps_feedback', p => applyRealtime(setFeedback, p)));
         subs.push(Cloud.subscribe('ps_customers', p => applyRealtime(setCustomers, p, normCust)));
@@ -2667,56 +3372,36 @@ function App() {
           if (!row || !row.k) return;
           if (row.k === 'menu') setMenu(normMenu(row.v));else if (row.k === 'tables') setTables(row.v);else if (row.k === 'promos') setPromos(row.v);else if (row.k === 'tiers') setTiers(row.v);
         }).subscribe());
-        
-        
-        let truot = 0;
-        poll = setInterval(async () => {
-          if (document.hidden) return;
-          try {
-            const n = await Cloud.bootstrap();
-            if (!alive) return;
-            truot = 0;
-            if (Cloud.matKetNoi) {
-              Cloud.matKetNoi = false;
-              Cloud.setStatus(Cloud.writeError ? 'error' : 'synced');
-            }
-            if (n.orders) setOrders(n.orders.map(normDon));
-            if (n.feedback) setFeedback(n.feedback);
-            if (n.broadcasts) setBroadcasts(n.broadcasts);
-            if (n.alerts) setAlerts(n.alerts);
-            if (n.signups) setSignups(n.signups);
-            if (n.results) setResults(n.results);
-            if (n.bookings) setBookings(n.bookings);
-            if (n.sessions) setSessions(n.sessions);
-            if (n.customers) setCustomers(n.customers.map(normCust));
-            if (n.tours) setTours(n.tours);
-            if (n.maint) setMaint(n.maint);
-            if (n.growth) setGrowth(n.growth);
-            if (n.highlights) setHighlights(n.highlights);
-            if (n.lockers) setLockers(n.lockers);
-            if (n.cues) setCues(n.cues);
-            if (n.kv.menu) setMenu(normMenu(n.kv.menu));
-            if (n.kv.tables) setTables(n.kv.tables);
-            if (n.kv.promos) setPromos(n.kv.promos);
-            if (n.kv.tiers) setTiers(n.kv.tiers);
-          } catch (e) {
-            
-            if (alive && ++truot === 2) {
-              Cloud.matKetNoi = true;
-              Cloud.setStatus('error');
-            }
-          }
-        }, 20000);
       } catch (e) {
         if (!alive) return;
-        Cloud.enabled = false;
-        Cloud.loadError = String(e && e.message || e);
-        Cloud.setStatus('error');
+        if (dau) {
+          Cloud.loadError = String(e && e.message || e);
+          Cloud.setStatus('error');
+        } else if (Cloud.authError && !loiMang(Cloud.authError)) Cloud.setStatus('error'); 
+        else if (++truot === 2) {
+          Cloud.matKetNoi = true;
+          Cloud.setStatus('error');
+        } 
+      } finally {
+        dang = false;
       }
-    })();
+    };
+    Cloud.setStatus('syncing');
+    nhip();
+    
+    
+    poll = setInterval(() => {
+      if (document.hidden) {
+        if (!dang) Cloud.day();
+        return;
+      }
+      nhip();
+    }, 20000);
+    window.addEventListener('online', nhip);
     return () => {
       alive = false;
-      if (poll) clearInterval(poll);
+      clearInterval(poll);
+      window.removeEventListener('online', nhip);
       subs.forEach(s => {
         try {
           Cloud.sb.removeChannel(s);
@@ -2730,6 +3415,7 @@ function App() {
     clearTimeout(henTat.current);
     henTat.current = setTimeout(() => setToast(null), ms || 2200);
   };
+  baoRef.current = flash;
   const isCust = meId && typeof meId === 'string' && meId.indexOf('c:') === 0;
   const custMe = useMemo(() => isCust ? customers.find(c => c.id === meId.slice(2)) : null, [isCust, customers, meId]);
   const me = useMemo(() => staff.find(s => s.id === meId), [staff, meId]);
@@ -2766,6 +3452,20 @@ function App() {
       window.removeEventListener('online', tai);
     };
   }, [khachRieng]);
+  
+  const daHoiHoSo = useRef(null);
+  useEffect(() => {
+    if (!khachRieng || !custMe || !custMe.phone || daHoiHoSo.current === custMe.id) return;
+    daHoiHoSo.current = custMe.id;
+    if (custMe.capNhat && Date.now() - custMe.capNhat < 60000) return;
+    Cloud.custLogin(custMe.phone, custMe.name).then(kq => {
+      if (kq && kq.id === custMe.id) setCustomers(v => v.map(c => c.id === kq.id ? {
+        ...c,
+        ...normCust(kq),
+        capNhat: Date.now()
+      } : c));
+    }).catch(() => {});
+  }, [khachRieng, custMe]);
   
   const guiLen = async (mang, obj) => {
     await Cloud.khachGui(CLOUD_ARRAYS[mang], obj);
@@ -2880,6 +3580,7 @@ function App() {
     isManager,
     isCounter,
     staff,
+    staffAll,
     setStaff,
     tables,
     setTables: setTablesC,
@@ -3022,8 +3723,8 @@ function App() {
     counter: ['Quầy phục vụ', 'Order · yêu cầu · đặt bàn'],
     inventory: ['Kiểm kho', 'Đếm & theo dõi tồn hàng'],
     cue: ['Gậy & tủ', 'Tủ gửi gậy của khách · cơ của quán'],
-    tasks: ['Đầu việc theo ca', 'Checklist việc quán sáng / tối'],
-    train: ['Đào tạo nhân viên', 'Học cách quán vận hành'],
+    tasks: ['Đầu việc', 'Checklist việc quán sáng / tối'],
+    train: ['Đào tạo', 'Học cách quán vận hành'],
     attend: ['Chấm công', 'Lịch ca · giờ làm · lỗi phạt'],
     cust: ['Khách hàng', 'Danh sách · hạng & quà · góp ý'],
     tours: ['Tổ chức giải', 'Lịch giải · đăng ký · kết quả'],
@@ -3174,7 +3875,8 @@ function Login({
   onCust,
   cloud
 }) {
-  const [mode, setMode] = useState('pick'); 
+  const banQr = qrTableNo(); 
+  const [mode, setMode] = useState(banQr ? 'cust' : 'pick'); 
   const [phone, setPhone] = useState('');
   const [name, setName] = useState('');
   const [busy, setBusy] = useState(false);
@@ -3190,7 +3892,12 @@ function Login({
     try {
       
       const kq = await Cloud.custLogin(ph, name.trim());
-      const rec = kq && kq.id ? normCust(kq) : null;
+      const rec = kq && kq.id ? {
+        ...normCust(kq),
+        ...(Cloud.hasKey() ? {} : {
+          capNhat: Date.now()
+        })
+      } : null;
       if (!rec) loi = {
         message: 'network'
       };
@@ -3245,7 +3952,7 @@ function Login({
   },  React.createElement("img", {
     src: "icon.svg",
     alt: ""
-  }),  React.createElement("h1", null, "PoolStaff"),  React.createElement("p", null, mode === 'cust' ? 'Đăng nhập khách hàng' : 'Chọn tên bạn để bắt đầu ca làm')), mode === 'pick' ?  React.createElement("div", null,  React.createElement(ThanhDongBo, {
+  }),  React.createElement("h1", null, "PoolStaff"),  React.createElement("p", null, mode !== 'cust' ? 'Chọn tên bạn để bắt đầu ca làm' : banQr ? 'Bàn ' + String(banQr).slice(0, 12) + ' · nhập số điện thoại để gọi đồ' : 'Đăng nhập khách hàng')), mode === 'pick' ?  React.createElement("div", null,  React.createElement(ThanhDongBo, {
     status: cloud
   }),  React.createElement("div", {
     className: "khoi"
@@ -3318,16 +4025,31 @@ function Login({
     onClick: () => setMode('pick')
   },  React.createElement("i", {
     className: "ti ti-arrow-left"
-  }), "Tôi là nhân viên")),  React.createElement("p", {
-    className: "hint",
-    style: {
-      textAlign: 'center',
-      marginTop: 18
-    }
-  }, "Bản demo — dữ liệu lưu trên máy này.")));
+  }), "Tôi là nhân viên"))));
 }
 
  
+const xepXong = orders => orders.filter(o => o.status === 'done').sort((a, b) => (b.doneTs || b.ts || 0) - (a.doneTs || a.ts || 0)); 
+const timMon = (menu, ten) => {
+  const t = String(ten || '').trim().normalize('NFC').toLowerCase();
+  for (const g of menu || []) {
+    const f = (g.items || []).find(i => i && String(i.name).trim().normalize('NFC').toLowerCase() === t);
+    if (f) return f;
+  }
+  return null;
+};
+function moBan(s, t) {
+  s.setSessions(v => v.some(x => String(x.tableNo) === String(t.no) && !x.endTs) ? v : [{
+    id: uid(),
+    tableNo: t.no,
+    tableType: t.type,
+    price: Number(t.price) || 0,
+    startTs: Date.now(),
+    endTs: null,
+    by: s.me.id,
+    byName: s.me.name
+  }, ...v]);
+}
 function OrderView({
   s
 }) {
@@ -3344,15 +4066,38 @@ function OrderView({
     setAlerts,
     bookings,
     setBookings,
+    sessions,
     flash
   } = s;
   const [tab, setTab] = useState('new'); 
   const [endOpen, setEndOpen] = useState(false);
   const openAlerts = alerts.filter(a => a.status === 'open' && !alertExpired(a) && alertFor(a, 'staff')).length;
   const pendBook = bookings.filter(b => b.status === 'pending').length;
-  const [sel, setSel] = useState(null); 
-  const [cart, setCart] = useState({}); 
-  const [note, setNote] = useState('');
+  
+  const [gio0] = useState(() => {
+    try {
+      const g = JSON.parse(sessionStorage.getItem('ps_gio') || 'null');
+      return g && g.me === me.id ? g : {};
+    } catch (e) {
+      return {};
+    }
+  });
+  const [chonBan, setSel] = useState(gio0.sel || null); 
+  const sel = tables.some(t => t.id === chonBan) ? chonBan : null; 
+  const [cart, setCart] = useState(gio0.cart || {}); 
+  const [gia, setGia] = useState(gio0.gia || {}); 
+  const [note, setNote] = useState(gio0.note || '');
+  useEffect(() => {
+    try {
+      sessionStorage.setItem('ps_gio', JSON.stringify({
+        me: me.id,
+        sel: chonBan,
+        cart,
+        gia,
+        note
+      }));
+    } catch (e) {}
+  }, [chonBan, cart, gia, note]);
   const [addGrp, setAddGrp] = useState(null); 
   const [newItem, setNewItem] = useState('');
   const [showPromo, setShowPromo] = useState(false);
@@ -3360,13 +4105,22 @@ function OrderView({
   const [editMenu, setEditMenu] = useState(false);
   const [newPrice, setNewPrice] = useState('');
   const addMenuItem = gi => {
-    const val = newItem.trim();
+    const val = newItem.trim().normalize('NFC');
     if (!val) return;
+    const co = timMon(menu, val);
+    if (co) {
+      flash('Món "' + co.name + '" có sẵn rồi, giá ' + fmtVnd(co.price), 3500);
+      return;
+    }
+    if (!newPrice.trim()) {
+      flash('Nhập giá cho món "' + val + '" đã');
+      return;
+    }
     setMenu(v => v.map((g, i) => i === gi ? {
       ...g,
-      items: g.items.some(x => x.name === val) ? g.items : [...g.items, {
+      items: [...g.items, {
         name: val,
-        price: Number(newPrice) || 0
+        price: Math.max(0, soTien(newPrice))
       }]
     } : g));
     setNewItem('');
@@ -3375,6 +4129,7 @@ function OrderView({
     flash('Đã thêm "' + val + '" vào thực đơn');
   };
   const delMenuItem = (gi, name) => {
+    if (!confirm('Xoá "' + name + '" khỏi thực đơn? Mọi máy trong quán đều mất món này.')) return;
     setMenu(v => v.map((g, i) => i === gi ? {
       ...g,
       items: g.items.filter(x => x.name !== name)
@@ -3385,11 +4140,18 @@ function OrderView({
     pendingByTable[o.table] = (pendingByTable[o.table] || 0) + 1;
   });
   const cartCount = Object.values(cart).reduce((a, b) => a + b, 0);
-  const cartTotal = Object.entries(cart).reduce((a, [n, q]) => a + q * priceOfItem(menu, n), 0);
-  const add = n => setCart(c => ({
-    ...c,
-    [n]: (c[n] || 0) + 1
-  }));
+  const giaCua = n => gia[n] != null ? gia[n] : priceOfItem(menu, n);
+  const cartTotal = Object.entries(cart).reduce((a, [n, q]) => a + q * giaCua(n), 0);
+  const add = n => {
+    if (!cart[n]) setGia(g => ({
+      ...g,
+      [n]: priceOfItem(menu, n)
+    }));
+    setCart(c => ({
+      ...c,
+      [n]: (c[n] || 0) + 1
+    }));
+  };
   const dec = n => setCart(c => {
     const q = (c[n] || 0) - 1;
     const nc = {
@@ -3411,8 +4173,11 @@ function OrderView({
     const items = Object.entries(cart).map(([name, qty]) => ({
       name,
       qty,
-      price: priceOfItem(menu, name)
+      price: giaCua(name)
     }));
+    const khong = items.filter(i => !i.price).map(i => i.name);
+    if (khong.length && !confirm('Món chưa có giá: ' + khong.join(', ') + '. Bill sẽ tính 0₫. Vẫn gửi?')) return;
+    if (!sessions.some(x => String(x.tableNo) === String(tbl.no) && !x.endTs) && confirm('Bàn ' + tbl.no + ' chưa mở. Bấm OK để mở bàn và tính giờ luôn, bấm Huỷ để chỉ gửi order.')) moBan(s, tbl);
     const o = {
       id: uid(),
       table: tbl.no,
@@ -3425,10 +4190,11 @@ function OrderView({
     };
     setOrders(v => [o, ...v]);
     setCart({});
+    setGia({});
     setNote('');
     setSel(null);
-    flash('Đã gửi order bàn ' + tbl.no + ' về quầy 🔔');
     setTab('queue');
+    Cloud.guiXong('ps_orders', o.id).then(ok => flash(ok ? 'Đã gửi order bàn ' + tbl.no + ' về quầy 🔔' : 'Order bàn ' + tbl.no + ' đang giữ trong máy này, chưa tới quầy. Có mạng thì tự gửi.', ok ? 2200 : 6000));
   };
   const serve = id => setOrders(v => v.map(o => o.id === id ? {
     ...o,
@@ -3438,8 +4204,8 @@ function OrderView({
   const cancel = id => {
     if (confirm('Huỷ order này?')) setOrders(v => v.filter(o => o.id !== id));
   };
-  const pending = orders.filter(o => o.status === 'pending');
-  const done = orders.filter(o => o.status === 'done').slice(0, 12);
+  const pending = orders.filter(o => o.status === 'pending').sort((a, b) => b.ts - a.ts);
+  const done = xepXong(orders).slice(0, 12);
   return  React.createElement("div", null, livePromos.length > 0 &&  React.createElement("div", {
     className: "khoi"
   },  React.createElement("button", {
@@ -3621,7 +4387,8 @@ function OrderView({
     }
   }),  React.createElement("input", {
     className: "inp",
-    type: "number",
+    type: "text",
+    inputMode: "numeric",
     value: newPrice,
     onChange: e => setNewPrice(e.target.value),
     onKeyDown: e => {
@@ -3680,7 +4447,7 @@ function OrderView({
     }
   }, n),  React.createElement("div", {
     className: "hint"
-  }, fmtVnd(priceOfItem(menu, n)), " × ", q, " = ",  React.createElement("b", null, fmtVnd(q * priceOfItem(menu, n))))),  React.createElement("div", {
+  }, fmtVnd(giaCua(n)), " × ", q, " = ",  React.createElement("b", null, fmtVnd(q * giaCua(n))))),  React.createElement("div", {
     className: "stepper"
   },  React.createElement("button", {
     onClick: () => dec(n)
@@ -3963,15 +4730,38 @@ const dayKey = ts => {
   return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 };
 
-const sessionItems = (orders, tableNo, startTs, endTs) => orders.filter(o => o.table === tableNo && o.ts >= startTs && o.ts <= (endTs || Date.now()));
-const itemsTotal = list => list.reduce((a, o) => a + (o.items || []).reduce((x, i) => x + (Number(i.price) || 0) * (Number(i.qty) || 0), 0), 0);
 
-function billOf(se, orders, nowTs, discPct) {
+const CHO_TRUOC = 2 * 3600000;
+function donCuaBan(orders, se, sessions, chon) {
+  const cung = orders.filter(o => String(o.table) === String(se.tableNo));
+  if (se.endTs) return cung.filter(o => o.billId ? o.billId === se.id : o.ts >= se.startTs && o.ts <= se.endTs).map(o => ({
+    o,
+    tinh: true
+  }));
+  const cuoi = (sessions || []).filter(x => x.endTs && !x.huy && x.id !== se.id && String(x.tableNo) === String(se.tableNo)).reduce((a, x) => !a || x.endTs > a.endTs ? x : a, null);
+  return cung.filter(o => !o.billId && o.ts >= se.startTs - CHO_TRUOC && (!cuoi || cuoi.ganDon || o.ts > cuoi.endTs)).sort((a, b) => a.ts - b.ts).map(o => {
+    const ngo = !!cuoi && o.ts <= cuoi.endTs,
+      truoc = o.ts < se.startTs - 60000;
+    return {
+      o,
+      ngo,
+      truoc,
+      tinh: chon && chon[o.id] != null ? chon[o.id] : !ngo
+    };
+  });
+}
+const itemsTotal = list => list.reduce((a, o) => a + (o.items || []).reduce((x, i) => x + (Number(i.price) || 0) * (Number(i.qty) || 0), 0), 0);
+const gioPhut = ts => {
+  const d = new Date(ts);
+  return pad(d.getHours()) + ':' + pad(d.getMinutes());
+};
+
+function billOf(se, ds, nowTs, discPct) {
   const end = se.endTs || nowTs || Date.now();
   const mins = Math.max(1, Math.round((end - se.startTs) / 60000));
   const hours = mins / 60;
   const tableAmt = Math.round(hours * (Number(se.price) || 0));
-  const os = sessionItems(orders, se.tableNo, se.startTs, se.endTs);
+  const os = (ds || []).filter(d => d.tinh).map(d => d.o);
   const itemAmt = itemsTotal(os);
   const pct = Number(discPct) || 0;
   const disc = Math.round(tableAmt * pct / 100);
@@ -3994,11 +4784,13 @@ function TablesView({
     sessions,
     setSessions,
     orders,
+    setOrders,
     me,
     customers,
     setCustomers,
     tiers,
     alerts,
+    setAlerts,
     flash
   } = s;
   const [, tick] = useState(0);
@@ -4013,42 +4805,94 @@ function TablesView({
       flash('Bàn ' + t.no + ' đang mở rồi');
       return;
     }
-    setSessions(v => [{
-      id: uid(),
-      tableNo: t.no,
-      tableType: t.type,
-      price: Number(t.price) || 0,
-      startTs: Date.now(),
-      endTs: null,
-      by: me.id,
-      byName: me.name
-    }, ...v]);
+    moBan(s, t);
     flash('Đã mở bàn ' + t.no + ' — bắt đầu tính giờ ⏱️');
   };
   const closeTable = se => setBill(se);
-  const confirmBill = (se, custId) => {
+  const [dangChot, setDangChot] = useState(false);
+  const songRef = useRef(sessions);
+  songRef.current = sessions;
+  
+  const confirmBill = async (se, custId, luc, ds) => {
+    if (dangChot) return;
+    const hien = songRef.current.find(x => x.id === se.id);
+    if (!hien || hien.endTs) {
+      setBill(null);
+      flash(hien ? 'Bàn này đã chốt ở máy khác lúc ' + gioPhut(hien.endTs) : 'Lượt chơi này không còn mở, xem lại sơ đồ bàn', 5000);
+      return;
+    }
     const cu = customers.find(c => c.id === custId);
-    const b = billOf(se, orders, null, cu ? tierPct(tiers, cu.hours) : 0);
-    setSessions(v => v.map(x => x.id === se.id ? {
-      ...x,
+    const b = billOf(se, ds, luc, cu ? tierPct(tiers, cu.hours) : 0);
+    const moi = {
+      ...hien,
       endTs: Date.now(),
+      tinhTs: luc,
       mins: b.mins,
       tableAmt: b.tableAmt,
       itemAmt: b.itemAmt,
       discPct: b.discPct,
       disc: b.disc,
       total: b.total,
+      ganDon: 1,
       custId: custId || null,
       custName: cu ? cu.name : '',
       closedBy: me.name
-    } : x));
+    };
+    
+    setDangChot(true);
+    const kq = await Cloud.chotPhien(moi);
+    setDangChot(false);
     setBill(null);
-    flash('Đã chốt bàn ' + se.tableNo + ' · ' + fmtVnd(b.total) + ' ✓');
-    if (cu) award(cu, b.mins, se.tableNo);
+    if (kq.nhuong) {
+      setSessions(v => v.map(x => x.id === se.id ? kq.may : x));
+      flash('Bàn ' + se.tableNo + ' đã chốt ở máy khác lúc ' + gioPhut(kq.may.endTs) + ' · ' + fmtVnd(kq.may.total), 6000);
+      return;
+    }
+    setSessions(v => v.map(x => x.id === se.id ? moi : x));
+    if (ds.length) {
+      const dau = {};
+      ds.forEach(d => {
+        dau[d.o.id] = (d.tinh ? '' : 'bo:') + se.id;
+      });
+      setOrders(v => v.map(o => dau[o.id] ? {
+        ...o,
+        billId: dau[o.id]
+      } : o));
+    }
+    setAlerts(v => v.some(a => baoCua(a, se.tableNo)) ? v.map(a => baoCua(a, se.tableNo) ? {
+      ...a,
+      status: 'done',
+      doneTs: Date.now(),
+      doneBy: me.name
+    } : a) : v);
+    flash(kq.cho ? 'Bàn ' + se.tableNo + ' · ' + fmtVnd(b.total) + ': đã chốt trên máy này, chưa gửi được lên máy chủ. Có mạng thì tự gửi.' : 'Đã chốt bàn ' + se.tableNo + ' · ' + fmtVnd(b.total) + ' ✓', kq.cho ? 6000 : 2200);
+    if (cu) award(cu, b.mins, se, kq.cho);
   };
   
-  const award = (cu, mins, tableNo) => {
-    const addH = Math.round(mins / 60 * 10) / 10;
+  const huyBan = se => {
+    if (!confirm('Huỷ lượt mở bàn ' + se.tableNo + '? Không tính tiền lượt này.')) return;
+    const t = Date.now();
+    setSessions(v => v.map(x => x.id === se.id && !x.endTs ? {
+      ...x,
+      endTs: t,
+      mins: 0,
+      tableAmt: 0,
+      itemAmt: 0,
+      discPct: 0,
+      disc: 0,
+      total: 0,
+      custId: null,
+      custName: '',
+      closedBy: me.name,
+      huy: 1
+    } : x));
+    setBill(null);
+    flash('Đã huỷ lượt mở nhầm bàn ' + se.tableNo);
+  };
+  
+  const award = (cu, mins, se, cho) => {
+    const addH = Math.round(mins / 60 * 10) / 10,
+      luc = Date.now();
     const pts = Math.round(addH * (Number(tiers.ptsPerHour) || 0));
     const before = tierOf(tiers, cu.hours || 0);
     const newH = Math.round(((cu.hours || 0) + addH) * 10) / 10;
@@ -4058,31 +4902,44 @@ function TablesView({
       id: uid(),
       label: after.gift,
       tier: after.name,
-      ts: Date.now(),
+      ts: luc,
       used: false
     }] : [];
+    
+    if (cho && Cloud.hasKey()) Cloud.voi = {
+      t: 'ps_customers',
+      id: cu.id,
+      d: {
+        ses: 'ps_sessions|' + se.id,
+        hours: addH,
+        points: pts,
+        ts: [luc, luc + 1],
+        qua: gift.map(g => g.id)
+      }
+    };
     setCustomers(v => v.map(x => x.id !== cu.id ? x : {
       ...x,
-      hours: newH,
+      hours: Math.round(((x.hours || 0) + addH) * 10) / 10,
       points: Math.max(0, (x.points || 0) + pts),
       visits: (x.visits || 0) + 1,
       rewards: [...gift, ...(x.rewards || [])],
       history: [{
         delta: pts,
-        reason: 'Chơi ' + minToHM(mins) + ' · bàn ' + tableNo,
+        reason: 'Chơi ' + minToHM(mins) + ' · bàn ' + se.tableNo,
         by: me.name,
-        ts: Date.now()
+        ts: luc
       }, ...(up ? [{
         delta: 0,
         reason: '🎉 Lên hạng ' + after.name + (after.gift ? ' — tặng ' + after.gift : ''),
         by: me.name,
-        ts: Date.now() + 1
+        ts: luc + 1
       }] : []), ...(x.history || [])]
     }));
-    setTimeout(() => flash(up ? '🎉 ' + cu.name + ' lên hạng ' + after.name + (after.gift ? ' — tặng ' + after.gift : '') : '+' + pts + ' điểm · ' + cu.name + ' đã chơi ' + fmtHours(newH)), 1400);
+    if (!cho || up) setTimeout(() => flash(up ? '🎉 ' + cu.name + ' lên hạng ' + after.name + (after.gift ? ' — tặng ' + after.gift : '') : '+' + pts + ' điểm · ' + cu.name + ' đã chơi ' + fmtHours(newH)), cho ? 6000 : 1400);
   };
   
-  const baoXong = no => (alerts || []).some(a => a.kind === 'end' && a.status === 'open' && String(a.table) === String(no));
+  const baoCua = (a, no) => a.kind === 'end' && a.status === 'open' && String(a.table) === String(no);
+  const baoXong = se => (alerts || []).some(a => baoCua(a, se.tableNo) && a.ts >= se.startTs); 
   
   const nhom = [];
   tables.slice().sort((a, b) => a.no - b.no).forEach(t => {
@@ -4134,8 +4991,8 @@ function TablesView({
     className: "soban"
   }, g.ds.map(t => {
     const se = openOf(t.no),
-      b = se ? billOf(se, orders) : null,
-      xong = se && baoXong(t.no);
+      b = se ? billOf(se) : null,
+      xong = se && baoXong(se);
     return  React.createElement("button", {
       key: t.id,
       className: 'ban' + (se ? ' choi' : '') + (xong ? ' xong' : ''),
@@ -4156,24 +5013,37 @@ function TablesView({
   }, "Bàn xanh = đang chơi (kèm giờ đã chơi). Bấm vào bàn xanh để chốt bill."))), bill &&  React.createElement(BillModal, {
     se: bill,
     orders: orders,
+    sessions: sessions,
     customers: customers,
     tiers: tiers,
+    dang: dangChot,
     onClose: () => setBill(null),
-    onConfirm: confirmBill
+    onConfirm: confirmBill,
+    onHuy: huyBan
   }));
 }
 function BillModal({
   se,
   orders,
+  sessions,
   customers,
   tiers,
+  dang,
   onClose,
-  onConfirm
+  onConfirm,
+  onHuy
 }) {
+  const [luc, setLuc] = useState(() => Date.now()); 
+  const [chon, setChon] = useState({}); 
+  const [tim, setTim] = useState('');
   const [custId, setCustId] = useState(se.custId || '');
   const cu = customers.find(c => c.id === custId);
   const tier = cu ? tierOf(tiers, cu.hours) : null;
-  const b = billOf(se, orders, null, cu ? tierPct(tiers, cu.hours) : 0);
+  const ds = donCuaBan(orders, se, sessions, chon);
+  const b = billOf(se, ds, luc, cu ? tierPct(tiers, cu.hours) : 0);
+  const cuBan = luc - se.startTs < 300000 && b.orders.length === 0; 
+  const khongDau = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
+  const khop = customers.filter(c => c.id === custId || !tim.trim() || khongDau(c.name).includes(khongDau(tim).trim()) || String(c.phone || '').replace(/\s/g, '').includes(tim.replace(/\s/g, ''))).sort((a, b) => String(a.name).localeCompare(String(b.name), 'vi'));
   const addH = Math.round(b.mins / 60 * 10) / 10;
   const gainPts = Math.round(addH * (Number(tiers.ptsPerHour) || 0));
   const nx = cu ? nextTier(tiers, (cu.hours || 0) + addH) : null;
@@ -4192,10 +5062,11 @@ function BillModal({
     onClose: onClose,
     foot:  React.createElement("button", {
       className: "btn block wide",
-      onClick: () => onConfirm(se, custId)
+      disabled: dang,
+      onClick: () => onConfirm(se, custId, luc, ds)
     },  React.createElement("i", {
-      className: "ti ti-check"
-    }), "Chốt bill · ", fmtVnd(b.total))
+      className: 'ti ' + (dang ? 'ti-loader-2 quay' : 'ti-check')
+    }), dang ? 'Đang chốt…' :  React.createElement(React.Fragment, null, "Chốt bill · ", fmtVnd(b.total)))
   },  React.createElement("div", {
     className: "card",
     style: {
@@ -4225,7 +5096,7 @@ function BillModal({
       flex: 1
     },
     className: "hint"
-  }, "Thời gian chơi"),  React.createElement("b", null, minToHM(b.mins))),  React.createElement("div", {
+  }, "Thời gian chơi, tính tới ", gioPhut(luc)),  React.createElement("b", null, minToHM(b.mins))),  React.createElement("div", {
     className: "row",
     style: {
       padding: '6px 2px'
@@ -4235,7 +5106,23 @@ function BillModal({
       flex: 1
     },
     className: "hint"
-  }, "Tiền bàn (", b.hours.toFixed(2), "h × ", fmtVnd(se.price), ")"),  React.createElement("b", null, fmtVnd(b.tableAmt)))),  React.createElement("div", {
+  }, "Tiền bàn (", b.hours.toFixed(2), "h × ", fmtVnd(se.price), ")"),  React.createElement("b", null, fmtVnd(b.tableAmt))),  React.createElement("button", {
+    className: "btn ghost sm block",
+    style: {
+      marginTop: 6
+    },
+    onClick: () => setLuc(Date.now())
+  },  React.createElement("i", {
+    className: "ti ti-refresh"
+  }), "Chơi tiếp, tính lại"), cuBan &&  React.createElement("button", {
+    className: "btn ghost sm block",
+    style: {
+      marginTop: 8
+    },
+    onClick: () => onHuy(se)
+  },  React.createElement("i", {
+    className: "ti ti-x"
+  }), "Mở nhầm, huỷ bàn")),  React.createElement("div", {
     className: "mucnho"
   },  React.createElement("i", {
     className: "ti ti-mug"
@@ -4259,7 +5146,35 @@ function BillModal({
     }
   }, l.name),  React.createElement("div", {
     className: "hint"
-  }, fmtVnd(l.price), " × ", l.qty)),  React.createElement("b", null, fmtVnd(l.price * l.qty)))),  React.createElement("div", {
+  }, fmtVnd(l.price), " × ", l.qty)),  React.createElement("b", null, fmtVnd(l.price * l.qty)))), ds.filter(d => d.truoc || d.ngo).map(({
+    o,
+    ngo,
+    tinh
+  }) =>  React.createElement("div", {
+    className: "row",
+    key: o.id,
+    style: {
+      padding: '7px 2px'
+    }
+  },  React.createElement("div", {
+    style: {
+      flex: 1,
+      minWidth: 0
+    }
+  },  React.createElement("div", {
+    style: {
+      fontWeight: 600,
+      fontSize: 13
+    }
+  }, "Gọi lúc ", gioPhut(o.ts), ", ", ngo ? 'trước khi chốt lượt khách trước' : 'trước khi mở bàn'),  React.createElement("div", {
+    className: "hint"
+  }, (o.items || []).map(i => i.qty + ' ' + i.name).join(', '), " · ", fmtVnd(itemsTotal([o])), " · ", tinh ? 'đang tính vào bill' : 'không tính vào bill')),  React.createElement("button", {
+    className: "btn sm",
+    onClick: () => setChon(c => ({
+      ...c,
+      [o.id]: !tinh
+    }))
+  }, tinh ? 'Bỏ ra' : 'Tính vào'))),  React.createElement("div", {
     className: "row",
     style: {
       padding: '7px 2px',
@@ -4294,13 +5209,22 @@ function BillModal({
     style: {
       marginTop: 10
     }
-  },  React.createElement("span", null, "Gắn khách quen (để tích giờ, điểm & giảm giá theo hạng)"),  React.createElement("select", {
+  },  React.createElement("span", null, "Gắn khách quen (để tích giờ, điểm & giảm giá theo hạng)"), customers.length > 8 &&  React.createElement("input", {
+    className: "inp",
+    style: {
+      marginBottom: 8
+    },
+    value: tim,
+    onChange: e => setTim(e.target.value),
+    placeholder: "Tìm tên hoặc số cuối điện thoại",
+    "aria-label": "Tìm khách"
+  }),  React.createElement("select", {
     className: "inp",
     value: custId,
     onChange: e => setCustId(e.target.value)
   },  React.createElement("option", {
     value: ""
-  }, "— Khách vãng lai —"), customers.map(c =>  React.createElement("option", {
+  }, tim.trim() ? '— Chọn trong ' + khop.filter(c => c.id !== custId).length + ' khách tìm thấy —' : '— Khách vãng lai —'), khop.map(c =>  React.createElement("option", {
     key: c.id,
     value: c.id
   }, c.name, c.phone ? ' · ' + c.phone : '')))), cu &&  React.createElement("div", {
@@ -4361,7 +5285,8 @@ function BookingsPanel({
   const decide = (id, status) => {
     let reason = '';
     if (status === 'rejected') {
-      reason = prompt('Lý do từ chối (khách sẽ thấy):', 'Khung giờ đó đã kín bàn') || '';
+      reason = prompt('Lý do từ chối (nhớ gọi báo khách):', 'Khung giờ đó đã kín bàn');
+      if (reason === null) return;
     }
     setBookings(v => v.map(b => b.id === id ? {
       ...b,
@@ -5434,30 +6359,62 @@ function MyShift({
     const t = setInterval(() => setClock(nowHM()), 1000 * 10);
     return () => clearInterval(t);
   }, []);
-  const d = today();
+  const nay = today();
+  
+
+  const dMo = ngayRaCa(attend, me.id, nay),
+    aMo = (attend[dMo] || {})[me.id] || {};
+  const d = dMo !== nay && thieuGioRa(aMo) ? nay : dMo;
   const myAtt = (attend[d] || {})[me.id] || {};
   const mySched = (schedule[d] || {})[me.id];
+  const ghi = (ngay, f) => setAttend(v => {
+    const day = {
+      ...(v[ngay] || {})
+    };
+    day[me.id] = f(day[me.id] || {});
+    return {
+      ...v,
+      [ngay]: day
+    };
+  });
   const clockIn = () => {
-    setAttend(v => {
-      const day = {
-        ...(v[d] || {})
-      };
-      day[me.id] = {
-        ...(day[me.id] || {}),
-        in: Date.now()
-      };
-      return {
-        ...v,
-        [d]: day
-      };
+    ghi(nay, a => a.in && a.out ? {
+      in: Date.now(),
+      cu: [...(a.cu || []), {
+        in: a.in,
+        out: a.out
+      }]
+    } : a.in ? a : {
+      ...a,
+      in: Date.now()
     });
     flash('Đã vào ca lúc ' + nowHM());
+  };
+  const moLai = () => {
+    ghi(d, a => {
+      const b = {
+        ...a
+      };
+      delete b.out;
+      return b;
+    });
+    flash('Đã mở lại ca, giờ công chạy tiếp');
+  };
+  const hoiRaCa = () => {
+    const st = SHIFT_TIME[mySched],
+      lam = Math.round((Date.now() - myAtt.in) / 60000);
+    if (st) {
+      const [h, m] = st.end.split(':').map(Number),
+        tan = new Date(d + 'T00:00').setHours(h, m, 0, 0);
+      if (tan - Date.now() > 1800000 && !confirm('Ca ' + st.label + ' tan lúc ' + st.end + ', giờ mới ' + nowHM() + '. Ra ca luôn?')) return;
+    } else if (lam < 240 && !confirm('Mới làm ' + minToHM(lam) + '. Ra ca luôn?')) return;
+    clockOut();
   };
   
 
   const clockOut = () => {
     setAttend(v => {
-      const dr = ngayRaCa(v, me.id, d);
+      const dr = ngayRaCa(v, me.id, nay);
       const day = {
         ...(v[dr] || {})
       };
@@ -5472,8 +6429,8 @@ function MyShift({
     });
     flash('Đã ra ca lúc ' + nowHM());
   };
-  const workedMin = myAtt.in && myAtt.out ? phutCa(myAtt) : myAtt.in ? phutCa({
-    in: myAtt.in,
+  const workedMin = myAtt.in ? phutNgay(myAtt.out ? myAtt : {
+    ...myAtt,
     out: Date.now()
   }) : null;
   const lateMin = (() => {
@@ -5496,7 +6453,15 @@ function MyShift({
     className: "t"
   }, clock),  React.createElement("div", {
     className: "d"
-  }, dayName(d), ", ", fmtDateVN(d))),  React.createElement("div", {
+  }, dayName(nay), ", ", fmtDateVN(nay))), d !== nay &&  React.createElement("div", {
+    style: {
+      textAlign: 'center'
+    }
+  },  React.createElement("span", {
+    className: "chip a to"
+  },  React.createElement("i", {
+    className: "ti ti-moon"
+  }), (SHIFT_TIME[mySched] ? 'Ca ' + SHIFT_TIME[mySched].label.toLowerCase() : 'Ca ngày') + ' ' + fmtDateVN(d).slice(0, 5), " đang mở")),  React.createElement("div", {
     style: {
       textAlign: 'center',
       margin: '10px 0'
@@ -5507,7 +6472,7 @@ function MyShift({
     className: 'ti ' + SHIFT_TIME[mySched].hinh
   }), "Lịch ca ", SHIFT_TIME[mySched].label, " · ", SHIFT_TIME[mySched].start, "–", SHIFT_TIME[mySched].end) : mySched === 'off' ?  React.createElement("span", {
     className: "chip"
-  }, "Hôm nay nghỉ") :  React.createElement("span", {
+  }, d === nay ? 'Hôm nay nghỉ' : 'Lịch ghi nghỉ') :  React.createElement("span", {
     className: "chip"
   }, "Chưa phân ca hôm nay")),  React.createElement("div", {
     className: "attgrid"
@@ -5562,7 +6527,9 @@ function MyShift({
     style: {
       color: 'var(--ink)'
     }
-  }, minToHM(workedMin))),  React.createElement("div", {
+  }, minToHM(workedMin)), (myAtt.cu || []).map(x =>  React.createElement("div", {
+    key: x.in
+  }, "Gồm buổi trước ", gioPhut(x.in), "–", gioPhut(x.out)))),  React.createElement("div", {
     style: {
       marginTop: 14
     }
@@ -5573,10 +6540,20 @@ function MyShift({
     className: "ti ti-login"
   }), "Vào ca"), myAtt.in && !myAtt.out &&  React.createElement("button", {
     className: "btn wide block red",
-    onClick: clockOut
+    onClick: hoiRaCa
   },  React.createElement("i", {
     className: "ti ti-logout"
-  }), "Ra ca"), myAtt.in && myAtt.out &&  React.createElement("div", {
+  }), "Ra ca"), d !== nay &&  React.createElement("button", {
+    className: "btn ghost block",
+    style: {
+      marginTop: 8
+    },
+    onClick: () => {
+      if (confirm('Bỏ qua ca ' + fmtDateVN(d).slice(0, 5) + ' chưa bấm ra ca và vào ca mới hôm nay? Ca cũ sẽ thiếu giờ ra, báo quản lý.')) clockIn();
+    }
+  },  React.createElement("i", {
+    className: "ti ti-login"
+  }), "Quên bấm ra ca? Vào ca mới"), myAtt.in && myAtt.out &&  React.createElement("div", {
     className: "chip gr to",
     style: {
       display: 'flex',
@@ -5584,7 +6561,25 @@ function MyShift({
     }
   },  React.createElement("i", {
     className: "ti ti-circle-check"
-  }), "Đã hoàn thành ca hôm nay"))),  React.createElement(MyHistory, {
+  }), "Đã hoàn thành ca hôm nay"), myAtt.in && myAtt.out && (Date.now() - myAtt.out < 600000 ?  React.createElement("button", {
+    className: "btn ghost block",
+    style: {
+      marginTop: 8
+    },
+    onClick: moLai
+  },  React.createElement("i", {
+    className: "ti ti-arrow-back-up"
+  }), "Bấm nhầm, mở lại ca") :  React.createElement("button", {
+    className: "btn ghost block",
+    style: {
+      marginTop: 8
+    },
+    onClick: () => {
+      if (confirm('Vào ca thêm một buổi nữa hôm nay?')) clockIn();
+    }
+  },  React.createElement("i", {
+    className: "ti ti-login"
+  }), "Vào ca buổi nữa")))),  React.createElement(MyHistory, {
     attend: attend,
     schedule: schedule,
     me: me
@@ -5641,7 +6636,7 @@ function AttendView({
   }), tab === 'team' && isManager &&  React.createElement(TeamAttend, {
     attend: attend,
     schedule: schedule,
-    staff: staff
+    staff: s.staffAll
   }), tab === 'schedule' && isManager &&  React.createElement(ScheduleEditor, {
     schedule: schedule,
     setSchedule: setSchedule,
@@ -5653,6 +6648,7 @@ function AttendView({
     setViolations: setViolations,
     penaltyRules: penaltyRules,
     staff: staff,
+    staffAll: s.staffAll,
     me: me,
     flash: flash
   }));
@@ -5669,7 +6665,7 @@ function MyHistory({
   });
   let totalMin = 0;
   days.forEach(d => {
-    totalMin += phutCa(attend[d][me.id]);
+    totalMin += phutNgay(attend[d][me.id]);
   });
   return  React.createElement("div", {
     className: "panel"
@@ -5684,7 +6680,7 @@ function MyHistory({
   },  React.createElement("thead", null,  React.createElement("tr", null,  React.createElement("th", null, "Ngày"),  React.createElement("th", null, "Ca"),  React.createElement("th", null, "Vào"),  React.createElement("th", null, "Ra"),  React.createElement("th", null, "Giờ làm"))),  React.createElement("tbody", null, days.map(d => {
     const a = attend[d][me.id];
     const sc = (schedule[d] || {})[me.id];
-    const wm = a.in && a.out ? phutCa(a) : null;
+    const wm = a.in && a.out || (a.cu || []).length ? phutNgay(a) : null;
     return  React.createElement("tr", {
       key: d
     },  React.createElement("td", null, dayName(d), " ", fmtDateVN(d).slice(0, 5)),  React.createElement("td", null, sc && sc !== 'off' ? SHIFT_TIME[sc].label : '—'),  React.createElement("td", null, a.in ? new Date(a.in).toLocaleTimeString('vi', {
@@ -5693,7 +6689,9 @@ function MyHistory({
     }) : '—'),  React.createElement("td", null, a.out ? new Date(a.out).toLocaleTimeString('vi', {
       hour: '2-digit',
       minute: '2-digit'
-    }) : '—'),  React.createElement("td", null,  React.createElement("b", null, minToHM(wm))));
+    }) : thieuGioRa(a) ?  React.createElement("span", {
+      className: "chip r"
+    }, "thiếu giờ ra") : '—'),  React.createElement("td", null,  React.createElement("b", null, minToHM(wm))));
   })))));
 }
 function TeamAttend({
@@ -5715,13 +6713,13 @@ function TeamAttend({
     className: "inp",
     "aria-label": "Chọn thời gian",
     value: d,
-    onChange: e => setD(e.target.value)
+    onChange: e => e.target.value && setD(e.target.value)
   })),  React.createElement(BangCuon, null,  React.createElement("table", {
     className: "data"
-  },  React.createElement("thead", null,  React.createElement("tr", null,  React.createElement("th", null, "Nhân viên"),  React.createElement("th", null, "Ca xếp"),  React.createElement("th", null, "Vào"),  React.createElement("th", null, "Ra"),  React.createElement("th", null, "Giờ làm"))),  React.createElement("tbody", null, staff.map(u => {
+  },  React.createElement("thead", null,  React.createElement("tr", null,  React.createElement("th", null, "Nhân viên"),  React.createElement("th", null, "Ca xếp"),  React.createElement("th", null, "Vào"),  React.createElement("th", null, "Ra"),  React.createElement("th", null, "Giờ làm"))),  React.createElement("tbody", null, staff.filter(u => !u.nghi || day[u.id]).map(u => {
     const a = day[u.id] || {};
     const sc = sched[u.id];
-    const wm = a.in && a.out ? phutCa(a) : null;
+    const wm = a.in && a.out || (a.cu || []).length ? phutNgay(a) : null;
     let late = null;
     if (a.in && sc && sc !== 'off') {
       const st = SHIFT_TIME[sc];
@@ -5757,7 +6755,9 @@ function TeamAttend({
     }, "trễ ", late, "p")) : '—'),  React.createElement("td", null, a.out ? new Date(a.out).toLocaleTimeString('vi', {
       hour: '2-digit',
       minute: '2-digit'
-    }) : '—'),  React.createElement("td", null,  React.createElement("b", null, minToHM(wm))));
+    }) : thieuGioRa(a) ?  React.createElement("span", {
+      className: "chip r"
+    }, "thiếu giờ ra") : '—'),  React.createElement("td", null,  React.createElement("b", null, minToHM(wm))));
   })))));
 }
 function ScheduleEditor({
@@ -5790,7 +6790,7 @@ function ScheduleEditor({
     className: "inp",
     "aria-label": "Chọn thời gian",
     value: d,
-    onChange: e => setD(e.target.value)
+    onChange: e => e.target.value && setD(e.target.value)
   })),  React.createElement("div", {
     className: "panel-b"
   },  React.createElement("p", {
@@ -5836,7 +6836,7 @@ function MyViolations({
   violations,
   me
 }) {
-  const mine = violations.filter(v => v.staffId === me.id).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  const mine = violations.filter(v => v.staffId === me.id && !v.go).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   const mineMonth = mine.filter(v => monthOf(v.date) === thisMonth());
   const totalMonth = mineMonth.reduce((a, v) => a + (v.amount || 0), 0);
   return  React.createElement("div", null,  React.createElement("div", {
@@ -5896,6 +6896,7 @@ function LogViolation({
   setViolations,
   penaltyRules,
   staff,
+  staffAll,
   me,
   flash
 }) {
@@ -5903,8 +6904,10 @@ function LogViolation({
   const [ruleId, setRuleId] = useState('');
   const [note, setNote] = useState('');
   const [date, setDate] = useState(today());
+  const vuaGhi = useRef(0);
   const rule = penaltyRules.find(r => r.id === ruleId);
   const add = () => {
+    if (Date.now() - vuaGhi.current < 1500) return; 
     if (!staffId) {
       flash('Chọn nhân viên');
       return;
@@ -5913,6 +6916,11 @@ function LogViolation({
       flash('Chọn loại lỗi');
       return;
     }
+    if (!date) {
+      flash('Chọn ngày mắc lỗi');
+      return;
+    }
+    vuaGhi.current = Date.now();
     setViolations(v => [{
       id: uid(),
       staffId,
@@ -5926,10 +6934,26 @@ function LogViolation({
       ts: Date.now()
     }, ...v]);
     setNote('');
+    setStaffId('');
+    setRuleId('');
     flash('Đã ghi lỗi cho ' + (staff.find(s => s.id === staffId) || {}).name);
   };
+  
+  const goDuoc = v => !v.go && (me.role === 'manager' || v.by === me.id && dayKey(v.ts) === today());
+  const goLoi = v => {
+    if (confirm('Gỡ lỗi «' + v.name + '» của ' + nameOf(v.staffId) + '? Khoản −' + fmtVnd(v.amount) + ' không trừ vào lương nữa.')) {
+      setViolations(l => l.map(x => x.id === v.id ? {
+        ...x,
+        go: {
+          boi: me.name,
+          luc: Date.now()
+        }
+      } : x));
+      flash('Đã gỡ lỗi');
+    }
+  };
   const recent = [...violations].sort((a, b) => b.ts - a.ts).slice(0, 15);
-  const nameOf = id => (staff.find(s => s.id === id) || {}).name || '?';
+  const nameOf = id => ((staffAll || staff).find(s => s.id === id) || {}).name || '?';
   return  React.createElement("div", null,  React.createElement("div", {
     className: "panel"
   },  React.createElement("div", {
@@ -6026,12 +7050,19 @@ function LogViolation({
     }
   }, nameOf(v.staffId), " — ", v.name),  React.createElement("div", {
     className: "hint"
-  }, v.date ? fmtDateVN(v.date) : '', v.note ? ' · ' + v.note : '')),  React.createElement("div", {
+  }, v.date ? fmtDateVN(v.date) : '', v.note ? ' · ' + v.note : '', v.go ? ' · đã gỡ bởi ' + v.go.boi : '')),  React.createElement("div", {
     style: {
       fontWeight: 700,
-      color: 'var(--red)'
+      color: v.go ? 'var(--muted)' : 'var(--red)',
+      textDecoration: v.go ? 'line-through' : 'none'
     }
-  }, "−", fmtVnd(v.amount)))))));
+  }, "−", fmtVnd(v.amount)), goDuoc(v) &&  React.createElement("button", {
+    className: "nutnho",
+    "aria-label": "Gỡ lỗi này",
+    onClick: () => goLoi(v)
+  },  React.createElement("i", {
+    className: "ti ti-arrow-back-up"
+  })))))));
 }
 
  
@@ -6384,10 +7415,13 @@ function CustDetail({
   const apply = sign => {
     const delta = sign * Math.abs(amt || 0);
     if (delta === 0) return;
+    if (delta < 0 && -delta > (Number(c.points) || 0)) {
+      flash(c.name + ' chỉ có ' + (c.points || 0) + ' điểm, không trừ ' + -delta + ' được', 3500);
+      return;
+    }
     setCustomers(v => v.map(x => x.id === c.id ? {
       ...x,
       points: Math.max(0, x.points + delta),
-      visits: sign > 0 ? x.visits + 1 : x.visits,
       history: [{
         delta,
         reason: reason.trim() || (sign > 0 ? 'Cộng điểm' : 'Đổi/trừ điểm'),
@@ -6524,11 +7558,11 @@ function CustDetail({
     onClick: () => toggleGame(g)
   }, g)))),  React.createElement("label", {
     className: "fld"
-  },  React.createElement("span", null, "Ghi chú (thói quen, đồ hay uống…)"),  React.createElement("textarea", {
-    className: "inp",
-    value: c.note || '',
-    onChange: e => patch({
-      note: e.target.value
+  },  React.createElement("span", null, "Ghi chú (thói quen, đồ hay uống…)"),  React.createElement(OChu, {
+    dai: true,
+    value: c.note,
+    onSave: g => patch({
+      note: g
     }),
     placeholder: "VD: hay chơi tối, thích bia Tiger, dẫn nhóm 4 người…"
   })),  React.createElement("div", {
@@ -6637,11 +7671,16 @@ function CustDetail({
     }
   },  React.createElement("button", {
     onClick: () => setAmt(a => Math.max(0, a - 5))
-  }, "−"),  React.createElement("b", {
+  }, "−"),  React.createElement(OTien, {
+    value: amt,
+    onSave: setAmt,
+    "aria-label": "Số điểm",
     style: {
-      minWidth: 50
+      width: 86,
+      textAlign: 'center',
+      fontWeight: 700
     }
-  }, amt),  React.createElement("button", {
+  }),  React.createElement("button", {
     onClick: () => setAmt(a => a + 5)
   }, "+"),  React.createElement("span", {
     className: "hint",
@@ -6852,12 +7891,10 @@ function TierMgr({
       marginTop: 12,
       marginBottom: 0
     }
-  },  React.createElement("span", null, "Điểm tích được mỗi giờ chơi"),  React.createElement("input", {
-    className: "inp",
-    type: "number",
-    min: "0",
+  },  React.createElement("span", null, "Điểm tích được mỗi giờ chơi"),  React.createElement(OTien, {
+    doc: soLuong,
     value: tiers.ptsPerHour || 0,
-    onChange: e => setPph(e.target.value)
+    onSave: setPph
   })))),  React.createElement("div", {
     className: "panel"
   },  React.createElement("div", {
@@ -7206,6 +8243,7 @@ function BizView({
     tours: s.tours,
     setTours: s.setTours,
     signups: s.signups,
+    setSignups: s.setSignups,
     flash: s.flash
   }));
 }
@@ -7295,7 +8333,7 @@ function HRView({
   }), tab === 'team' &&  React.createElement(TeamAttend, {
     attend: s.attend,
     schedule: s.schedule,
-    staff: s.staff
+    staff: s.staffAll
   }), tab === 'sched' &&  React.createElement(ScheduleEditor, {
     schedule: s.schedule,
     setSchedule: s.setSchedule,
@@ -7307,6 +8345,7 @@ function HRView({
     setViolations: s.setViolations,
     penaltyRules: s.penaltyRules,
     staff: s.staff,
+    staffAll: s.staffAll,
     me: s.me,
     flash: s.flash
   }),  React.createElement(PenaltyPayroll, {
@@ -7314,7 +8353,7 @@ function HRView({
     setPenaltyRules: s.setPenaltyRules,
     violations: s.violations,
     attend: s.attend,
-    staff: s.staff,
+    staffAll: s.staffAll,
     flash: s.flash
   })), tab === 'staff' &&  React.createElement(StaffMgr, {
     staff: s.staff,
@@ -7361,6 +8400,7 @@ function SetupView({
   }), tab === 'tables' &&  React.createElement(BanMgr, {
     tables: s.tables,
     setTables: s.setTables,
+    sessions: s.sessions,
     endTasks: s.endTasks,
     setEndTasks: s.setEndTasks,
     flash: s.flash
@@ -7370,8 +8410,8 @@ function SetupView({
   }));
 }
  
-const revOfDay = (sessions, d) => sessions.filter(x => x.endTs && dayKey(x.endTs) === d);
-const revOfMonth = (sessions, ym) => sessions.filter(x => x.endTs && monthOf(dayKey(x.endTs)) === ym);
+const revOfDay = (sessions, d) => sessions.filter(x => x.endTs && !x.huy && dayKey(x.endTs) === d); 
+const revOfMonth = (sessions, ym) => sessions.filter(x => x.endTs && !x.huy && monthOf(dayKey(x.endTs)) === ym);
 const sumRev = list => list.reduce((a, x) => ({
   table: a.table + (x.tableAmt || 0),
   item: a.item + (x.itemAmt || 0),
@@ -7394,8 +8434,12 @@ const prevMonth = ym => {
 
 
 const soTien = v => {
-  const n = Number(String(v == null ? '' : v).replace(/[^0-9-]/g, ''));
-  return isFinite(n) ? n : 0;
+  const s = String(v == null ? '' : v).trim(),
+    k = /\dk$/i.test(s),
+    t = k ? s.slice(0, -1) : s;
+  if (k && /^-?\d+[.,]\d{1,2}$/.test(t)) return Math.round(Number(t.replace(',', '.')) * 1000);
+  const n = Number(t.replace(/[^0-9-]/g, ''));
+  return isFinite(n) ? n * (k ? 1000 : 1) : 0;
 };
 function tinhChotCa({
   sessions,
@@ -7470,7 +8514,7 @@ function Ledger({
   const dayList = Object.keys(days).sort().reverse();
   const feeRev = (signups || []).filter(s => s.paid).reduce((a, s) => {
     const t = (tours || []).find(x => x.id === s.tourId);
-    return a + (t ? Number(t.entryFee) || 0 : 0);
+    return a + (thangThu(s, t) === ym ? phiThu(s, t) : 0);
   }, 0);
   return  React.createElement("div", null,  React.createElement("div", {
     className: "card",
@@ -7489,7 +8533,7 @@ function Ledger({
     }
   }, fmtVnd(td.total)),  React.createElement("div", {
     className: "hint"
-  }, tdCount, " lượt bàn · tiền bàn ", fmtVnd(td.table), " · đồ ", fmtVnd(td.item))),  React.createElement("div", {
+  }, tdCount, " lượt bàn · tiền bàn ", fmtVnd(td.table), " · đồ ", fmtVnd(td.item), td.disc > 0 ? ' · giảm hạng −' + fmtVnd(td.disc) : '')),  React.createElement("div", {
     className: "panel"
   },  React.createElement("div", {
     className: "panel-h"
@@ -7500,7 +8544,7 @@ function Ledger({
     className: "inp",
     "aria-label": "Chọn thời gian",
     value: ym,
-    onChange: e => setYm(e.target.value)
+    onChange: e => e.target.value && setYm(e.target.value)
   })),  React.createElement("div", {
     className: "panel-b"
   },  React.createElement("div", {
@@ -7561,7 +8605,7 @@ function Ledger({
     style: {
       marginTop: 4
     }
-  }, "Ngoài ra: lệ phí giải đã thu ",  React.createElement("b", null, fmtVnd(feeRev)), " (chưa tính vào bảng trên)"))),  React.createElement("div", {
+  }, "Ngoài ra: lệ phí giải đã thu trong tháng ",  React.createElement("b", null, fmtVnd(feeRev)), " (chưa tính vào bảng trên)"))),  React.createElement("div", {
     className: "panel"
   },  React.createElement("div", {
     className: "panel-h"
@@ -7584,13 +8628,16 @@ function Ledger({
       style: {
         color: 'var(--g)'
       }
-    }, fmtVnd(s.total))));
+    }, fmtVnd(s.total)), s.disc > 0 &&  React.createElement("div", {
+      className: "hint"
+    }, "giảm hạng −", fmtVnd(s.disc))));
   }))))),  React.createElement("p", {
     className: "hint cuoi"
   }, "Doanh số tự tính từ bill đã chốt ở mục ",  React.createElement("b", null, "Bàn"), " (tiền giờ + đồ đã gọi)."));
 }
 
  
+const tenCa = c => c.tuTs && c.denTs ? fmtDateVN(dayKey(c.denTs)).slice(0, 5) + ' ' + pad(new Date(c.tuTs).getHours()) + 'h–' + pad(new Date(c.denTs).getHours()) + 'h' : 'thiếu giờ';
 function ChotCa({
   sessions,
   chotca,
@@ -7604,24 +8651,44 @@ function ChotCa({
     return d;
   };
   const dtLocal = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
-  const [tu, setTu] = useState(() => dtLocal(gioTruoc(8)));
-  const [den, setDen] = useState(() => dtLocal(new Date()));
+  
+  const [tuTay, setTu] = useState(null);
+  const [denTay, setDen] = useState(null);
+  const [, tick] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => tick(x => x + 1), 10000);
+    return () => clearInterval(t);
+  }, []);
+  const caCu = (chotca || []).filter(c => !c.bo && c.tuTs && c.denTs);
+  const ganNhat = caCu.reduce((a, c) => c.denTs <= Date.now() && (!a || c.denTs > a.denTs) ? c : a, null);
+  const tuTs = tuTay != null ? new Date(tuTay).getTime() : ganNhat && Date.now() - ganNhat.denTs < 36 * 3600000 ? ganNhat.denTs + 1 : gioTruoc(8).getTime();
+  const denTs = denTay != null ? new Date(denTay).getTime() + 59999 : Date.now(); 
+  const tu = tuTay != null ? tuTay : dtLocal(new Date(tuTs)),
+    den = denTay != null ? denTay : dtLocal(new Date());
   const [dauCa, setDauCa] = useState('');
   const [ck, setCk] = useState('');
   const [chi, setChi] = useState('');
   const [dem, setDem] = useState('');
   const [ghi, setGhi] = useState('');
+  const thieuGio = !isFinite(tuTs) || !isFinite(denTs) || denTs <= tuTs;
   const r = tinhChotCa({
-    sessions,
-    tuTs: new Date(tu).getTime(),
-    denTs: new Date(den).getTime(),
+    sessions: (sessions || []).filter(x => !x.huy),
+    tuTs,
+    denTs,
     dauCa,
     chuyenKhoan: ck,
     chiTrongCa: chi,
     demDuoc: dem
   });
+  const chong = thieuGio ? [] : caCu.filter(c => c.tuTs <= denTs && c.denTs >= tuTs);
   const m = mucLech(r.lech);
+  const vuaChot = useRef(0);
   const luu = () => {
+    if (Date.now() - vuaChot.current < 1500) return; 
+    if (thieuGio) {
+      flash(!tu || !den ? 'Chọn đủ giờ bắt đầu và kết thúc ca' : 'Giờ kết thúc phải sau giờ bắt đầu', 4000);
+      return;
+    }
     if (r.lech == null) {
       flash('Đếm tiền trong két rồi nhập vào đã');
       return;
@@ -7632,10 +8699,12 @@ function ChotCa({
       flash('Lệch ' + fmtVnd(Math.abs(r.lech)) + ' — ghi lại lý do đã');
       return;
     }
+    if (chong.length && !confirm('Khoảng giờ này trùng với ca đã chốt ' + tenCa(chong[0]) + ', bill của ca đó sẽ tính hai lần. Vẫn chốt?')) return;
+    vuaChot.current = Date.now();
     setChotca(v => [{
       id: 'cc_' + uid(),
-      tuTs: new Date(tu).getTime(),
-      denTs: new Date(den).getTime(),
+      tuTs,
+      denTs,
       boi: me && me.name || '',
       luc: Date.now(),
       ghi: ghi.trim(),
@@ -7653,9 +8722,24 @@ function ChotCa({
     setChi('');
     setCk('');
     setDauCa('');
+    setTu(null);
+    setDen(null);
     flash('Đã chốt ca');
   };
-  const ds = (chotca || []).slice(0, 20);
+  
+  const boCa = c => {
+    if (confirm('Bỏ ca ' + tenCa(c) + ' đã chốt? Dòng vẫn hiện kèm tên người bỏ, không dùng để nối giờ ca sau.')) {
+      setChotca(v => v.map(x => x.id === c.id ? {
+        ...x,
+        bo: {
+          boi: me && me.name || '',
+          luc: Date.now()
+        }
+      } : x));
+      flash('Đã bỏ ca đã chốt');
+    }
+  };
+  const ds = (chotca || []).slice().sort((a, b) => (b.luc || b.denTs || 0) - (a.luc || a.denTs || 0)).slice(0, 20);
   return  React.createElement("div", null,  React.createElement("div", {
     className: "panel"
   },  React.createElement("div", {
@@ -7734,7 +8818,14 @@ function ChotCa({
     style: {
       textAlign: 'right'
     }
-  }, r.demDuoc == null ? '—' : fmtVnd(r.demDuoc)))))),  React.createElement("div", {
+  }, r.demDuoc == null ? '—' : fmtVnd(r.demDuoc)))))), chong.length > 0 &&  React.createElement("p", {
+    className: "hint",
+    role: "alert",
+    style: {
+      color: 'var(--red)',
+      margin: '8px 0'
+    }
+  }, "Trùng giờ với ca đã chốt ", chong.map(tenCa).join(', '), ": bill của ca đó đang bị tính lại."),  React.createElement("div", {
     className: 'ketqua ' + (m.k === 'khop' || m.k === 'chua' ? m.k : 'lech'),
     role: "status"
   },  React.createElement("b", null, m.t),  React.createElement("div", {
@@ -7764,7 +8855,7 @@ function ChotCa({
   },  React.createElement("i", {
     className: "ti ti-history lead"
   }),  React.createElement("b", null, "Các ca đã chốt")),  React.createElement(BangCuon, null,  React.createElement("table", {
-    className: "data so"
+    className: "data so the"
   },  React.createElement("thead", null,  React.createElement("tr", null,  React.createElement("th", null, "Ca"),  React.createElement("th", null, "Doanh số"),  React.createElement("th", null, "Đếm được"),  React.createElement("th", null, "Lệch"),  React.createElement("th", {
     className: "gc"
   }, "Người chốt"))),  React.createElement("tbody", null, ds.length === 0 &&  React.createElement("tr", null,  React.createElement("td", {
@@ -7778,16 +8869,32 @@ function ChotCa({
     const mm = mucLech(c.lech);
     return  React.createElement("tr", {
       key: c.id
-    },  React.createElement("td", null, fmtDateVN(dayKey(c.denTs)).slice(0, 5), " ", pad(new Date(c.tuTs).getHours()), "h–", pad(new Date(c.denTs).getHours()), "h"),  React.createElement("td", null, fmtVnd(c.doanhSo)),  React.createElement("td", null, fmtVnd(c.demDuoc)),  React.createElement("td", {
+    },  React.createElement("td", {
+      style: c.bo ? {
+        textDecoration: 'line-through',
+        color: 'var(--muted)'
+      } : null
+    }, tenCa(c)),  React.createElement("td", {
+      "data-nhan": "Doanh số"
+    }, fmtVnd(c.doanhSo)),  React.createElement("td", {
+      "data-nhan": "Đếm được"
+    }, fmtVnd(c.demDuoc)),  React.createElement("td", {
+      "data-nhan": "Lệch",
       style: {
         color: mm.k === 'khop' ? 'var(--grn)' : 'var(--red)',
         fontWeight: 700
       }
     }, mm.k === 'khop' ? 'khớp' : (c.lech > 0 ? '+' : '') + fmtVnd(c.lech)),  React.createElement("td", {
-      className: "gc"
+      className: "gc",
+      "data-nhan": "Người chốt"
     }, c.boi || '—', c.ghi ?  React.createElement("div", {
       className: "hint"
-    }, c.ghi) : null));
+    }, c.ghi) : null, c.bo ?  React.createElement("div", {
+      className: "hint"
+    }, "đã bỏ bởi ", c.bo.boi || '—') :  React.createElement("div", null,  React.createElement("button", {
+      className: "btn ghost sm",
+      onClick: () => boCa(c)
+    }, "Bỏ ca này"))));
   }))))),  React.createElement("p", {
     className: "hint cuoi"
   }, "Doanh số lấy từ bill đã chốt ở mục ",  React.createElement("b", null, "Bàn"), " trong đúng khoảng ca. Lệch thường đến từ bill quên chốt, khách chuyển khoản mà chưa khai, hoặc tiền lấy đi mua đồ chưa ghi."));
@@ -7804,10 +8911,15 @@ function GrowthView({
   const [tab, setTab] = useState('an'); 
   const ym = thisMonth(),
     pm = prevMonth(ym);
+  
+  const nay = new Date(),
+    cuoiPm = new Date(nay.getFullYear(), nay.getMonth(), 0).getDate();
+  const cungKy = nay.getDate() > cuoiPm ? new Date(nay.getFullYear(), nay.getMonth(), 1).getTime() - 1 : new Date(nay.getFullYear(), nay.getMonth() - 1, nay.getDate(), nay.getHours(), nay.getMinutes(), 59).getTime();
+  const dsPm = revOfMonth(sessions, pm).filter(x => x.endTs <= cungKy);
   const cur = sumRev(revOfMonth(sessions, ym)),
-    prev = sumRev(revOfMonth(sessions, pm));
+    prev = sumRev(dsPm);
   const curN = revOfMonth(sessions, ym).length,
-    prevN = revOfMonth(sessions, pm).length;
+    prevN = dsPm.length;
   const pct = (a, b) => b > 0 ? Math.round((a - b) / b * 100) : a > 0 ? 100 : 0;
   const Delta = ({
     now,
@@ -7836,7 +8948,7 @@ function GrowthView({
     o.n++;
     o.spend += x.total || 0;
     const m = monthOf(dayKey(x.endTs));
-    if (m === ym) o.cur++;else if (m === pm) o.prev++;
+    if (m === ym) o.cur++;else if (m === pm && x.endTs <= cungKy) o.prev++;
   });
   const withInfo = customers.map(c => ({
     c,
@@ -7943,7 +9055,12 @@ function GrowthView({
   }, "TB / lượt"),  React.createElement("td", null, fmtVnd(prevN ? prev.total / prevN : 0)),  React.createElement("td", null,  React.createElement("b", null, fmtVnd(curN ? cur.total / curN : 0))),  React.createElement("td", null,  React.createElement(Delta, {
     now: curN ? cur.total / curN : 0,
     before: prevN ? prev.total / prevN : 0
-  })))))), curN === 0 && prevN === 0 &&  React.createElement("p", {
+  })))))),  React.createElement("p", {
+    className: "hint",
+    style: {
+      padding: '10px 16px 12px'
+    }
+  }, "Tính từ ngày 1 tới giờ này của mỗi tháng."), curN === 0 && prevN === 0 &&  React.createElement("p", {
     className: "hint",
     style: {
       padding: '10px 16px'
@@ -7983,7 +9100,7 @@ function GrowthView({
       color: 'var(--amber)',
       fontSize: 14
     }
-  })),  React.createElement("small", null, c.phone || '—', " · tháng trước ", i.prev, " lượt → tháng này ", i.cur, " lượt")),  React.createElement("span", {
+  })),  React.createElement("small", null, c.phone || '—', " · cùng kỳ tháng trước ", i.prev, " lượt → tháng này ", i.cur, " lượt")),  React.createElement("span", {
     className: "chip r"
   }, "−", i.prev - i.cur))))),  React.createElement("div", {
     className: "panel"
@@ -8299,17 +9416,14 @@ function MaintView({
         gap: 7,
         marginLeft: 47
       }
-    },  React.createElement("input", {
-      className: "inp so",
-      type: "number",
-      min: "1",
+    },  React.createElement(OTien, {
       style: {
         width: 70
       },
       "aria-label": "Số ngày mỗi lần",
       value: m.everyDays,
-      onChange: e => patch(m.id, {
-        everyDays: Number(e.target.value) || 1
+      onSave: n => patch(m.id, {
+        everyDays: Math.max(1, Math.round(n))
       })
     }),  React.createElement("span", {
       className: "hint"
@@ -8399,6 +9513,7 @@ function MaintView({
 function BanMgr({
   tables,
   setTables,
+  sessions,
   endTasks,
   setEndTasks,
   flash
@@ -8413,12 +9528,17 @@ function BanMgr({
       id: 't' + uid(),
       no: nextNo,
       type: nf.type.trim() || 'Tiêu chuẩn',
-      price: Number(nf.price) || 0
+      price: Math.max(0, soTien(nf.price))
     }]);
     flash('Đã thêm bàn ' + nextNo);
   };
   const del = id => {
-    if (confirm('Xoá bàn này?')) setTables(v => v.filter(t => t.id !== id));
+    const b = tables.find(t => t.id === id);
+    if ((sessions || []).some(x => !x.endTs && String(x.tableNo) === String(b.no))) {
+      flash('Bàn ' + b.no + ' đang có khách. Chốt bill bàn ' + b.no + ' trước rồi mới xoá.', 5000);
+      return;
+    }
+    if (confirm('Xoá bàn ' + b.no + ' khỏi sơ đồ?')) setTables(v => v.filter(t => t.id !== id));
   };
   const patch = (id, obj) => setTables(v => v.map(t => t.id === id ? {
     ...t,
@@ -8450,24 +9570,23 @@ function BanMgr({
     style: {
       fontWeight: 700
     }
-  }, t.no),  React.createElement("td", null,  React.createElement("input", {
-    className: "inp",
+  }, t.no),  React.createElement("td", null,  React.createElement(OChu, {
     style: {
       width: 128
     },
+    "aria-label": 'Loại bàn ' + t.no,
     value: t.type || '',
-    onChange: e => patch(t.id, {
-      type: e.target.value
+    onSave: x => patch(t.id, {
+      type: x
     })
-  })),  React.createElement("td", null,  React.createElement("input", {
-    className: "inp so",
-    type: "number",
+  })),  React.createElement("td", null,  React.createElement(OTien, {
     style: {
       width: 100
     },
+    "aria-label": 'Giá giờ bàn ' + t.no,
     value: t.price || 0,
-    onChange: e => patch(t.id, {
-      price: Number(e.target.value) || 0
+    onSave: n => patch(t.id, {
+      price: n
     })
   })),  React.createElement("td", null,  React.createElement("button", {
     className: "nutnho",
@@ -8510,7 +9629,8 @@ function BanMgr({
     }
   },  React.createElement("input", {
     className: "inp",
-    type: "number",
+    type: "text",
+    inputMode: "numeric",
     style: {
       width: 100
     },
@@ -8820,6 +9940,10 @@ function PromoForm({
 
  
 
+
+
+const phiThu = (r, t) => !r.paid ? 0 : r.paidAmt != null ? Number(r.paidAmt) || 0 : t ? Number(t.entryFee) || 0 : 0;
+const thangThu = (r, t) => r.paidTs ? monthOf(dayKey(r.paidTs)) : t && t.date ? String(t.date).slice(0, 7) : r.ts ? monthOf(dayKey(r.ts)) : '';
 function tourStandings(tourId, signups, results) {
   const rows = {};
   signups.filter(s => s.tourId === tourId).forEach(s => {
@@ -8833,9 +9957,15 @@ function tourStandings(tourId, signups, results) {
     };
   });
   results.filter(r => r.tourId === tourId).forEach(r => {
-    const A = rows[r.aId],
-      B = rows[r.bId];
-    if (!A || !B) return;
+    
+    const trong = () => ({
+        w: 0,
+        l: 0,
+        rf: 0,
+        ra: 0
+      }),
+      A = rows[r.aId] || trong(),
+      B = rows[r.bId] || trong();
     A.rf += r.scoreA;
     A.ra += r.scoreB;
     B.rf += r.scoreB;
@@ -8884,6 +10014,7 @@ function OrganizerView({
     tours: tours,
     setTours: setTours,
     signups: signups,
+    setSignups: setSignups,
     flash: flash,
     onOpen: setOpenId
   });
@@ -8907,8 +10038,32 @@ function TourDetail({
     ...x,
     ...obj
   } : x));
-  const delReg = id => {
-    if (confirm('Xoá đăng ký này?')) setSignups(v => v.filter(x => x.id !== id));
+  const thuPhi = r => patchReg(r.id, r.paid ? {
+    paid: false,
+    paidTs: null,
+    paidAmt: null
+  } : {
+    paid: true,
+    paidTs: Date.now(),
+    paidAmt: Number(t.entryFee) || 0
+  });
+  const daThu = regs.reduce((a, r) => a + phiThu(r, t), 0);
+  
+  const delReg = r => {
+    if (r.bo) {
+      if (confirm('Cho ' + r.custName + ' thi đấu lại?')) patchReg(r.id, {
+        bo: false
+      });
+      return;
+    }
+    if (results.some(x => x.tourId === t.id && (x.aId === r.custId || x.bId === r.custId))) {
+      if (confirm(r.custName + ' đã có trận trong giải nên không xoá, chỉ ghi là bỏ cuộc. Các trận đã đánh vẫn giữ. Đồng ý?')) patchReg(r.id, {
+        bo: true
+      });
+      return;
+    }
+    const tien = phiThu(r, t);
+    if (confirm('Xoá đăng ký của ' + r.custName + '?' + (tien > 0 ? ' Đã thu ' + fmtVnd(tien) + ' lệ phí, xoá là khoản này mất khỏi Sổ sách.' : ''))) setSignups(v => v.filter(x => x.id !== r.id));
   };
   const c = tourCalc(t);
   return  React.createElement("div", null,  React.createElement("button", {
@@ -8998,7 +10153,9 @@ function TourDetail({
     style: {
       fontWeight: 600
     }
-  }, r.custName),  React.createElement("div", {
+  }, r.custName, r.bo &&  React.createElement(React.Fragment, null, " ",  React.createElement("span", {
+    className: "chip r"
+  }, "Bỏ cuộc"))),  React.createElement("div", {
     className: "hint"
   }, r.phone || '—', " · đăng ký ", new Date(r.ts).toLocaleString('vi', {
     day: '2-digit',
@@ -9009,9 +10166,7 @@ function TourDetail({
     className: "ngat"
   }),  React.createElement("button", {
     className: 'btn sm chon nhat duoi day ' + (r.paid ? 'dang' : ''),
-    onClick: () => patchReg(r.id, {
-      paid: !r.paid
-    }),
+    onClick: () => thuPhi(r),
     title: "Đã thu lệ phí"
   },  React.createElement("i", {
     className: "ti ti-cash"
@@ -9026,7 +10181,7 @@ function TourDetail({
   }), r.checkedIn ? 'Có mặt' : 'Điểm danh'),  React.createElement("button", {
     className: "nutnho",
     "aria-label": "Xoá",
-    onClick: () => delReg(r.id)
+    onClick: () => delReg(r)
   },  React.createElement("i", {
     className: "ti ti-trash"
   })))), regs.length > 0 &&  React.createElement("div", {
@@ -9034,7 +10189,7 @@ function TourDetail({
     style: {
       marginTop: 10
     }
-  }, "Đã thu lệ phí: ",  React.createElement("b", null, regs.filter(r => r.paid).length, "/", regs.length), " = ", fmtVnd(regs.filter(r => r.paid).length * (Number(t.entryFee) || 0)), " · Có mặt: ",  React.createElement("b", null, regs.filter(r => r.checkedIn).length)))), tab === 'result' &&  React.createElement(TourResults, {
+  }, "Đã thu lệ phí: ",  React.createElement("b", null, regs.filter(r => r.paid).length, "/", regs.length), " = ", fmtVnd(daThu), " · Có mặt: ",  React.createElement("b", null, regs.filter(r => r.checkedIn).length)))), tab === 'result' &&  React.createElement(TourResults, {
     t: t,
     regs: regs,
     results: results,
@@ -9130,7 +10285,7 @@ function TourDetail({
       flex: 1
     },
     className: "hint"
-  }, "Lệ phí ĐÃ THU thực tế (", regs.filter(r => r.paid).length, " người)"),  React.createElement("b", null, fmtVnd(regs.filter(r => r.paid).length * (Number(t.entryFee) || 0)))),  React.createElement("button", {
+  }, "Lệ phí ĐÃ THU thực tế (", regs.filter(r => r.paid).length, " người)"),  React.createElement("b", null, fmtVnd(daThu))),  React.createElement("button", {
     className: "btn ghost block",
     style: {
       marginTop: 10
@@ -9171,7 +10326,13 @@ function TourResults({
       flash('Hai người chơi phải khác nhau');
       return;
     }
-    if (Number(sa) === Number(sb)) {
+    const cham = Number(t.raceTo) || 0,
+      so = [Number(sa), Number(sb)];
+    if (so.some(x => !Number.isInteger(x) || x < 0 || cham > 0 && x > cham)) {
+      flash('Tỉ số phải từ 0 tới ' + (cham || 'số ván chạm') + ' (giải chạm ' + (t.raceTo || '?') + ')', 3500);
+      return;
+    }
+    if (so[0] === so[1]) {
       flash('Tỉ số không được hoà');
       return;
     }
@@ -9226,7 +10387,7 @@ function TourResults({
     onChange: e => setA(e.target.value)
   },  React.createElement("option", {
     value: ""
-  }, "— Người chơi A —"), regs.map(r =>  React.createElement("option", {
+  }, "— Người chơi A —"), regs.filter(r => !r.bo).map(r =>  React.createElement("option", {
     key: r.id,
     value: r.custId
   }, r.custName))),  React.createElement("input", {
@@ -9263,7 +10424,7 @@ function TourResults({
     onChange: e => setB(e.target.value)
   },  React.createElement("option", {
     value: ""
-  }, "— Người chơi B —"), regs.map(r =>  React.createElement("option", {
+  }, "— Người chơi B —"), regs.filter(r => !r.bo).map(r =>  React.createElement("option", {
     key: r.id,
     value: r.custId
   }, r.custName)))),  React.createElement("button", {
@@ -9433,6 +10594,7 @@ function TourMgr({
   tours,
   setTours,
   signups,
+  setSignups,
   flash,
   onOpen
 }) {
@@ -9447,7 +10609,19 @@ function TourMgr({
     flash('Đã lưu giải đấu');
   };
   const del = id => {
-    if (confirm('Xoá giải này?')) setTours(v => v.filter(x => x.id !== id));
+    const t = tours.find(x => x.id === id),
+      dk = (signups || []).filter(r => r.tourId === id),
+      thu = dk.filter(r => r.paid),
+      tien = thu.reduce((a, r) => a + phiThu(r, t), 0);
+    if (!confirm('Xoá giải "' + (t && t.name || '') + '"?' + (dk.length ? ' ' + dk.length + ' người đã đăng ký.' : '') + (tien > 0 ? ' Đã thu ' + fmtVnd(tien) + ' lệ phí, khoản này vẫn giữ trong Sổ sách.' : ''))) return;
+    
+    const co = thu.filter(r => r.paidAmt == null || !r.paidTs).map(r => r.id);
+    if (co.length) setSignups(v => v.map(r => co.includes(r.id) ? {
+      ...r,
+      paidAmt: phiThu(r, t),
+      paidTs: r.paidTs || (t && t.date ? new Date(t.date + 'T12:00').getTime() : r.ts) || Date.now()
+    } : r));
+    setTours(v => v.filter(x => x.id !== id));
   };
   const sorted = [...tours].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   return  React.createElement("div", null,  React.createElement("button", {
@@ -9601,7 +10775,13 @@ function TourForm({
     style: {
       position: 'relative'
     }
-  },  React.createElement("input", {
+  }, suffix === '₫' ?  React.createElement(OTien, {
+    value: t[k],
+    onSave: n => set(k, n),
+    style: {
+      paddingRight: 42
+    }
+  }) :  React.createElement("input", {
     className: "inp",
     type: "number",
     min: "0",
@@ -9912,7 +11092,7 @@ function StaffMgr({
       id: 'u_' + uid(),
       name: nf.name.trim(),
       role: nf.role,
-      rate: Number(nf.rate) || 0
+      rate: Math.max(0, soTien(nf.rate))
     }]);
     setNf({
       name: '',
@@ -9926,16 +11106,24 @@ function StaffMgr({
       flash('Phải còn ít nhất 1 người');
       return;
     }
-    if (confirm('Xoá nhân viên này?')) setStaff(v => v.filter(u => u.id !== id));
+    const u = staff.find(x => x.id === id);
+    if (confirm('Cho ' + u.name + ' nghỉ việc? Tên ẩn khỏi màn chọn tên và phân ca. Bảng lương các tháng đã làm vẫn còn.')) {
+      setStaff(v => v.map(x => x.id === id ? {
+        ...x,
+        nghi: true,
+        nghiTu: today()
+      } : x));
+      flash('Đã cho ' + u.name + ' nghỉ việc');
+    }
   };
   const setRole = (id, role) => setStaff(v => v.map(u => u.id === id ? {
     ...u,
     role
   } : u));
-  const setRate = (id, rate) => setStaff(v => v.map(u => u.id === id ? {
-    ...u,
-    rate: Number(rate) || 0
-  } : u));
+  const setRate = (id, rate) => {
+    setStaff(v => v.map(u => u.id === id ? doiGia(u, rate) : u));
+    flash('Đã đổi đơn giá, tính từ ngày công hôm nay', 3500);
+  };
   return  React.createElement("div", {
     className: "panel"
   },  React.createElement("div", {
@@ -9979,16 +11167,13 @@ function StaffMgr({
       alignItems: 'center',
       gap: 6
     }
-  },  React.createElement("input", {
-    className: "inp so",
-    type: "number",
-    min: "0",
+  },  React.createElement(OTien, {
     style: {
       width: 92
     },
     "aria-label": "Lương mỗi giờ",
     value: u.rate || 0,
-    onChange: e => setRate(u.id, e.target.value)
+    onSave: n => setRate(u.id, n)
   }),  React.createElement("span", {
     className: "hint"
   }, "₫/h")),  React.createElement("button", {
@@ -9997,7 +11182,9 @@ function StaffMgr({
     onClick: () => del(u.id)
   },  React.createElement("i", {
     className: "ti ti-trash"
-  })))),  React.createElement("div", {
+  })))),  React.createElement("p", {
+    className: "hint"
+  }, "Đổi đơn giá thì tính từ hôm nay, ngày công trước đó giữ giá cũ."),  React.createElement("div", {
     className: "sep"
   }),  React.createElement("div", {
     style: {
@@ -10043,7 +11230,8 @@ function StaffMgr({
     }
   },  React.createElement("input", {
     className: "inp",
-    type: "number",
+    type: "text",
+    inputMode: "numeric",
     style: {
       width: 92
     },
@@ -10069,13 +11257,22 @@ function MenuMgr({
   const [txt, setTxt] = useState({});
   const [pr, setPr] = useState({});
   const addItem = gi => {
-    const val = (txt[gi] || '').trim();
+    const val = (txt[gi] || '').trim().normalize('NFC');
     if (!val) return;
+    const co = timMon(menu, val);
+    if (co) {
+      flash('Món "' + co.name + '" có sẵn rồi, giá ' + fmtVnd(co.price), 3500);
+      return;
+    }
+    if (!String(pr[gi] || '').trim()) {
+      flash('Nhập giá cho món "' + val + '" đã');
+      return;
+    }
     setMenu(v => v.map((g, i) => i === gi ? {
       ...g,
       items: [...g.items, {
         name: val,
-        price: Number(pr[gi]) || 0
+        price: Math.max(0, soTien(pr[gi]))
       }]
     } : g));
     setTxt(t => ({
@@ -10086,16 +11283,21 @@ function MenuMgr({
       ...p,
       [gi]: ''
     }));
+    flash('Đã thêm "' + val + '" vào thực đơn');
   };
-  const delItem = (gi, name) => setMenu(v => v.map((g, i) => i === gi ? {
+  
+  const delItem = (gi, k) => {
+    const it = menu[gi].items[k];
+    if (confirm('Xoá "' + it.name + '" khỏi thực đơn? Mọi máy trong quán đều mất món này.')) setMenu(v => v.map((g, i) => i === gi ? {
+      ...g,
+      items: g.items.filter((x, j) => !(j === k && x.name === it.name))
+    } : g));
+  };
+  const setPrice = (gi, k, ten, price) => setMenu(v => v.map((g, i) => i === gi ? {
     ...g,
-    items: g.items.filter(x => x.name !== name)
-  } : g));
-  const setPrice = (gi, name, price) => setMenu(v => v.map((g, i) => i === gi ? {
-    ...g,
-    items: g.items.map(x => x.name === name ? {
+    items: g.items.map((x, j) => j === k && x.name === ten ? {
       ...x,
-      price: Number(price) || 0
+      price
     } : x)
   } : g));
   return  React.createElement("div", null,  React.createElement("p", {
@@ -10114,9 +11316,9 @@ function MenuMgr({
     className: "chip"
   }, g.items.length, " món")),  React.createElement("div", {
     className: "panel-b"
-  }, g.items.map(it =>  React.createElement("div", {
+  }, g.items.map((it, k) =>  React.createElement("div", {
     className: "row",
-    key: it.name
+    key: it.name + '|' + k
   },  React.createElement("div", {
     style: {
       flex: 1,
@@ -10129,20 +11331,19 @@ function MenuMgr({
       alignItems: 'center',
       gap: 4
     }
-  },  React.createElement("input", {
-    className: "inp so",
-    type: "number",
+  },  React.createElement(OTien, {
     style: {
       width: 96
     },
+    "aria-label": 'Giá ' + it.name,
     value: it.price || 0,
-    onChange: e => setPrice(gi, it.name, e.target.value)
+    onSave: n => setPrice(gi, k, it.name, n)
   }),  React.createElement("span", {
     className: "hint"
   }, "₫")),  React.createElement("button", {
     className: "nutnho",
     "aria-label": "Xoá",
-    onClick: () => delItem(gi, it.name)
+    onClick: () => delItem(gi, k)
   },  React.createElement("i", {
     className: "ti ti-trash"
   })))),  React.createElement("div", {
@@ -10162,7 +11363,8 @@ function MenuMgr({
     placeholder: 'Thêm món vào ' + g.grp
   }),  React.createElement("input", {
     className: "inp",
-    type: "number",
+    type: "text",
+    inputMode: "numeric",
     style: {
       width: 90
     },
@@ -10364,6 +11566,10 @@ function BroadcastMgr({
       flash('Nhập tiêu đề tin');
       return;
     }
+    if (cloud !== 'synced') {
+      flash('Máy này chưa nối được với quán nên khách không nhận được tin. Nối xong rồi đăng lại nhé.', 5000);
+      return;
+    }
     setBroadcasts(v => [{
       id: uid(),
       kind,
@@ -10373,7 +11579,7 @@ function BroadcastMgr({
     }, ...v]);
     setTitle('');
     setBody('');
-    flash('Đã gửi tin tới ' + customers.length + ' khách 📣');
+    flash('Đã đăng tin, khách thấy khi mở app', 3500);
   };
   const del = id => {
     if (confirm('Xoá tin này?')) setBroadcasts(v => v.filter(b => b.id !== id));
@@ -10454,12 +11660,12 @@ function BroadcastMgr({
     onClick: send
   },  React.createElement("i", {
     className: "ti ti-send"
-  }), "Gửi tới ", customers.length, " khách"),  React.createElement("p", {
+  }), "Đăng tin lên app khách"),  React.createElement("p", {
     className: "hint",
     style: {
       marginTop: 8
     }
-  }, "Tin hiện trong app khách (mục Thông báo). ", cloud !== 'synced' && 'Cần nối cloud để khách ở máy khác nhận được.'))),  React.createElement("div", {
+  }, "Tin hiện trong app khách (mục Thông báo), khách thấy khi mở app, điện thoại không reo. ", cloud !== 'synced' && 'Cần nối cloud để khách ở máy khác nhận được.'))),  React.createElement("div", {
     className: "panel"
   },  React.createElement("div", {
     className: "panel-h"
@@ -10521,7 +11727,7 @@ function PenaltyPayroll({
   setPenaltyRules,
   violations,
   attend,
-  staff,
+  staffAll,
   flash
 }) {
   const [sub, setSub] = useState('pay'); 
@@ -10538,7 +11744,7 @@ function PenaltyPayroll({
     setPenaltyRules(v => [...v, {
       id: uid(),
       name: nf.name.trim(),
-      amount: Number(nf.amount) || 0
+      amount: Math.max(0, soTien(nf.amount))
     }]);
     setNf({
       name: '',
@@ -10550,16 +11756,21 @@ function PenaltyPayroll({
   };
   const setRuleAmt = (id, amount) => setPenaltyRules(v => v.map(r => r.id === id ? {
     ...r,
-    amount: Number(amount) || 0
+    amount
   } : r));
   const monthMin = sid => {
     let m = 0;
     Object.keys(attend).forEach(d => {
-      if (monthOf(d) === ym) m += phutCa((attend[d] || {})[sid]);
+      if (monthOf(d) === ym) m += phutNgay((attend[d] || {})[sid]);
     });
     return m;
   };
-  const monthFines = sid => violations.filter(v => v.staffId === sid && monthOf(v.date) === ym).reduce((a, v) => a + (v.amount || 0), 0);
+  const congNgay = sid => Object.keys(attend).filter(d => monthOf(d) === ym && (attend[d] || {})[sid]).map(d => ({
+    d,
+    a: attend[d][sid],
+    p: phutNgay(attend[d][sid])
+  }));
+  const monthFines = sid => violations.filter(v => v.staffId === sid && !v.go && monthOf(v.date) === ym).reduce((a, v) => a + (v.amount || 0), 0);
   return  React.createElement("div", null,  React.createElement(Seg, {
     cur: sub,
     onPick: setSub,
@@ -10583,14 +11794,15 @@ function PenaltyPayroll({
     className: "inp",
     "aria-label": "Chọn thời gian",
     value: ym,
-    onChange: e => setYm(e.target.value)
+    onChange: e => e.target.value && setYm(e.target.value)
   })),  React.createElement(BangCuon, null,  React.createElement("table", {
-    className: "data so"
-  },  React.createElement("thead", null,  React.createElement("tr", null,  React.createElement("th", null, "Nhân viên"),  React.createElement("th", null, "Giờ công"),  React.createElement("th", null, "Đơn giá"),  React.createElement("th", null, "Lương"),  React.createElement("th", null, "Phạt"),  React.createElement("th", null, "Thực lĩnh"))),  React.createElement("tbody", null, staff.map(u => {
-    const min = monthMin(u.id);
-    const hrs = min / 60;
-    const rate = u.rate || 0;
-    const pay = hrs * rate;
+    className: "data so the"
+  },  React.createElement("thead", null,  React.createElement("tr", null,  React.createElement("th", null, "Nhân viên"),  React.createElement("th", null, "Giờ công"),  React.createElement("th", null, "Đơn giá"),  React.createElement("th", null, "Lương"),  React.createElement("th", null, "Phạt"),  React.createElement("th", null, "Thực lĩnh"))),  React.createElement("tbody", null, staffAll.filter(u => !u.nghi || monthMin(u.id) > 0 || monthFines(u.id) > 0).map(u => {
+    const min = monthMin(u.id),
+      cong = congNgay(u.id);
+    const pay = cong.reduce((t, x) => t + x.p / 60 * giaNgay(u, x.d), 0);
+    const gia = [...new Set(cong.filter(x => x.p > 0).map(x => giaNgay(u, x.d)))],
+      thieu = cong.filter(x => thieuGioRa(x.a)).length;
     const fine = monthFines(u.id);
     const net = pay - fine;
     return  React.createElement("tr", {
@@ -10599,11 +11811,24 @@ function PenaltyPayroll({
       style: {
         fontWeight: 600
       }
-    }, u.name.split(' ').slice(-1)[0]),  React.createElement("td", null, minToHM(min)),  React.createElement("td", null, fmtVnd(rate)),  React.createElement("td", null, fmtVnd(pay)),  React.createElement("td", {
+    }, u.name.split(' ').slice(-1)[0], u.nghi &&  React.createElement("div", {
+      className: "hint"
+    }, "đã nghỉ việc"), thieu > 0 &&  React.createElement("div", null,  React.createElement("span", {
+      className: "chip r"
+    }, "thiếu giờ ra, ", thieu, " ngày"))),  React.createElement("td", {
+      "data-nhan": "Giờ công"
+    }, minToHM(min)),  React.createElement("td", {
+      "data-nhan": "Đơn giá"
+    }, gia.length ? gia.map(fmtVnd).join(' → ') : fmtVnd(u.rate)),  React.createElement("td", {
+      "data-nhan": "Lương"
+    }, fmtVnd(pay)),  React.createElement("td", {
+      "data-nhan": "Phạt",
       style: {
         color: fine ? 'var(--red)' : 'var(--muted)'
       }
-    }, fine ? '−' + fmtVnd(fine) : '—'),  React.createElement("td", null,  React.createElement("b", {
+    }, fine ? '−' + fmtVnd(fine) : '—'),  React.createElement("td", {
+      "data-nhan": "Thực lĩnh"
+    },  React.createElement("b", {
       style: {
         color: 'var(--g)'
       }
@@ -10613,7 +11838,7 @@ function PenaltyPayroll({
     style: {
       padding: '10px 16px'
     }
-  }, "Lương = giờ công (từ chấm công) × đơn giá/giờ − tổng phạt trong tháng. Sửa đơn giá ở mục Nhân viên.")), sub === 'rules' &&  React.createElement("div", {
+  }, "Lương = giờ công (từ chấm công) × đơn giá/giờ của ngày đó − tổng phạt trong tháng. Sửa đơn giá ở mục Nhân viên. Ngày thiếu giờ ra tính 0 giờ công.")), sub === 'rules' &&  React.createElement("div", {
     className: "panel"
   },  React.createElement("div", {
     className: "panel-h"
@@ -10636,14 +11861,13 @@ function PenaltyPayroll({
       alignItems: 'center',
       gap: 4
     }
-  },  React.createElement("input", {
-    className: "inp so",
-    type: "number",
+  },  React.createElement(OTien, {
     style: {
       width: 110
     },
+    "aria-label": 'Mức phạt ' + r.name,
     value: r.amount,
-    onChange: e => setRuleAmt(r.id, e.target.value)
+    onSave: n => setRuleAmt(r.id, n)
   }),  React.createElement("span", {
     className: "hint"
   }, "₫")),  React.createElement("button", {
@@ -10684,7 +11908,8 @@ function PenaltyPayroll({
     }
   },  React.createElement("input", {
     className: "inp",
-    type: "number",
+    type: "text",
+    inputMode: "numeric",
     style: {
       width: 110
     },
@@ -10732,7 +11957,7 @@ function CounterView({
     if (confirm('Huỷ order này?')) setOrders(v => v.filter(o => o.id !== id));
   };
   const pending = orders.filter(o => o.status === 'pending');
-  const done = orders.filter(o => o.status === 'done').slice(0, 10);
+  const done = xepXong(orders).slice(0, 10);
   return  React.createElement("div", null,  React.createElement(Seg, {
     cur: tab,
     onPick: setTab,
@@ -10957,8 +12182,8 @@ function InventoryView({
       id: uid(),
       name: nf.name.trim(),
       unit: nf.unit.trim() || 'cái',
-      qty: Number(nf.qty) || 0,
-      min: Number(nf.min) || 0
+      qty: soLuong(nf.qty),
+      min: soLuong(nf.min)
     }]);
     setNf({
       name: '',
@@ -10973,7 +12198,7 @@ function InventoryView({
   };
   const setQty = (id, qty) => setInventory(v => v.map(i => i.id === id ? {
     ...i,
-    qty: Math.max(0, Number(qty) || 0)
+    qty
   } : i));
   const step = (id, d) => setInventory(v => v.map(i => i.id === id ? {
     ...i,
@@ -11095,12 +12320,12 @@ function InventoryView({
     },  React.createElement("button", {
       "aria-label": "Bớt",
       onClick: () => step(i.id, -1)
-    }, "−"),  React.createElement("input", {
+    }, "−"),  React.createElement(OTien, {
       className: "inp",
-      type: "number",
+      doc: soLuong,
       "aria-label": "Số lượng",
       value: i.qty,
-      onChange: e => setQty(i.id, e.target.value)
+      onSave: n => setQty(i.id, n)
     }),  React.createElement("button", {
       onClick: () => step(i.id, 1)
     }, "+")),  React.createElement("button", {
@@ -11168,7 +12393,8 @@ function InventoryView({
     }
   },  React.createElement("span", null, "Tồn"),  React.createElement("input", {
     className: "inp",
-    type: "number",
+    type: "text",
+    inputMode: "decimal",
     value: nf.qty,
     onChange: e => setNf({
       ...nf,
@@ -11182,7 +12408,8 @@ function InventoryView({
     }
   },  React.createElement("span", null, "Tối thiểu"),  React.createElement("input", {
     className: "inp",
-    type: "number",
+    type: "text",
+    inputMode: "decimal",
     value: nf.min,
     onChange: e => setNf({
       ...nf,
@@ -11241,7 +12468,7 @@ function LockerBoard({
   const [edit, setEdit] = useState(null); 
   const list = [...lockers].sort((a, b) => (Number(a.no) || 0) - (Number(b.no) || 0));
   const busy = list.filter(lockerBusy);
-  const late = busy.filter(l => l.dueDate && daysLeft(l.dueDate) < 0);
+  const late = busy.filter(l => l.dueDate && (!laNgay(l.dueDate) || daysLeft(l.dueDate) < 0));
   const soon = busy.filter(l => l.dueDate && daysLeft(l.dueDate) >= 0 && daysLeft(l.dueDate) <= 7);
   const addLocker = () => {
     const no = list.reduce((a, l) => Math.max(a, Number(l.no) || 0), 0) + 1;
@@ -11390,10 +12617,12 @@ function LockerModal({
     cue: cur.cue || '',
     size: cur.size || 'Thường',
     fee: cur.fee || 0,
-    startDate: cur.startDate || today(),
-    dueDate: cur.dueDate || addDays(today(), 30),
+    startDate: laNgay(cur.startDate) ? cur.startDate : today(),
+    dueDate: laNgay(cur.dueDate) ? cur.dueDate : addDays(today(), 30),
     note: cur.note || ''
   }));
+  const co = lockerBusy(cur);
+  const [sua, setSua] = useState(false); 
   const patch = obj => setLockers(v => v.map(x => x.id === cur.id ? {
     ...x,
     ...obj
@@ -11408,6 +12637,14 @@ function LockerModal({
       flash(c.name + ' đang thuê ô tủ khác rồi');
       return;
     }
+    if (!laNgay(f.startDate) || !laNgay(f.dueDate)) {
+      flash('Chọn đủ ngày bắt đầu và ngày hết hạn');
+      return;
+    }
+    if (f.dueDate < f.startDate) {
+      flash('Ngày hết hạn đang trước ngày bắt đầu');
+      return;
+    }
     patch({
       custId: c.id,
       custName: c.name,
@@ -11419,12 +12656,13 @@ function LockerModal({
       dueDate: f.dueDate,
       note: f.note.trim()
     });
-    flash('Tủ ' + cur.no + ' → ' + c.name + ' ✓');
+    flash(co ? 'Đã lưu tủ ' + cur.no : 'Tủ ' + cur.no + ' → ' + c.name + ' ✓');
     onClose();
   };
   const renew = () => {
-    const base = cur.dueDate && daysLeft(cur.dueDate) > 0 ? cur.dueDate : today();
+    const base = laNgay(cur.dueDate) && daysLeft(cur.dueDate) > 0 ? cur.dueDate : today();
     const d = addDays(base, 30);
+    if (!confirm('Gia hạn tủ ' + cur.no + ' tới ' + fmtDateVN(d) + '?')) return;
     patch({
       dueDate: d
     });
@@ -11461,7 +12699,7 @@ function LockerModal({
   return  React.createElement(Modal, {
     title: 'Tủ số ' + cur.no,
     onClose: onClose,
-    foot: lockerBusy(cur) ?  React.createElement("div", {
+    foot: co && !sua ?  React.createElement("div", {
       className: "rowbtns"
     },  React.createElement("button", {
       className: "btn ghost",
@@ -11484,8 +12722,8 @@ function LockerModal({
       onClick: save
     },  React.createElement("i", {
       className: "ti ti-check"
-    }), "Cho thuê ô tủ này")
-  }, lockerBusy(cur) &&  React.createElement("div", {
+    }), co ? 'Lưu thay đổi' : 'Cho thuê ô tủ này')
+  }, co && !sua &&  React.createElement("div", {
     className: "card",
     style: {
       background: 'var(--bg)',
@@ -11525,7 +12763,15 @@ function LockerModal({
     style: {
       marginTop: 3
     }
-  }, "Phí thuê: ", fmtVnd(cur.fee), "/tháng")), !lockerBusy(cur) &&  React.createElement("div", null,  React.createElement("label", {
+  }, "Phí thuê: ", fmtVnd(cur.fee), "/tháng"),  React.createElement("button", {
+    className: "btn ghost sm",
+    style: {
+      marginTop: 9
+    },
+    onClick: () => setSua(true)
+  },  React.createElement("i", {
+    className: "ti ti-pencil"
+  }), "Sửa")), (!co || sua) &&  React.createElement("div", null,  React.createElement("label", {
     className: "fld"
   },  React.createElement("span", null, "Khách thuê"),  React.createElement("select", {
     className: "inp",
@@ -11568,7 +12814,7 @@ function LockerModal({
     onChange: e => setF({
       ...f,
       startDate: e.target.value,
-      dueDate: addDays(e.target.value, 30)
+      dueDate: !co && e.target.value ? addDays(e.target.value, 30) : f.dueDate
     })
   })),  React.createElement("label", {
     className: "fld",
@@ -11608,16 +12854,12 @@ function LockerModal({
       flex: 1,
       minWidth: 120
     }
-  },  React.createElement("span", null, "Phí thuê (đ/tháng)"),  React.createElement("input", {
-    className: "inp",
-    type: "number",
-    min: "0",
-    step: "10000",
+  },  React.createElement("span", null, "Phí thuê (đ/tháng)"),  React.createElement(OTien, {
     value: f.fee,
-    onChange: e => setF({
-      ...f,
-      fee: e.target.value
-    })
+    onSave: n => setF(x => ({
+      ...x,
+      fee: n
+    }))
   }))),  React.createElement("label", {
     className: "fld"
   },  React.createElement("span", null, "Ghi chú"),  React.createElement("input", {
@@ -11937,7 +13179,7 @@ function CustomerApp({
     }
   };
   const [readBc, setReadBc] = usePersist('ps.readBc', []);
-  const myOrders = orders.filter(o => o.by === 'c:' + cust.id).slice(0, 20);
+  const myOrders = orders.filter(o => o.by === 'c:' + cust.id).sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 20);
   const unread = (broadcasts || []).filter(b => !readBc.includes(b.id)).length;
   useEffect(() => {
     if (view === 'noti' && unread > 0) setReadBc((broadcasts || []).map(b => b.id));
@@ -12070,7 +13312,8 @@ function CustomerApp({
     cust: cust,
     promos: promos,
     tiers: tiers,
-    locker: lockerOfCust(lockers, cust.id)
+    locker: lockerOfCust(lockers, cust.id),
+    rieng: rieng
   }), view === 'noti' &&  React.createElement(CustNoti, {
     broadcasts: broadcasts
   }), view === 'fb' &&  React.createElement(CustFeedback, {
@@ -12535,8 +13778,29 @@ function CustOrder({
   };
   const [selId, setSel] = useState(() => findQr(tables));
   const sel = tables.some(t => t.id === selId) ? selId : null; 
-  const [cart, setCart] = useState({});
-  const [note, setNote] = useState('');
+  const [gio0] = useState(() => {
+    try {
+      const g = JSON.parse(sessionStorage.getItem('ps_gio_k') || 'null');
+      return g && g.me === cust.id ? g : {};
+    } catch (e) {
+      return {};
+    }
+  });
+  const [cart, setCart] = useState(gio0.cart || {});
+  const [note, setNote] = useState(gio0.note || '');
+  useEffect(() => {
+    try {
+      sessionStorage.setItem('ps_gio_k', JSON.stringify({
+        me: cust.id,
+        cart,
+        note,
+        sel: selId
+      }));
+    } catch (e) {}
+  }, [cart, note, selId]);
+  useEffect(() => {
+    if (!qrNo && gio0.sel) setSel(gio0.sel);
+  }, []);
   const [showPromo, setShowPromo] = useState(false);
   
   const qrDone = useRef(false);
@@ -12847,7 +14111,8 @@ function CustPoints({
   cust,
   promos,
   tiers,
-  locker
+  locker,
+  rieng
 }) {
   const live = (promos || []).filter(promoActive);
   const L = tierLevels(tiers);
@@ -12900,7 +14165,14 @@ function CustPoints({
     }
   }, fmtHours(cust.hours)),  React.createElement("div", {
     className: "hint"
-  }, "tổng giờ chơi · ", cust.points, " điểm · ", cust.visits, " lượt đến"), cust.games && cust.games.length > 0 &&  React.createElement("div", {
+  }, "tổng giờ chơi · ", cust.points, " điểm · ", cust.visits, " lượt đến"), rieng &&  React.createElement("div", {
+    className: "hint"
+  }, cust.capNhat ? 'cập nhật lúc ' + new Date(cust.capNhat).toLocaleString('vi', {
+    hour: '2-digit',
+    minute: '2-digit',
+    day: '2-digit',
+    month: '2-digit'
+  }) : 'chưa hỏi lại được quán, số này có thể đã cũ'), cust.games && cust.games.length > 0 &&  React.createElement("div", {
     className: "rowbtns",
     style: {
       justifyContent: 'center',
