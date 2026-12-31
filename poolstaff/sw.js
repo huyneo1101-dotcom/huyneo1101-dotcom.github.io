@@ -1,4 +1,4 @@
-const CACHE = 'poolstaff-v5';
+const CACHE = 'poolstaff-v6';
 const SHELL = ['./', './index.html', './manifest.json', './icon.svg',
   './fonts/bvp-Regular.woff2', './fonts/bvp-SemiBold.woff2', './fonts/bvp-Bold.woff2'];
 

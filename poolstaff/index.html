@@ -601,14 +601,16 @@ const CLOUD_ARRAYS = {
   highlights: 'ps_highlights',
   lockers: 'ps_lockers',
   cues: 'ps_cues',
-  chotca: 'ps_chotca'
+  chotca: 'ps_chotca',
+  chamcong: 'ps_chamcong'
 };
 
 const CLOUD_OPTIONAL = {
   highlights: 1,
   lockers: 1,
   cues: 1,
-  chotca: 1
+  chotca: 1,
+  chamcong: 1
 };
 
 
@@ -646,6 +648,32 @@ function gopBa(bang, goc, may, minh) {
   });
   return ra;
 }
+
+
+function gopCong(a, b) {
+  const ra = {
+    ...b,
+    ...a
+  };
+  [['in', 'vl'], ['out', 'rl'], ['bo', 'bl']].forEach(([o, l]) => {
+    const p = Number(a[l]) || 0,
+      q = Number(b[l]) || 0,
+      x = p > q || p === q && (Number(a[o]) || 0) >= (Number(b[o]) || 0) ? a : b;
+    [o, l].forEach(k => {
+      if (x[k] == null) delete ra[k];else ra[k] = x[k];
+    });
+  });
+  const co = new Set(),
+    v = [...(a.vet || []), ...(b.vet || [])].filter(x => {
+      const k = vet(x);
+      if (co.has(k)) return false;
+      co.add(k);
+      return true;
+    }).sort((x, y) => (x.luc || 0) - (y.luc || 0) || (vet(x) < vet(y) ? -1 : 1));
+  if (v.length) ra.vet = v;
+  return ra;
+}
+const bangThieu = e => /^(PGRST205|42P01)$/.test(String(e && e.code || ''));
 
 const daNhan = (goc, thu, may) => {
   const moi = themSau((goc || {}).history, (thu || {}).history);
@@ -904,7 +932,9 @@ const Cloud = {
     for (const key in CLOUD_ARRAYS) {
       try {
         out[key] = await this.taiBang(CLOUD_ARRAYS[key]);
+        if (key === 'chamcong') this.congRieng = false;
       } catch (error) {
+        if (key === 'chamcong' && bangThieu(error)) this.congRieng = true;
         if (CLOUD_OPTIONAL[key] && !loiMang(error)) {
           out[key] = null;
           continue;
@@ -936,6 +966,8 @@ const Cloud = {
   loiSo: 0,
   loiToi: 0,
   thieuBang: false,
+  congRieng: false,
+  
   hetLoiGhi() {
     if (!this.writeError || this.thieuBang || this.choTatCa().length) return;
     this.writeError = null;
@@ -1042,7 +1074,12 @@ const Cloud = {
           if (kq.nhuong) this._nhuong(e, kq.may);else this._nhan(e, kq.v);
         } catch (x) {
           const ten = Object.keys(CLOUD_ARRAYS).find(a => CLOUD_ARRAYS[a] === e.t);
-          if (CLOUD_OPTIONAL[ten] && /^(PGRST205|42P01)$/.test(String(x && x.code || ''))) {
+          if (ten === 'chamcong' && bangThieu(x)) {
+            this.choBo(e.k);
+            this.congRieng = true;
+            continue;
+          } 
+          if (CLOUD_OPTIONAL[ten] && bangThieu(x)) {
             
             this.choBo(e.k);
             this.thieuBang = true;
@@ -1160,6 +1197,23 @@ const Cloud = {
       const x = ((d || []).find(r => r.data && r.data.id === e.id) || {}).data;
       return x ? CHUAN[e.t] ? CHUAN[e.t](x) : x : null;
     };
+    if (e.t === 'ps_chamcong') {
+      
+      const may = await doc(),
+        v = may ? gopCong(may, e.v) : e.v;
+      if (may && giong(v, may)) return {
+        v: may
+      };
+      ghiThu();
+      await this._hoi(sb.from(e.t).upsert({
+        id: e.id,
+        data: v,
+        updated_at: luc()
+      }));
+      return {
+        v
+      };
+    }
     if (e.op === 'xoa') {
       if (tre) {
         const may = await doc();
@@ -1294,6 +1348,33 @@ const Cloud = {
     });
     ra.push(...m.values());
     return cu && cu.length === ra.length && ra.every((x, i) => x === cu[i] || JSON.stringify(x) === JSON.stringify(cu[i])) ? cu : ra;
+  },
+  
+
+  gopCongVe(rows, cu) {
+    const m = new Map();
+    (rows || []).forEach(x => {
+      if (x && x.id) m.set(x.id, x);
+    });
+    const gui = (x, goc) => {
+      const c = this.choDoc('ps_chamcong|' + x.id);
+      if (!c || !giong(c.v, x)) this.xep('ps_chamcong', x.id, 'ghi', x, goc);
+    };
+    let doi = false;
+    const ra = (cu || []).map(x => {
+      const may = m.get(x.id);
+      if (!may) {
+        gui(x, null);
+        return x;
+      }
+      m.delete(x.id);
+      const g = gopCong(may, x);
+      if (!giong(g, may)) gui(g, may);
+      if (giong(g, x)) return x;
+      doi = true;
+      return g;
+    });
+    return doi || m.size ? [...ra, ...m.values()] : cu;
   },
   gopKv(k, v, moc, cu) {
     const x = this.vua['ps_kv|' + k],
@@ -1433,7 +1514,111 @@ function ngayRaCa(attend, sid, hom_nay) {
  
 const phutNgay = a => phutCa(a) + (a && a.cu || []).reduce((t, x) => t + phutCa(x), 0);
 
-const thieuGioRa = a => !!(a && a.in && !a.out && Date.now() - a.in > TRAN_CA_PHUT * 60000);
+const quenRaCa = a => !!(a && a.in && !a.out && Date.now() - a.in > TRAN_CA_PHUT * 60000);
+const thieuGioRa = a => !!(a && (quenRaCa(a) || (a.cu || []).some(x => x.in && !x.out)));
+
+
+const doiCongCu = (attend, staff) => {
+  const ra = [];
+  Object.keys(attend || {}).forEach(d => Object.keys(attend[d] || {}).forEach(sid => {
+    const a = attend[d][sid] || {},
+      ten = ((staff || []).find(u => u.id === sid) || {}).name || '';
+    [...(a.cu || []), a].forEach(x => {
+      if (x.in) ra.push({
+        id: d + '_' + sid + '_' + x.in,
+        ngay: d,
+        sid,
+        ten,
+        in: x.in,
+        vl: x.in,
+        ...(x.out ? {
+          out: x.out,
+          rl: x.out
+        } : {})
+      });
+    });
+  }));
+  return ra;
+};
+ 
+const nguoiCuaMay = staff => {
+  const ma = {},
+    ten = {},
+    k = t => String(t || '').normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase();
+  (staff || []).forEach(u => {
+    ma[u.id] = 1;
+    const n = k(u.name);
+    if (!ten[n] || ten[n].nghi && !u.nghi) ten[n] = u;
+  });
+  return x => ma[x.sid] ? x.sid : (ten[k(x.ten)] || {
+    id: x.sid
+  }).id;
+};
+ 
+const CHUNG_BUOI = 15 * 60000;
+function congTheoNgay(rows, staff) {
+  const ai = nguoiCuaMay(staff),
+    gom = {},
+    ra = {};
+  (rows || []).forEach(x => {
+    if (!x || x.bo || !x.in || !laNgay(x.ngay)) return;
+    const s = ai(x),
+      d = gom[x.ngay] = gom[x.ngay] || {};
+    (d[s] = d[s] || []).push(x);
+  });
+  Object.keys(gom).forEach(d => {
+    ra[d] = {};
+    Object.keys(gom[d]).forEach(s => {
+      const ds = [];
+      gom[d][s].slice().sort((a, b) => a.in - b.in || (a.id < b.id ? -1 : 1)).forEach(x => {
+        const c = ds[ds.length - 1];
+        if (c && (!c.out || x.in < c.out) && (x.in - c.in <= CHUNG_BUOI || c.out && x.out)) {
+          c.ma.push(x.id);
+          if (x.out) c.out = Math.max(c.out || 0, x.out);
+          if (x.vet) c.sua = 1;
+        } else ds.push({
+          in: x.in,
+          ...(x.out ? {
+            out: x.out
+          } : {}),
+          ma: [x.id],
+          ...(x.vet ? {
+            sua: 1
+          } : {})
+        });
+      });
+      const cuoi = ds.pop();
+      ra[d][s] = {
+        ...cuoi,
+        ten: gom[d][s][0].ten,
+        ...(ds.length ? {
+          cu: ds
+        } : {})
+      };
+    });
+  });
+  return ra;
+}
+const buoiNgay = a => a && a.in ? [...(a.cu || []), {
+  in: a.in,
+  out: a.out,
+  ma: a.ma || [],
+  sua: a.sua
+}] : [];
+
+const themNguoiLa = (staff, attend) => {
+  const co = new Set(staff.map(u => u.id)),
+    la = {};
+  Object.keys(attend).forEach(d => Object.keys(attend[d]).forEach(s => {
+    if (!co.has(s)) la[s] = {
+      id: s,
+      name: attend[d][s].ten || 'Chưa rõ tên',
+      la: 1,
+      rate: 0
+    };
+  }));
+  return Object.keys(la).length ? [...staff, ...Object.values(la)] : staff;
+};
  
 const giaNgay = (u, d) => {
   const L = u && u.rates || [];
@@ -2202,21 +2387,33 @@ const fmtVnd = n => {
   return v.toLocaleString('vi-VN') + '₫';
 };
 
-const promoInHours = p => {
-  if (!p.hourStart || !p.hourEnd) return true;
-  const n = nowHM();
-  return p.hourStart <= p.hourEnd ? n >= p.hourStart && n <= p.hourEnd : n >= p.hourStart || n <= p.hourEnd;
-};
 
-const promoScheduled = p => {
-  if (!p.active) return false;
-  const t = today();
-  if (p.start && t < p.start) return false;
-  if (p.end && t > p.end) return false;
-  return true;
-};
+const kmDungNgay = (p, d) => (!p.start || d >= p.start) && (!p.end || d <= p.end) && (!(p.thu || []).length || p.thu.indexOf(new Date(d + 'T00:00').getDay()) >= 0);
+function khungKM(p, tu, den) {
+  const ra = [],
+    ngay = t => {
+      const d = new Date(t);
+      return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    };
+  if (!p || !p.active || !(den >= tu)) return ra;
+  const cuoi = ngay(den),
+    coGio = p.hourStart && p.hourEnd;
+  for (let d = addDays(ngay(tu), -1), i = 0; d <= cuoi && i < 400; d = addDays(d, 1), i++) {
+    if (!kmDungNgay(p, d)) continue;
+    const a = new Date(d + 'T' + (coGio ? p.hourStart : '00:00')).getTime();
+    const b = coGio ? new Date((p.hourEnd < p.hourStart ? addDays(d, 1) : d) + 'T' + p.hourEnd).getTime() : new Date(addDays(d, 1) + 'T00:00').getTime();
+    if (b > a && b > tu && a <= den) ra.push([a, b]);
+  }
+  return ra;
+}
 
-const promoActive = p => promoScheduled(p) && promoInHours(p);
+const promoScheduled = p => !!p.active && kmDungNgay(p, today());
+
+const promoActive = p => khungKM(p, Date.now(), Date.now()).length > 0;
+const TEN_THU = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'],
+  THU_TU = [1, 2, 3, 4, 5, 6, 0];
+const kmKhi = p => (p.hourStart && p.hourEnd ? 'Khung ' + p.hourStart + '–' + p.hourEnd + (p.hourEnd < p.hourStart ? ' hôm sau' : '') : 'Cả ngày') + ', ' + ((p.thu || []).length ? THU_TU.filter(t => p.thu.indexOf(t) >= 0).map(t => TEN_THU[t]).join(' ') : 'mỗi ngày');
+const kmPct = p => Math.min(100, Math.max(0, Number(p && p.percent) || 0));
 const monthOf = s => (s || '').slice(0, 7); 
 const thisMonth = () => today().slice(0, 7);
 const SEED_PENALTY = [{
@@ -3045,7 +3242,16 @@ function App() {
   const [training, setTraining] = usePersist('ps.training', SEED_TRAINING);
   const [trainProg, setTrainProg] = usePersist('ps.trainProg', {});
   const [schedule, setSchedule] = usePersist('ps.schedule', {});
-  const [attend, setAttend] = usePersist('ps.attend', {});
+  
+  const [cong, setCong] = usePersist('ps.cong', () => {
+    const cu = store.get('ps.attend', {});
+    if (Object.keys(cu).length && !store.get('ps.cong', null) && !store.get('ps_giu:attend', null)) store.set('ps_giu:attend', cu);
+    return doiCongCu(cu, store.get('ps.staff', []));
+  });
+  const attend = useMemo(() => congTheoNgay(cong, staffAll), [cong, staffAll]);
+  useEffect(() => {
+    store.set('ps.attend', attend);
+  }, [attend]);
   const [customers, setCustomers] = usePersist('ps.customers', SEED_CUSTOMERS);
   const [promos, setPromos] = usePersist('ps.promos', SEED_PROMOS);
   const [tiers, setTiers] = usePersist('ps.tiers', SEED_TIERS);
@@ -3199,6 +3405,7 @@ function App() {
   const setLockersC = cloudArr(setLockers, 'ps_lockers');
   const setCuesC = cloudArr(setCues, 'ps_cues');
   const setChotcaC = cloudArr(setChotca, 'ps_chotca');
+  const setCongC = cloudArr(setCong, 'ps_chamcong');
   const setMaintC = cloudArr(setMaint, 'ps_maint');
   const setGrowthC = cloudArr(setGrowth, 'ps_growth');
   const setMenuC = cloudKv(setMenu, 'menu');
@@ -3250,7 +3457,8 @@ function App() {
       highlights: setHighlights,
       lockers: setLockers,
       cues: setCues,
-      chotca: setChotca
+      chotca: setChotca,
+      chamcong: setCong
     };
     const DATKV = {
       menu: setMenu,
@@ -3305,7 +3513,7 @@ function App() {
         } catch (e) {} 
       });
       Object.keys(CLOUD_OPTIONAL).forEach(key => {
-        if (!d[key] || mo[key]) return;
+        if (!d[key] || mo[key] || key === 'chamcong') return; 
         if (!d[key].length) dayLen(key);
         mo[key] = 1;
         doi = true;
@@ -3333,6 +3541,10 @@ function App() {
         if (dau) khoiDau(d);
         Object.keys(DAT).forEach(key => {
           if (!d[key]) return; 
+          if (key === 'chamcong') {
+            setCong(v => Cloud.gopCongVe(d[key], v));
+            return;
+          }
           const t = CLOUD_ARRAYS[key],
             ds = CHUAN[t] ? d[key].map(CHUAN[t]) : d[key];
           DAT[key](v => Cloud.gop(t, ds, d.moc, v));
@@ -3361,6 +3573,11 @@ function App() {
         if (d.lockers) subs.push(Cloud.subscribe('ps_lockers', p => applyRealtime(setLockers, p)));
         if (d.cues) subs.push(Cloud.subscribe('ps_cues', p => applyRealtime(setCues, p)));
         if (d.chotca) subs.push(Cloud.subscribe('ps_chotca', p => applyRealtime(setChotca, p)));
+        if (d.chamcong) subs.push(Cloud.subscribe('ps_chamcong', p => {
+          const x = p.new && p.new.data;
+          if (p.eventType === 'DELETE' || !x || !x.id) return;
+          setCong(v => v.some(y => y.id === x.id) ? v.map(y => y.id === x.id ? gopCong(y, x) : y) : [...v, x]);
+        }));
         subs.push(Cloud.subscribe('ps_maint', p => applyRealtime(setMaint, p)));
         subs.push(Cloud.subscribe('ps_growth', p => applyRealtime(setGrowth, p)));
         subs.push(Cloud.sb.channel('rt_ps_kv').on('postgres_changes', {
@@ -3599,7 +3816,8 @@ function App() {
     schedule,
     setSchedule,
     attend,
-    setAttend,
+    cong,
+    setCong: setCongC,
     customers,
     setCustomers: setCustomersC,
     promos,
@@ -4259,7 +4477,9 @@ function OrderView({
     style: {
       marginTop: 2
     }
-  }, p.desc))))),  React.createElement(Seg, {
+  }, p.desc), kmPct(p) > 0 &&  React.createElement("div", {
+    className: "hint"
+  }, kmKhi(p), ". Tự trừ vào tiền bàn lúc tính tiền, chỉ phần giờ trong khung."))))),  React.createElement(Seg, {
     cur: tab,
     onPick: setTab,
     tabs: [{
@@ -4756,21 +4976,78 @@ const gioPhut = ts => {
   return pad(d.getHours()) + ':' + pad(d.getMinutes());
 };
 
-function billOf(se, ds, nowTs, discPct) {
+
+function giamBan(se, mins, tableAmt, promos, hangPct, hangTen) {
+  const dau = se.startTs,
+    cuoi = dau + mins * 60000,
+    hang = Math.min(100, Math.max(0, Number(hangPct) || 0)),
+    phut = t => Math.min(mins, Math.max(0, Math.round((t - dau) / 60000)));
+  const kh = [];
+  (promos || []).forEach(p => {
+    const pct = kmPct(p);
+    if (pct > hang) khungKM(p, dau, cuoi).forEach(([a, b]) => {
+      if (phut(b) > phut(a)) kh.push({
+        p,
+        pct,
+        a: phut(a),
+        b: phut(b)
+      });
+    });
+  });
+  const moc = [...new Set([0, mins, ...kh.reduce((r, k) => r.concat(k.a, k.b), [])])].sort((a, b) => a - b),
+    ra = [];
+  const cong = (k, o, n) => {
+    const x = ra.find(y => y.k === k);
+    if (x) x.phut += n;else ra.push({
+      k,
+      ...o,
+      phut: n
+    });
+  };
+  for (let i = 0; i + 1 < moc.length; i++) {
+    const n = moc[i + 1] - moc[i],
+      tot = kh.filter(k => k.a <= moc[i] && k.b >= moc[i + 1]).reduce((m, k) => !m || k.pct > m.pct ? k : m, null);
+    if (tot) cong(tot.p.id, {
+      loai: 'km',
+      ten: tot.p.title,
+      pct: tot.pct
+    }, n);else if (hang > 0) cong('hang', {
+      loai: 'hang',
+      ten: hangTen || '',
+      pct: hang
+    }, n);
+  }
+  let con = tableAmt; 
+  return ra.map(({
+    k,
+    ...x
+  }) => {
+    const t = Math.min(con, Math.round(tableAmt * x.phut / mins * x.pct / 100));
+    con -= t;
+    return {
+      ...x,
+      tien: t
+    };
+  }).filter(x => x.tien > 0);
+}
+
+function billOf(se, ds, nowTs, gg) {
   const end = se.endTs || nowTs || Date.now();
   const mins = Math.max(1, Math.round((end - se.startTs) / 60000));
   const hours = mins / 60;
   const tableAmt = Math.round(hours * (Number(se.price) || 0));
   const os = (ds || []).filter(d => d.tinh).map(d => d.o);
   const itemAmt = itemsTotal(os);
-  const pct = Number(discPct) || 0;
-  const disc = Math.round(tableAmt * pct / 100);
+  const g = gg || {},
+    giam = giamBan(se, mins, tableAmt, g.promos, g.pct, g.ten),
+    disc = giam.reduce((a, x) => a + x.tien, 0);
   return {
     mins,
     hours,
     tableAmt,
     itemAmt,
-    discPct: pct,
+    giam,
+    discPct: Number(g.pct) || 0,
     disc,
     total: tableAmt + itemAmt - disc,
     orders: os
@@ -4789,6 +5066,7 @@ function TablesView({
     customers,
     setCustomers,
     tiers,
+    promos,
     alerts,
     setAlerts,
     flash
@@ -4813,7 +5091,7 @@ function TablesView({
   const songRef = useRef(sessions);
   songRef.current = sessions;
   
-  const confirmBill = async (se, custId, luc, ds) => {
+  const confirmBill = async (se, custId, luc, ds, b) => {
     if (dangChot) return;
     const hien = songRef.current.find(x => x.id === se.id);
     if (!hien || hien.endTs) {
@@ -4822,7 +5100,6 @@ function TablesView({
       return;
     }
     const cu = customers.find(c => c.id === custId);
-    const b = billOf(se, ds, luc, cu ? tierPct(tiers, cu.hours) : 0);
     const moi = {
       ...hien,
       endTs: Date.now(),
@@ -4832,6 +5109,9 @@ function TablesView({
       itemAmt: b.itemAmt,
       discPct: b.discPct,
       disc: b.disc,
+      ...(b.giam.length ? {
+        giam: b.giam
+      } : {}),
       total: b.total,
       ganDon: 1,
       custId: custId || null,
@@ -5016,6 +5296,7 @@ function TablesView({
     sessions: sessions,
     customers: customers,
     tiers: tiers,
+    promos: promos,
     dang: dangChot,
     onClose: () => setBill(null),
     onConfirm: confirmBill,
@@ -5028,19 +5309,25 @@ function BillModal({
   sessions,
   customers,
   tiers,
+  promos,
   dang,
   onClose,
   onConfirm,
   onHuy
 }) {
   const [luc, setLuc] = useState(() => Date.now()); 
+  const [km, setKm] = useState(promos); 
   const [chon, setChon] = useState({}); 
   const [tim, setTim] = useState('');
   const [custId, setCustId] = useState(se.custId || '');
   const cu = customers.find(c => c.id === custId);
   const tier = cu ? tierOf(tiers, cu.hours) : null;
   const ds = donCuaBan(orders, se, sessions, chon);
-  const b = billOf(se, ds, luc, cu ? tierPct(tiers, cu.hours) : 0);
+  const b = billOf(se, ds, luc, {
+    promos: km,
+    pct: cu ? tierPct(tiers, cu.hours) : 0,
+    ten: tier ? tier.name : ''
+  });
   const cuBan = luc - se.startTs < 300000 && b.orders.length === 0; 
   const khongDau = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
   const khop = customers.filter(c => c.id === custId || !tim.trim() || khongDau(c.name).includes(khongDau(tim).trim()) || String(c.phone || '').replace(/\s/g, '').includes(tim.replace(/\s/g, ''))).sort((a, b) => String(a.name).localeCompare(String(b.name), 'vi'));
@@ -5063,7 +5350,7 @@ function BillModal({
     foot:  React.createElement("button", {
       className: "btn block wide",
       disabled: dang,
-      onClick: () => onConfirm(se, custId, luc, ds)
+      onClick: () => onConfirm(se, custId, luc, ds, b)
     },  React.createElement("i", {
       className: 'ti ' + (dang ? 'ti-loader-2 quay' : 'ti-check')
     }), dang ? 'Đang chốt…' :  React.createElement(React.Fragment, null, "Chốt bill · ", fmtVnd(b.total)))
@@ -5111,7 +5398,10 @@ function BillModal({
     style: {
       marginTop: 6
     },
-    onClick: () => setLuc(Date.now())
+    onClick: () => {
+      setLuc(Date.now());
+      setKm(promos);
+    }
   },  React.createElement("i", {
     className: "ti ti-refresh"
   }), "Chơi tiếp, tính lại"), cuBan &&  React.createElement("button", {
@@ -5185,24 +5475,28 @@ function BillModal({
       flex: 1
     },
     className: "hint"
-  }, "Tổng tiền đồ"),  React.createElement("b", null, fmtVnd(b.itemAmt))), b.disc > 0 &&  React.createElement("div", {
-    className: "row",
+  }, "Tổng tiền đồ"),  React.createElement("b", null, fmtVnd(b.itemAmt))), b.giam.map(x =>  React.createElement("div", {
+    className: "row giam",
+    key: x.loai + x.ten + x.pct,
     style: {
       padding: '7px 2px'
     }
   },  React.createElement("span", {
     style: {
-      flex: 1
+      flex: 1,
+      minWidth: 0
     },
     className: "hint"
-  }, "Giảm hạng ", tier ?  React.createElement(React.Fragment, null,  React.createElement(Hinh, {
+  }, x.loai === 'km' ? 'Khuyến mãi ' + x.ten :  React.createElement(React.Fragment, null, "Giảm hạng ", tier ?  React.createElement(React.Fragment, null,  React.createElement(Hinh, {
     e: tier.icon,
     nho: true
-  }), " ", tier.name) : '', " (−", b.discPct, "% tiền bàn)"),  React.createElement("b", {
+  }), " ") : '', x.ten), " (−", x.pct, "% tiền bàn, ", x.phut, " phút)"),  React.createElement("b", {
     style: {
       color: 'var(--grn)'
     }
-  }, "−", fmtVnd(b.disc))),  React.createElement("div", {
+  }, "−", fmtVnd(x.tien)))), b.giam.some(x => x.loai === 'km') && b.discPct > 0 &&  React.createElement("p", {
+    className: "hint"
+  }, "Khuyến mãi không cộng với giảm hạng, phút nào cũng lấy mức cao hơn."),  React.createElement("div", {
     className: "tongcong"
   },  React.createElement("span", null, "TỔNG CỘNG"),  React.createElement("b", null, fmtVnd(b.total))),  React.createElement("label", {
     className: "fld",
@@ -6344,12 +6638,26 @@ function TrainTeam({
 
  
  
+
+function CongRieng() {
+  const chu = !Cloud.hasKey() ? 'Máy này chưa nhập khoá quán nên giờ công chỉ lưu ở máy này, máy khác không thấy.' : Cloud.congRieng ? 'Quán chưa mở mục chấm công chung nên giờ công chỉ lưu ở máy này. Mở rồi thì tự gửi lên, không mất.' : '';
+  return chu ?  React.createElement("p", {
+    className: "hint",
+    role: "status",
+    style: {
+      marginBottom: 12
+    }
+  },  React.createElement("i", {
+    className: "ti ti-device-mobile"
+  }), " ", chu) : null;
+}
 function MyShift({
   s
 }) {
   const {
     attend,
-    setAttend,
+    setCong,
+    staffAll,
     schedule,
     me,
     flash
@@ -6364,39 +6672,39 @@ function MyShift({
 
   const dMo = ngayRaCa(attend, me.id, nay),
     aMo = (attend[dMo] || {})[me.id] || {};
-  const d = dMo !== nay && thieuGioRa(aMo) ? nay : dMo;
+  const d = dMo !== nay && quenRaCa(aMo) ? nay : dMo;
   const myAtt = (attend[d] || {})[me.id] || {};
   const mySched = (schedule[d] || {})[me.id];
-  const ghi = (ngay, f) => setAttend(v => {
-    const day = {
-      ...(v[ngay] || {})
-    };
-    day[me.id] = f(day[me.id] || {});
-    return {
-      ...v,
-      [ngay]: day
-    };
-  });
+  const cuaToi = (v, ngay) => (congTheoNgay(v, staffAll)[ngay] || {})[me.id] || {};
   const clockIn = () => {
-    ghi(nay, a => a.in && a.out ? {
-      in: Date.now(),
-      cu: [...(a.cu || []), {
-        in: a.in,
-        out: a.out
-      }]
-    } : a.in ? a : {
-      ...a,
-      in: Date.now()
+    const luc = Date.now(),
+      id = 'cc_' + uid() + uid();
+    setCong(v => {
+      const a = cuaToi(v, nay);
+      return a.in && !a.out || v.some(x => x.id === id) ? v : [...v, {
+        id,
+        ngay: nay,
+        sid: me.id,
+        ten: me.name,
+        in: luc,
+        vl: luc
+      }];
     });
     flash('Đã vào ca lúc ' + nowHM());
   };
   const moLai = () => {
-    ghi(d, a => {
-      const b = {
-        ...a
-      };
-      delete b.out;
-      return b;
+    const luc = Date.now();
+    setCong(v => {
+      const a = cuaToi(v, d);
+      return a.out ? v.map(x => {
+        if (a.ma.indexOf(x.id) < 0) return x;
+        const b = {
+          ...x,
+          rl: luc
+        };
+        delete b.out;
+        return b;
+      }) : v;
     });
     flash('Đã mở lại ca, giờ công chạy tiếp');
   };
@@ -6413,19 +6721,15 @@ function MyShift({
   
 
   const clockOut = () => {
-    setAttend(v => {
-      const dr = ngayRaCa(v, me.id, nay);
-      const day = {
-        ...(v[dr] || {})
-      };
-      day[me.id] = {
-        ...(day[me.id] || {}),
-        out: Date.now()
-      };
-      return {
-        ...v,
-        [dr]: day
-      };
+    const luc = Date.now();
+    setCong(v => {
+      const dr = ngayRaCa(congTheoNgay(v, staffAll), me.id, nay),
+        a = cuaToi(v, dr);
+      return a.in && !a.out ? v.map(x => a.ma.indexOf(x.id) >= 0 && !x.out ? {
+        ...x,
+        out: luc,
+        rl: luc
+      } : x) : v;
     });
     flash('Đã ra ca lúc ' + nowHM());
   };
@@ -6442,7 +6746,7 @@ function MyShift({
     const startMs = new Date(inD).setHours(sh, sm, 0, 0);
     return Math.round((myAtt.in - startMs) / 60000);
   })();
-  return  React.createElement("div", null,  React.createElement("div", {
+  return  React.createElement("div", null,  React.createElement(CongRieng, null),  React.createElement("div", {
     className: "card",
     style: {
       marginBottom: 16
@@ -6529,7 +6833,7 @@ function MyShift({
     }
   }, minToHM(workedMin)), (myAtt.cu || []).map(x =>  React.createElement("div", {
     key: x.in
-  }, "Gồm buổi trước ", gioPhut(x.in), "–", gioPhut(x.out)))),  React.createElement("div", {
+  }, "Gồm buổi trước ", gioPhut(x.in), "–", x.out ? gioPhut(x.out) : 'thiếu giờ ra'))),  React.createElement("div", {
     style: {
       marginTop: 14
     }
@@ -6590,7 +6894,6 @@ function AttendView({
 }) {
   const {
     attend,
-    setAttend,
     schedule,
     setSchedule,
     staff,
@@ -6634,9 +6937,7 @@ function AttendView({
     violations: violations,
     me: me
   }), tab === 'team' && isManager &&  React.createElement(TeamAttend, {
-    attend: attend,
-    schedule: schedule,
-    staff: s.staffAll
+    s: s
   }), tab === 'schedule' && isManager &&  React.createElement(ScheduleEditor, {
     schedule: schedule,
     setSchedule: setSchedule,
@@ -6683,7 +6984,9 @@ function MyHistory({
     const wm = a.in && a.out || (a.cu || []).length ? phutNgay(a) : null;
     return  React.createElement("tr", {
       key: d
-    },  React.createElement("td", null, dayName(d), " ", fmtDateVN(d).slice(0, 5)),  React.createElement("td", null, sc && sc !== 'off' ? SHIFT_TIME[sc].label : '—'),  React.createElement("td", null, a.in ? new Date(a.in).toLocaleTimeString('vi', {
+    },  React.createElement("td", null, dayName(d), " ", fmtDateVN(d).slice(0, 5), buoiNgay(a).some(x => x.sua) &&  React.createElement("div", {
+      className: "hint"
+    }, "quản lý đã sửa")),  React.createElement("td", null, sc && sc !== 'off' ? SHIFT_TIME[sc].label : '—'),  React.createElement("td", null, a.in ? new Date(a.in).toLocaleTimeString('vi', {
       hour: '2-digit',
       minute: '2-digit'
     }) : '—'),  React.createElement("td", null, a.out ? new Date(a.out).toLocaleTimeString('vi', {
@@ -6694,15 +6997,279 @@ function MyHistory({
     }, "thiếu giờ ra") : '—'),  React.createElement("td", null,  React.createElement("b", null, minToHM(wm))));
   })))));
 }
-function TeamAttend({
-  attend,
-  schedule,
-  staff
+const chuBuoi = x => x ? gioPhut(x.in) + ' đến ' + (x.out ? gioPhut(x.out) + (dayKey(x.out) !== dayKey(x.in) ? ' hôm sau' : '') : 'chưa có giờ ra') : '';
+ 
+function SuaCong({
+  u,
+  d,
+  s,
+  onClose
 }) {
+  const {
+    cong,
+    setCong,
+    attend,
+    staffAll,
+    me,
+    isManager,
+    flash
+  } = s;
+  const ds = buoiNgay((attend[d] || {})[u.id]),
+    ai = nguoiCuaMay(staffAll);
+  const [chon, setChon] = useState(() => ds.length === 1 ? 0 : ds.length ? null : 'moi');
+  const goc = typeof chon === 'number' ? ds[chon] : null;
+  const [f, setF] = useState(() => ({
+    vao: goc ? gioPhut(goc.in) : '',
+    ra: goc && goc.out ? gioPhut(goc.out) : '',
+    ly: ''
+  }));
+  const [idMoi] = useState(() => 'cc_' + uid() + uid());
+  const mo = i => {
+    const x = typeof i === 'number' ? ds[i] : null;
+    setChon(i);
+    setF({
+      vao: x ? gioPhut(x.in) : '',
+      ra: x && x.out ? gioPhut(x.out) : '',
+      ly: ''
+    });
+  };
+  const vet = cong.filter(x => x.ngay === d && ai(x) === u.id).reduce((a, x) => a.concat(x.vet || []), []).sort((a, b) => b.luc - a.luc);
+  const dau = moi => ({
+    boi: me.name,
+    boiMa: me.id,
+    luc: Date.now(),
+    cu: goc ? {
+      in: goc.in,
+      ...(goc.out ? {
+        out: goc.out
+      } : {})
+    } : null,
+    moi,
+    ly: f.ly.trim()
+  });
+  const luu = () => {
+    if (!isManager) return;
+    const bao = m => flash(m, 4000);
+    if (!f.vao) {
+      bao('Nhập giờ vào ca');
+      return;
+    }
+    const vao = goc && f.vao === gioPhut(goc.in) ? goc.in : new Date(d + 'T' + f.vao).getTime();
+    let ra = null;
+    if (f.ra) {
+      ra = new Date(d + 'T' + f.ra).getTime();
+      if (ra <= vao) ra = new Date(addDays(d, 1) + 'T' + f.ra).getTime();
+      if (goc && goc.out && f.ra === gioPhut(goc.out) && goc.out > vao) ra = goc.out;
+    }
+    if (!ra && (goc ? goc.out : d !== today())) {
+      bao('Nhập giờ ra ca');
+      return;
+    }
+    if (vao > Date.now() || ra && ra > Date.now() + 60000) {
+      bao('Giờ này còn chưa tới, xem lại giúp nhé');
+      return;
+    }
+    if (ra && ra - vao > TRAN_CA_PHUT * 60000) {
+      bao('Ca dài hơn ' + TRAN_CA_PHUT / 60 + ' giờ, xem lại giờ vào và giờ ra');
+      return;
+    }
+    if (goc && vao === goc.in && (ra || 0) === (goc.out || 0)) {
+      bao('Giờ chưa đổi gì');
+      return;
+    }
+    const khac = [addDays(d, -1), d, addDays(d, 1)].reduce((a, n) => a.concat(buoiNgay((attend[n] || {})[u.id]).map(x => ({
+      ...x,
+      n
+    }))), []).filter(x => !(goc && x.n === d && x.in === goc.in));
+    const de = khac.find(x => vao < (x.out || x.in + 1) && (ra || Date.now()) > x.in);
+    if (de) {
+      bao('Trùng giờ với buổi ' + chuBuoi(de) + (de.n !== d ? ' ngày ' + fmtDateVN(de.n).slice(0, 5) : ''));
+      return;
+    }
+    if (!f.ly.trim()) {
+      bao('Ghi lý do sửa');
+      return;
+    }
+    const v1 = dau({
+        in: vao,
+        ...(ra ? {
+          out: ra
+        } : {})
+      }),
+      luc = v1.luc;
+    setCong(v => goc ? v.map(x => goc.ma.indexOf(x.id) < 0 ? x : {
+      ...x,
+      ...(x.in !== vao ? {
+        in: vao,
+        vl: luc
+      } : {}),
+      ...(ra && x.out !== ra ? {
+        out: ra,
+        rl: luc
+      } : {}),
+      ...(x.id === goc.ma[0] ? {
+        vet: [...(x.vet || []), v1]
+      } : {})
+    }) : v.some(x => x.id === idMoi) ? v : [...v, {
+      id: idMoi,
+      ngay: d,
+      sid: u.id,
+      ten: u.name,
+      in: vao,
+      vl: luc,
+      ...(ra ? {
+        out: ra,
+        rl: luc
+      } : {}),
+      vet: [v1]
+    }]);
+    flash((goc ? 'Đã sửa giờ công của ' : 'Đã thêm ca cho ') + u.name);
+    onClose();
+  };
+  const bo = () => {
+    if (!isManager || !goc) return;
+    if (!f.ly.trim()) {
+      flash('Ghi lý do bỏ buổi này', 4000);
+      return;
+    }
+    if (!confirm('Bỏ buổi ' + chuBuoi(goc) + ' của ' + u.name + '? Buổi này không tính công nữa, vết sửa vẫn giữ.')) return;
+    const v1 = dau(null);
+    setCong(v => v.map(x => goc.ma.indexOf(x.id) < 0 ? x : {
+      ...x,
+      bo: 1,
+      bl: v1.luc,
+      ...(x.id === goc.ma[0] ? {
+        vet: [...(x.vet || []), v1]
+      } : {})
+    }));
+    flash('Đã bỏ một buổi của ' + u.name);
+    onClose();
+  };
+  return  React.createElement(Modal, {
+    title: 'Giờ công ' + u.name + ', ' + fmtDateVN(d).slice(0, 5),
+    onClose: onClose,
+    foot: chon != null ?  React.createElement("button", {
+      className: "btn block wide",
+      onClick: luu
+    },  React.createElement("i", {
+      className: "ti ti-check"
+    }), goc ? 'Lưu giờ mới' : 'Thêm ca này') : null
+  }, ds.length === 0 &&  React.createElement("p", {
+    className: "hint",
+    style: {
+      marginBottom: 12
+    }
+  }, "Ngày này chưa có giờ công. Nhập giờ để thêm ca quên chấm."), (ds.length > 1 || chon === 'moi') && ds.map((x, i) =>  React.createElement("div", {
+    className: "row",
+    key: x.in
+  },  React.createElement("div", {
+    style: {
+      flex: 1,
+      minWidth: 0,
+      fontWeight: 600
+    }
+  }, chuBuoi(x)),  React.createElement("button", {
+    className: 'btn sm chon ' + (chon === i ? 'dang' : ''),
+    onClick: () => mo(i)
+  }, "Sửa"))), chon != null &&  React.createElement("div", {
+    style: {
+      marginTop: ds.length > 1 ? 12 : 0
+    }
+  }, goc &&  React.createElement("p", {
+    className: "hint",
+    style: {
+      marginBottom: 10
+    }
+  }, "Đang ghi: ", chuBuoi(goc)), !goc && ds.length > 0 &&  React.createElement("div", {
+    className: "mucnho"
+  }, "Thêm một buổi nữa"),  React.createElement("div", {
+    className: "luoi2"
+  },  React.createElement("label", {
+    className: "fld"
+  },  React.createElement("span", null, "Giờ vào"),  React.createElement("input", {
+    className: "inp",
+    type: "time",
+    value: f.vao,
+    onChange: e => setF({
+      ...f,
+      vao: e.target.value
+    })
+  })),  React.createElement("label", {
+    className: "fld"
+  },  React.createElement("span", null, "Giờ ra"),  React.createElement("input", {
+    className: "inp",
+    type: "time",
+    value: f.ra,
+    onChange: e => setF({
+      ...f,
+      ra: e.target.value
+    })
+  }))),  React.createElement("p", {
+    className: "hint",
+    style: {
+      marginBottom: 10
+    }
+  }, "Giờ ra sớm hơn giờ vào thì tính là sáng hôm sau."),  React.createElement("label", {
+    className: "fld"
+  },  React.createElement("span", null, "Lý do *"),  React.createElement("input", {
+    className: "inp",
+    maxLength: 200,
+    value: f.ly,
+    onChange: e => setF({
+      ...f,
+      ly: e.target.value
+    }),
+    placeholder: "VD: quên bấm ra ca, đã hỏi quầy"
+  }))),  React.createElement("div", {
+    className: "rowbtns"
+  }, ds.length > 0 && chon !== 'moi' &&  React.createElement("button", {
+    className: "btn ghost sm",
+    onClick: () => mo('moi')
+  },  React.createElement("i", {
+    className: "ti ti-plus"
+  }), "Thêm ca quên chấm"), goc &&  React.createElement("button", {
+    className: "btn ghost sm",
+    onClick: bo
+  },  React.createElement("i", {
+    className: "ti ti-trash"
+  }), "Bỏ buổi này")), vet.length > 0 &&  React.createElement("div", {
+    style: {
+      marginTop: 14
+    }
+  },  React.createElement("div", {
+    className: "mucnho"
+  },  React.createElement("i", {
+    className: "ti ti-history"
+  }), "Các lần sửa"), vet.map(x =>  React.createElement("div", {
+    className: "row",
+    key: x.luc + x.boi
+  },  React.createElement("div", {
+    style: {
+      flex: 1,
+      minWidth: 0
+    }
+  },  React.createElement("div", {
+    style: {
+      fontWeight: 600
+    }
+  }, x.cu ? x.moi ? chuBuoi(x.cu) + ' → ' + chuBuoi(x.moi) : 'Bỏ buổi ' + chuBuoi(x.cu) : 'Thêm ca ' + chuBuoi(x.moi)),  React.createElement("div", {
+    className: "hint"
+  }, x.boi, ", ", gioPhut(x.luc), " ngày ", fmtDateVN(dayKey(x.luc)), ". Lý do: ", x.ly))))));
+}
+function TeamAttend({
+  s
+}) {
+  const {
+      attend,
+      schedule,
+      isManager
+    } = s,
+    staff = themNguoiLa(s.staffAll, attend);
+  const [sua, setSua] = useState(null);
   const [d, setD] = useState(today());
   const day = attend[d] || {};
   const sched = schedule[d] || {};
-  return  React.createElement("div", {
+  return  React.createElement("div", null,  React.createElement(CongRieng, null),  React.createElement("div", {
     className: "panel"
   },  React.createElement("div", {
     className: "panel-h"
@@ -6715,8 +7282,10 @@ function TeamAttend({
     value: d,
     onChange: e => e.target.value && setD(e.target.value)
   })),  React.createElement(BangCuon, null,  React.createElement("table", {
-    className: "data"
-  },  React.createElement("thead", null,  React.createElement("tr", null,  React.createElement("th", null, "Nhân viên"),  React.createElement("th", null, "Ca xếp"),  React.createElement("th", null, "Vào"),  React.createElement("th", null, "Ra"),  React.createElement("th", null, "Giờ làm"))),  React.createElement("tbody", null, staff.filter(u => !u.nghi || day[u.id]).map(u => {
+    className: "data" + (isManager ? " khit" : "")
+  },  React.createElement("thead", null,  React.createElement("tr", null,  React.createElement("th", null, "Nhân viên"),  React.createElement("th", null, "Ca xếp"),  React.createElement("th", null, "Vào"),  React.createElement("th", null, "Ra"),  React.createElement("th", null, "Giờ làm"), isManager &&  React.createElement("th", {
+    "aria-label": "Sửa"
+  }))),  React.createElement("tbody", null, staff.filter(u => !u.nghi || day[u.id]).map(u => {
     const a = day[u.id] || {};
     const sc = sched[u.id];
     const wm = a.in && a.out || (a.cu || []).length ? phutNgay(a) : null;
@@ -6739,7 +7308,9 @@ function TeamAttend({
     },  React.createElement(Avatar, {
       staff: u,
       size: 28
-    }), u.name.split(' ').slice(-1)[0])),  React.createElement("td", null, sc ? sc === 'off' ?  React.createElement("span", {
+    }), u.name.split(' ').slice(-1)[0]), u.la &&  React.createElement("div", {
+      className: "hint"
+    }, "chưa có trong danh sách")),  React.createElement("td", null, sc ? sc === 'off' ?  React.createElement("span", {
       className: "chip"
     }, "Nghỉ") :  React.createElement("span", {
       className: "chip g"
@@ -6757,8 +7328,32 @@ function TeamAttend({
       minute: '2-digit'
     }) : thieuGioRa(a) ?  React.createElement("span", {
       className: "chip r"
-    }, "thiếu giờ ra") : '—'),  React.createElement("td", null,  React.createElement("b", null, minToHM(wm))));
-  })))));
+    }, "thiếu giờ ra") : '—'),  React.createElement("td", null,  React.createElement("b", null, minToHM(wm)), buoiNgay(a).length > 1 &&  React.createElement("div", {
+      className: "hint"
+    }, buoiNgay(a).length, " buổi", a.out && thieuGioRa(a) ? ', một buổi thiếu giờ ra' : ''), buoiNgay(a).some(x => x.sua) &&  React.createElement("div", {
+      className: "hint"
+    }, "đã sửa")), isManager &&  React.createElement("td", {
+      style: {
+        padding: 0
+      }
+    },  React.createElement("button", {
+      className: "nutnho",
+      "aria-label": 'Sửa giờ công ' + u.name,
+      onClick: () => setSua(u)
+    },  React.createElement("i", {
+      className: "ti ti-pencil"
+    }))));
+  })))), isManager &&  React.createElement("p", {
+    className: "hint",
+    style: {
+      padding: '10px 16px'
+    }
+  }, "Bấm bút chì để sửa giờ vào, giờ ra hoặc thêm ca quên chấm. Mỗi lần sửa đều ghi tên người sửa và lý do.")), sua &&  React.createElement(SuaCong, {
+    u: sua,
+    d: d,
+    s: s,
+    onClose: () => setSua(null)
+  }));
 }
 function ScheduleEditor({
   schedule,
@@ -8331,9 +8926,7 @@ function HRView({
       icon: 'ti-user'
     }]
   }), tab === 'team' &&  React.createElement(TeamAttend, {
-    attend: s.attend,
-    schedule: s.schedule,
-    staff: s.staffAll
+    s: s
   }), tab === 'sched' &&  React.createElement(ScheduleEditor, {
     schedule: s.schedule,
     setSchedule: s.setSchedule,
@@ -8416,13 +9009,17 @@ const sumRev = list => list.reduce((a, x) => ({
   table: a.table + (x.tableAmt || 0),
   item: a.item + (x.itemAmt || 0),
   disc: a.disc + (x.disc || 0),
+  km: a.km + (x.giam || []).reduce((t, g) => t + (g.loai === 'km' ? g.tien : 0), 0),
   total: a.total + (x.total || 0)
 }), {
   table: 0,
   item: 0,
   disc: 0,
+  km: 0,
   total: 0
 });
+
+const chuGiam = r => [r.km > 0 && 'giảm khuyến mãi −' + fmtVnd(r.km), r.disc - r.km > 0 && 'giảm hạng −' + fmtVnd(r.disc - r.km)].filter(Boolean).join(' · ');
 const prevMonth = ym => {
   const [y, m] = ym.split('-').map(Number);
   const d = new Date(y, m - 2, 1);
@@ -8533,7 +9130,7 @@ function Ledger({
     }
   }, fmtVnd(td.total)),  React.createElement("div", {
     className: "hint"
-  }, tdCount, " lượt bàn · tiền bàn ", fmtVnd(td.table), " · đồ ", fmtVnd(td.item), td.disc > 0 ? ' · giảm hạng −' + fmtVnd(td.disc) : '')),  React.createElement("div", {
+  }, tdCount, " lượt bàn · tiền bàn ", fmtVnd(td.table), " · đồ ", fmtVnd(td.item), td.disc > 0 ? ' · ' + chuGiam(td) : '')),  React.createElement("div", {
     className: "panel"
   },  React.createElement("div", {
     className: "panel-h"
@@ -8596,11 +9193,11 @@ function Ledger({
     style: {
       marginTop: 4
     }
-  }, "Đã giảm cho khách theo hạng: ",  React.createElement("b", {
+  }, "Đã giảm cho khách: ",  React.createElement("b", {
     style: {
       color: 'var(--grn)'
     }
-  }, "−", fmtVnd(mSum.disc)), " (đã trừ vào tổng doanh số)"), feeRev > 0 &&  React.createElement("div", {
+  }, "−", fmtVnd(mSum.disc)), " (đã trừ vào tổng doanh số). ", mSum.km > 0 && 'Gồm ' + chuGiam(mSum) + '.'), feeRev > 0 &&  React.createElement("div", {
     className: "hint",
     style: {
       marginTop: 4
@@ -8630,7 +9227,7 @@ function Ledger({
       }
     }, fmtVnd(s.total)), s.disc > 0 &&  React.createElement("div", {
       className: "hint"
-    }, "giảm hạng −", fmtVnd(s.disc))));
+    }, chuGiam(s))));
   }))))),  React.createElement("p", {
     className: "hint cuoi"
   }, "Doanh số tự tính từ bill đã chốt ở mục ",  React.createElement("b", null, "Bàn"), " (tiền giờ + đồ đã gọi)."));
@@ -8806,7 +9403,7 @@ function ChotCa({
     style: {
       textAlign: 'right'
     }
-  }, r.soLuot, " lượt")),  React.createElement("tr", null,  React.createElement("td", null, "Doanh số (bàn ", fmtVnd(r.tienBan), " · đồ ", fmtVnd(r.tienDo), ")"),  React.createElement("td", {
+  }, r.soLuot, " lượt")),  React.createElement("tr", null,  React.createElement("td", null, "Doanh số (bàn ", fmtVnd(r.tienBan), " · đồ ", fmtVnd(r.tienDo), r.giam > 0 ? ' · đã giảm ' + fmtVnd(r.giam) : '', ")"),  React.createElement("td", {
     style: {
       textAlign: 'right'
     }
@@ -9758,14 +10355,14 @@ function PromoMgr({
       style: {
         marginBottom: 8
       }
-    }, p.desc), p.hourStart && p.hourEnd &&  React.createElement("div", {
+    }, p.desc), (p.hourStart && p.hourEnd || (p.thu || []).length > 0) &&  React.createElement("div", {
       className: "hint",
       style: {
         marginBottom: 8
       }
     },  React.createElement("i", {
       className: "ti ti-clock"
-    }), " Khung giờ ", p.hourStart, "–", p.hourEnd, " mỗi ngày"), (p.start || p.end) &&  React.createElement("div", {
+    }), " ", kmKhi(p)), (p.start || p.end) &&  React.createElement("div", {
       className: "hint",
       style: {
         marginBottom: 8
@@ -9807,6 +10404,7 @@ function PromoForm({
   const [p, setP] = useState(() => promo ? {
     hourStart: '',
     hourEnd: '',
+    thu: [],
     ...promo
   } : {
     id: uid(),
@@ -9817,6 +10415,7 @@ function PromoForm({
     hourEnd: '',
     start: '',
     end: '',
+    thu: [],
     active: true
   });
   const save = () => {
@@ -9824,13 +10423,29 @@ function PromoForm({
       alert('Nhập tên khuyến mãi');
       return;
     }
+    if (!!p.hourStart !== !!p.hourEnd) {
+      alert('Khung giờ phải đủ cả giờ bắt đầu và giờ kết thúc, hoặc bỏ trống cả hai');
+      return;
+    }
+    if (p.hourStart && p.hourStart === p.hourEnd) {
+      alert('Giờ kết thúc phải khác giờ bắt đầu. Áp cả ngày thì bỏ trống khung giờ');
+      return;
+    }
+    if (p.start && p.end && p.end < p.start) {
+      alert('Ngày kết thúc đang trước ngày bắt đầu');
+      return;
+    }
     onSave({
       ...p,
       title: p.title.trim(),
       desc: p.desc.trim(),
-      percent: Number(p.percent) || 0
+      percent: kmPct(p)
     });
   };
+  const doiThu = t => setP({
+    ...p,
+    thu: p.thu.indexOf(t) >= 0 ? p.thu.filter(x => x !== t) : [...p.thu, t]
+  });
   return  React.createElement(Modal, {
     title: promo ? 'Sửa khuyến mãi' : 'Khuyến mãi mới',
     onClose: onClose,
@@ -9861,7 +10476,7 @@ function PromoForm({
     placeholder: "Giảm 30% tiền bàn + tặng trà đá…"
   })),  React.createElement("label", {
     className: "fld"
-  },  React.createElement("span", null, "Giảm giá (%) — để 0 nếu là quà tặng/combo"),  React.createElement("input", {
+  },  React.createElement("span", null, "Giảm tiền bàn (%), để 0 nếu là quà tặng hoặc combo"),  React.createElement("input", {
     className: "inp",
     type: "number",
     min: "0",
@@ -9933,9 +10548,27 @@ function PromoForm({
       ...p,
       end: e.target.value
     })
-  }))),  React.createElement("p", {
+  }))),  React.createElement("div", {
+    className: "fld",
+    style: {
+      marginBottom: 12
+    }
+  },  React.createElement("div", {
+    className: "hint",
+    style: {
+      fontWeight: 600,
+      marginBottom: 5
+    }
+  }, "Chỉ áp các thứ (không chọn là mọi ngày)"),  React.createElement("div", {
+    className: "rowbtns"
+  }, THU_TU.map(t =>  React.createElement("button", {
+    key: t,
+    className: 'btn sm chon ' + (p.thu.indexOf(t) >= 0 ? 'dang' : ''),
+    "aria-pressed": p.thu.indexOf(t) >= 0,
+    onClick: () => doiThu(t)
+  }, TEN_THU[t])))),  React.createElement("p", {
     className: "hint"
-  }, "Bỏ trống khung giờ = áp dụng cả ngày. Bỏ trống ngày = vô thời hạn khi đang bật. KM chỉ hiện với khách khi đang trong khung giờ."));
+  }, "Phần trăm giảm tự trừ vào tiền bàn khi chốt bill, chỉ tính các phút nằm trong khung giờ. Khách có hạng thì lấy mức giảm cao hơn, không cộng hai mức. Khung qua nửa đêm tính theo ngày bắt đầu. Bỏ trống khung giờ là áp cả ngày, bỏ trống ngày là không có hạn. Bill đã chốt không đổi khi sửa khuyến mãi."));
 }
 
  
@@ -11727,9 +12360,10 @@ function PenaltyPayroll({
   setPenaltyRules,
   violations,
   attend,
-  staffAll,
+  staffAll: trongMay,
   flash
 }) {
+  const staffAll = themNguoiLa(trongMay, attend);
   const [sub, setSub] = useState('pay'); 
   const [ym, setYm] = useState(thisMonth());
   const [nf, setNf] = useState({
@@ -11797,7 +12431,7 @@ function PenaltyPayroll({
     onChange: e => e.target.value && setYm(e.target.value)
   })),  React.createElement(BangCuon, null,  React.createElement("table", {
     className: "data so the"
-  },  React.createElement("thead", null,  React.createElement("tr", null,  React.createElement("th", null, "Nhân viên"),  React.createElement("th", null, "Giờ công"),  React.createElement("th", null, "Đơn giá"),  React.createElement("th", null, "Lương"),  React.createElement("th", null, "Phạt"),  React.createElement("th", null, "Thực lĩnh"))),  React.createElement("tbody", null, staffAll.filter(u => !u.nghi || monthMin(u.id) > 0 || monthFines(u.id) > 0).map(u => {
+  },  React.createElement("thead", null,  React.createElement("tr", null,  React.createElement("th", null, "Nhân viên"),  React.createElement("th", null, "Giờ công"),  React.createElement("th", null, "Đơn giá"),  React.createElement("th", null, "Lương"),  React.createElement("th", null, "Phạt"),  React.createElement("th", null, "Thực lĩnh"))),  React.createElement("tbody", null, staffAll.filter(u => !(u.nghi || u.la) || monthMin(u.id) > 0 || monthFines(u.id) > 0).map(u => {
     const min = monthMin(u.id),
       cong = congNgay(u.id);
     const pay = cong.reduce((t, x) => t + x.p / 60 * giaNgay(u, x.d), 0);
@@ -11813,7 +12447,9 @@ function PenaltyPayroll({
       }
     }, u.name.split(' ').slice(-1)[0], u.nghi &&  React.createElement("div", {
       className: "hint"
-    }, "đã nghỉ việc"), thieu > 0 &&  React.createElement("div", null,  React.createElement("span", {
+    }, "đã nghỉ việc"), u.la &&  React.createElement("div", {
+      className: "hint"
+    }, "chưa có đơn giá ở máy này"), thieu > 0 &&  React.createElement("div", null,  React.createElement("span", {
       className: "chip r"
     }, "thiếu giờ ra, ", thieu, " ngày"))),  React.createElement("td", {
       "data-nhan": "Giờ công"
@@ -11838,7 +12474,7 @@ function PenaltyPayroll({
     style: {
       padding: '10px 16px'
     }
-  }, "Lương = giờ công (từ chấm công) × đơn giá/giờ của ngày đó − tổng phạt trong tháng. Sửa đơn giá ở mục Nhân viên. Ngày thiếu giờ ra tính 0 giờ công.")), sub === 'rules' &&  React.createElement("div", {
+  }, "Lương = giờ công (từ chấm công) × đơn giá/giờ của ngày đó − tổng phạt trong tháng. Sửa đơn giá ở mục Nhân viên. Ngày thiếu giờ ra tính 0 giờ công, sửa ở mục Cả đội.", staffAll.some(u => u.la) && ' Người chưa có đơn giá: thêm đúng họ tên ở mục Nhân viên của máy này thì lương tự tính.')), sub === 'rules' &&  React.createElement("div", {
     className: "panel"
   },  React.createElement("div", {
     className: "panel-h"
@@ -12660,9 +13296,12 @@ function LockerModal({
     onClose();
   };
   const renew = () => {
-    const base = laNgay(cur.dueDate) && daysLeft(cur.dueDate) > 0 ? cur.dueDate : today();
-    const d = addDays(base, 30);
-    if (!confirm('Gia hạn tủ ' + cur.no + ' tới ' + fmtDateVN(d) + '?')) return;
+    
+    const cu = laNgay(cur.dueDate) ? cur.dueDate : '',
+      d = addDays(cu || today(), 30),
+      tre = cu ? -daysLeft(cu) : 0,
+      con = -daysLeft(d);
+    if (!confirm('Gia hạn tủ ' + cur.no + ' thêm 30 ngày?\n\nHạn cũ: ' + (cu ? fmtDateVN(cu) + (tre > 0 ? ' (đã quá ' + tre + ' ngày)' : '') : 'chưa ghi, tính từ hôm nay') + '\nHạn mới: ' + fmtDateVN(d) + (con > 0 ? ' (vẫn còn quá ' + con + ' ngày, cần gia hạn thêm)' : ''))) return;
     patch({
       dueDate: d
     });
@@ -12717,7 +13356,7 @@ function LockerModal({
       onClick: renew
     },  React.createElement("i", {
       className: "ti ti-calendar-plus"
-    }), "Gia hạn 1 tháng")) :  React.createElement("button", {
+    }), "Gia hạn 30 ngày")) :  React.createElement("button", {
       className: "btn block wide",
       onClick: save
     },  React.createElement("i", {
@@ -13943,7 +14582,9 @@ function CustOrder({
     style: {
       marginTop: 2
     }
-  }, p.desc))))),  React.createElement("div", {
+  }, p.desc), kmPct(p) > 0 &&  React.createElement("div", {
+    className: "hint"
+  }, kmKhi(p), ". Tự trừ vào tiền bàn lúc tính tiền, chỉ phần giờ trong khung."))))),  React.createElement("div", {
     className: "panel"
   },  React.createElement("div", {
     className: "panel-h"
@@ -14243,7 +14884,7 @@ function CustPoints({
     }
   }, "Quyền lợi hạng ", tier.name),  React.createElement("div", {
     className: "hint"
-  }, Number(tier.discount) > 0 ? 'Giảm ' + tier.discount + '% tiền bàn mỗi lượt chơi' : 'Tích điểm mỗi giờ chơi', tier.perks ? ' · ' + tier.perks : '')),  React.createElement("p", {
+  }, Number(tier.discount) > 0 ? 'Giảm ' + tier.discount + '% tiền bàn mỗi lượt chơi. Giờ có khuyến mãi thì lấy mức giảm cao hơn, không cộng hai mức' : 'Tích điểm mỗi giờ chơi', tier.perks ? ' · ' + tier.perks : '')),  React.createElement("p", {
     className: "hint",
     style: {
       marginTop: 10
@@ -14393,7 +15034,9 @@ function CustPoints({
     }
   }, p.title),  React.createElement("div", {
     className: "hint"
-  }, p.desc)), p.percent > 0 &&  React.createElement("span", {
+  }, p.desc), kmPct(p) > 0 &&  React.createElement("div", {
+    className: "hint"
+  }, kmKhi(p), ". Tự trừ vào tiền bàn lúc tính tiền, chỉ phần giờ trong khung.")), p.percent > 0 &&  React.createElement("span", {
     className: "chip a"
   }, "-", p.percent, "%"))))),  React.createElement("div", {
     className: "panel"
